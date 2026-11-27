@@ -1,0 +1,109 @@
+<Grid x:Name="PageTools" Visibility="Collapsed" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,34,40,32">
+            <TextBlock Text="Outils / Structure" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Créez une structure de dossiers organisée et accédez aux outils Windows de dépannage" Style="{StaticResource PageSubtitle}"/>
+
+            <!-- Chemins -->
+            <Border Style="{StaticResource Card}" Margin="0,28,0,0">
+                <StackPanel>
+                    <TextBlock Text="Configuration des chemins" Style="{StaticResource SectionTitle}"/>
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="AppRoot" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="ToolsAppRoot" Style="{StaticResource Field}" Tag="Dossier des logiciels"/>
+                                <Button x:Name="ToolsBrowseApp" Grid.Column="1" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Padding="12,9" ToolTip="Parcourir…">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoFolder}" Width="16" Height="16"/>
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="AdminRoot" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="ToolsAdminRoot" Style="{StaticResource Field}" Tag="Dossier d'administration"/>
+                                <Button x:Name="ToolsBrowseAdmin" Grid.Column="1" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Padding="12,9" ToolTip="Parcourir…">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoFolder}" Width="16" Height="16"/>
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button x:Name="ToolsSave" Style="{StaticResource GhostButton}" Content="Sauvegarder les paramètres"/>
+                        <Button x:Name="ToolsReset" Style="{StaticResource LinkButton}" Content="Réinitialiser" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Aperçu des dossiers -->
+            <Grid Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoTree}" Width="20" Height="20" Foreground="#A78BFA"/>
+                            <StackPanel Margin="12,0,0,0">
+                                <TextBlock Text="AppRoot" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock x:Name="ToolsAppDesc" Text="Dépôt des logiciels" FontSize="12.5" Foreground="{StaticResource TextSecondary}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="ToolsTreeApp" Margin="0,14,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoTree}" Width="20" Height="20" Foreground="#A78BFA"/>
+                            <StackPanel Margin="12,0,0,0">
+                                <TextBlock Text="AdminRoot" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock x:Name="ToolsAdminDesc" Text="Outils d'administration" FontSize="12.5" Foreground="{StaticResource TextSecondary}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="ToolsTreeAdmin" Margin="0,14,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Button x:Name="ToolsCreate" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center" Margin="0,24,0,0" Padding="26,13">
+                <StackPanel Orientation="Horizontal">
+                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoFolder}" Width="18" Height="18"/>
+                    <TextBlock Text="Créer la structure de dossiers" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="14"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Outils Windows -->
+            <Border Style="{StaticResource Card}" Margin="0,28,0,0">
+                <StackPanel>
+                    <TextBlock Text="Outils Windows de dépannage" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="Ouvre directement les outils intégrés à Windows." FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,4,0,0"/>
+                    <UniformGrid x:Name="ToolsQuick" Columns="4" Margin="0,16,-10,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,20,0,0" CornerRadius="16" Background="#103B82F6" BorderBrush="#2E3B82F6" BorderThickness="1" Padding="24,18">
+                <StackPanel>
+                    <TextBlock Text="Information" FontSize="15" FontWeight="Bold" Foreground="#93C5FD"/>
+                    <TextBlock Style="{StaticResource BodyText}" Margin="0,8,0,0"
+                               Text="La structure range vos logiciels, drivers et outils dans des dossiers dédiés, avec des raccourcis web utiles dans le dossier d'administration. Les noms des sous-dossiers se modifient dans config\structure.json."/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

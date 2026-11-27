@@ -1,0 +1,9 @@
+<Grid x:Name="PageTroubleshoot" Visibility="Collapsed" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,34,40,32">
+            <TextBlock Text="Dépannage" Style="{StaticResource PageTitle}"/>
+            <TextBlock x:Name="TroubleSubtitle" Text="Prise en main à distance, réparations rapides et outils de Windows" Style="{StaticResource PageSubtitle}"/>
+            <StackPanel x:Name="TroubleSections" Margin="0,28,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

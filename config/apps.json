@@ -1,0 +1,1688 @@
+{
+  "source": "Catalogue repris de WinUtil (Chris Titus Tech, licence MIT) et complété par ClickByChris",
+  "categories": [
+    {
+      "name": "Navigateurs",
+      "icon": "IcoGlobe",
+      "gradient": "GradBlue",
+      "apps": [
+        {
+          "name": "Brave",
+          "id": "Brave.Brave",
+          "desc": "Navigateur rapide qui bloque pubs et pisteurs",
+          "link": "https://www.brave.com",
+          "foss": true
+        },
+        {
+          "name": "Chromium",
+          "id": "Hibbiki.Chromium",
+          "desc": "Version open source de Chrome",
+          "link": "https://www.chromium.org/",
+          "foss": true
+        },
+        {
+          "name": "Firefox ESR",
+          "id": "Mozilla.Firefox.ESR",
+          "desc": "Firefox en version longue durée, très stable",
+          "link": "https://www.mozilla.org/en-US/firefox/enterprise/",
+          "foss": true
+        },
+        {
+          "name": "Floorp",
+          "id": "Ablaze.Floorp",
+          "desc": "Navigateur basé sur Firefox, très personnalisable",
+          "link": "https://floorp.app/",
+          "foss": true
+        },
+        {
+          "name": "Google Chrome",
+          "id": "Google.Chrome",
+          "desc": "Le navigateur web de Google",
+          "link": "https://www.google.com/chrome/",
+          "default": true
+        },
+        {
+          "name": "Helium",
+          "id": "ImputNet.Helium",
+          "desc": "Navigateur Chromium léger et sans pistage",
+          "link": "https://helium.computer",
+          "foss": true
+        },
+        {
+          "name": "LibreWolf",
+          "id": "LibreWolf.LibreWolf",
+          "desc": "Firefox renforcé pour la vie privée",
+          "link": "https://librewolf.net/",
+          "foss": true
+        },
+        {
+          "name": "Microsoft Edge",
+          "id": "Microsoft.Edge",
+          "desc": "Le navigateur de Microsoft, intégré à Windows",
+          "link": "https://www.microsoft.com/edge"
+        },
+        {
+          "name": "Mozilla Firefox",
+          "id": "Mozilla.Firefox.fr",
+          "desc": "Navigateur libre de Mozilla, en français",
+          "link": "https://www.mozilla.org/en-US/firefox/new/",
+          "foss": true,
+          "fallbackIds": [
+            "Mozilla.Firefox"
+          ]
+        },
+        {
+          "name": "Mullvad Browser",
+          "id": "MullvadVPN.MullvadBrowser",
+          "desc": "Navigateur anti-pistage de Mullvad et Tor",
+          "link": "https://mullvad.net/browser",
+          "foss": true
+        },
+        {
+          "name": "Opera GX",
+          "id": "Opera.OperaGX",
+          "desc": "Navigateur pensé pour les joueurs",
+          "link": "https://www.opera.com/gx"
+        },
+        {
+          "name": "Tor Browser",
+          "id": "TorProject.TorBrowser",
+          "desc": "Navigation anonyme via le réseau Tor",
+          "link": "https://www.torproject.org/",
+          "foss": true
+        },
+        {
+          "name": "Ungoogled Chromium",
+          "id": "eloston.ungoogled-chromium",
+          "desc": "Chromium sans aucun service Google",
+          "link": "https://github.com/Eloston/ungoogled-chromium",
+          "foss": true
+        },
+        {
+          "name": "Vivaldi",
+          "id": "Vivaldi.Vivaldi",
+          "desc": "Navigateur riche en fonctions et personnalisable",
+          "link": "https://vivaldi.com/"
+        },
+        {
+          "name": "Waterfox",
+          "id": "Waterfox.Waterfox",
+          "desc": "Navigateur basé sur Firefox, axé confidentialité",
+          "link": "https://www.waterfox.net/",
+          "foss": true
+        },
+        {
+          "name": "Zen Browser",
+          "id": "Zen-Team.Zen-Browser",
+          "desc": "Navigateur moderne basé sur Firefox, onglets verticaux",
+          "link": "https://zen-browser.app/",
+          "foss": true
+        }
+      ]
+    },
+    {
+      "name": "Communication",
+      "icon": "IcoChat",
+      "gradient": "GradGreen",
+      "apps": [
+        {
+          "name": "Betterbird",
+          "id": "Betterbird.Betterbird",
+          "desc": "Thunderbird avec des améliorations",
+          "link": "https://www.betterbird.eu/",
+          "foss": true
+        },
+        {
+          "name": "Chatterino",
+          "id": "ChatterinoTeam.Chatterino",
+          "desc": "Client de chat pour Twitch",
+          "link": "https://www.chatterino.com/",
+          "foss": true
+        },
+        {
+          "name": "Discord",
+          "id": "Discord.Discord",
+          "desc": "Discussions vocales et textuelles entre amis",
+          "link": "https://discord.com/",
+          "default": true
+        },
+        {
+          "name": "Dorion",
+          "id": "SpikeHD.Dorion",
+          "desc": "Client Discord léger",
+          "link": "https://spikehd.dev/projects/dorion/",
+          "foss": true
+        },
+        {
+          "name": "Element (Matrix)",
+          "id": "Element.Element",
+          "desc": "Messagerie chiffrée sur le réseau Matrix",
+          "link": "https://element.io/",
+          "foss": true
+        },
+        {
+          "name": "Microsoft Teams",
+          "id": "Microsoft.Teams",
+          "desc": "Réunions et discussions de Microsoft",
+          "link": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"
+        },
+        {
+          "name": "Proton Mail",
+          "id": "Proton.ProtonMail",
+          "desc": "Messagerie e-mail chiffrée Proton Mail",
+          "link": "https://proton.me/mail",
+          "foss": true
+        },
+        {
+          "name": "qTox",
+          "id": "Tox.qTox",
+          "desc": "Messagerie chiffrée pair à pair",
+          "link": "https://qtox.github.io/",
+          "foss": true
+        },
+        {
+          "name": "Signal",
+          "id": "OpenWhisperSystems.Signal",
+          "desc": "Messagerie chiffrée de bout en bout",
+          "link": "https://signal.org/",
+          "foss": true
+        },
+        {
+          "name": "Slack",
+          "id": "SlackTechnologies.Slack",
+          "desc": "Messagerie d'équipe pour le travail",
+          "link": "https://slack.com/"
+        },
+        {
+          "name": "TeamSpeak 3",
+          "id": "TeamSpeakSystems.TeamSpeakClient",
+          "desc": "Chat vocal pour les jeux (TeamSpeak 3)",
+          "link": "https://www.teamspeak.com/"
+        },
+        {
+          "name": "TeamSpeak 6",
+          "id": "TeamSpeakSystems.TeamSpeakClient.Beta.6",
+          "desc": "Nouvelle version de TeamSpeak (bêta)",
+          "link": "https://www.teamspeak.com/"
+        },
+        {
+          "name": "Telegram",
+          "id": "Telegram.TelegramDesktop",
+          "desc": "Messagerie rapide et multiplateforme",
+          "link": "https://telegram.org/",
+          "foss": true
+        },
+        {
+          "name": "Thunderbird",
+          "id": "Mozilla.Thunderbird",
+          "desc": "Logiciel de messagerie e-mail de Mozilla",
+          "link": "https://www.thunderbird.net/",
+          "foss": true
+        },
+        {
+          "name": "Vesktop",
+          "id": "Vencord.Vesktop",
+          "desc": "Client Discord avec Vencord intégré",
+          "link": "https://vesktop.dev",
+          "foss": true
+        },
+        {
+          "name": "Viber",
+          "id": "Rakuten.Viber",
+          "desc": "Appels et messages gratuits",
+          "link": "https://www.viber.com/"
+        },
+        {
+          "name": "WhatsApp",
+          "id": "msstore:9NKSQGP7F2NH",
+          "desc": "WhatsApp sur ordinateur (Microsoft Store)",
+          "link": "https://www.whatsapp.com/download"
+        },
+        {
+          "name": "Zoom",
+          "id": "Zoom.Zoom",
+          "desc": "Visioconférences",
+          "link": "https://zoom.us/"
+        }
+      ]
+    },
+    {
+      "name": "Multimédia",
+      "icon": "IcoVideo",
+      "gradient": "GradPink",
+      "apps": [
+        {
+          "name": "AIMP",
+          "id": "AIMP.AIMP",
+          "desc": "Lecteur audio léger et complet",
+          "link": "https://www.aimp.ru/"
+        },
+        {
+          "name": "Audacity",
+          "id": "Audacity.Audacity",
+          "desc": "Enregistrement et montage audio",
+          "link": "https://www.audacityteam.org/",
+          "foss": true
+        },
+        {
+          "name": "Blender",
+          "id": "BlenderFoundation.Blender",
+          "desc": "Modélisation et animation 3D",
+          "link": "https://www.blender.org/",
+          "foss": true
+        },
+        {
+          "name": "Calibre",
+          "id": "calibre.calibre",
+          "desc": "Gestion et conversion de livres numériques",
+          "link": "https://calibre-ebook.com/",
+          "foss": true
+        },
+        {
+          "name": "EarTrumpet",
+          "id": "File-New-Project.EarTrumpet",
+          "desc": "Volume par application dans la barre des tâches",
+          "link": "https://eartrumpet.app/",
+          "foss": true
+        },
+        {
+          "name": "File Converter",
+          "id": "AdrienAllard.FileConverter",
+          "desc": "Convertir des fichiers depuis le clic droit",
+          "link": "https://file-converter.io/",
+          "foss": true
+        },
+        {
+          "name": "foobar2000",
+          "id": "PeterPawlowski.foobar2000",
+          "desc": "Lecteur audio avancé",
+          "link": "https://www.foobar2000.org/"
+        },
+        {
+          "name": "GIMP",
+          "id": "GIMP.GIMP.3",
+          "desc": "Retouche photo libre",
+          "link": "https://www.gimp.org/",
+          "foss": true
+        },
+        {
+          "name": "HandBrake",
+          "id": "HandBrake.HandBrake",
+          "desc": "Conversion et compression de vidéos",
+          "link": "https://handbrake.fr/",
+          "foss": true
+        },
+        {
+          "name": "ImageGlass",
+          "id": "DuongDieuPhap.ImageGlass",
+          "desc": "Visionneuse d'images rapide",
+          "link": "https://imageglass.org/",
+          "foss": true
+        },
+        {
+          "name": "IrfanView",
+          "id": "IrfanSkiljan.IrfanView",
+          "desc": "Visionneuse d'images légère",
+          "link": "https://irfanview.com/"
+        },
+        {
+          "name": "iTunes",
+          "id": "Apple.iTunes",
+          "desc": "Musique et synchronisation iPhone",
+          "link": "https://www.apple.com/itunes/"
+        },
+        {
+          "name": "K-Lite Codec Standard",
+          "id": "CodecGuide.K-LiteCodecPack.Standard",
+          "desc": "Pack de codecs audio et vidéo",
+          "link": "https://www.codecguide.com/"
+        },
+        {
+          "name": "MPC-HC",
+          "id": "clsid2.mpc-hc",
+          "desc": "Lecteur vidéo léger et classique",
+          "link": "https://mpc-hc.org/",
+          "foss": true
+        },
+        {
+          "name": "mpc-qt",
+          "id": "mpc-qt.mpc-qt",
+          "desc": "Lecteur vidéo inspiré de MPC-HC",
+          "link": "https://mpc-qt.github.io",
+          "foss": true
+        },
+        {
+          "name": "mpv",
+          "id": "shinchiro.mpv",
+          "desc": "Lecteur vidéo minimaliste et puissant",
+          "link": "https://mpv.io/",
+          "foss": true
+        },
+        {
+          "name": "nomacs",
+          "id": "nomacs.nomacs",
+          "desc": "Visionneuse d'images libre",
+          "link": "https://nomacs.org/",
+          "foss": true
+        },
+        {
+          "name": "OBS Studio",
+          "id": "OBSProject.OBSStudio",
+          "desc": "Enregistrement d'écran et streaming",
+          "link": "https://obsproject.com/",
+          "foss": true
+        },
+        {
+          "name": "Paint.NET",
+          "id": "dotPDN.PaintDotNet",
+          "desc": "Retouche d'images simple et rapide",
+          "link": "https://www.getpaint.net/"
+        },
+        {
+          "name": "ShareX",
+          "id": "ShareX.ShareX",
+          "desc": "Captures et enregistrements d'écran",
+          "link": "https://getsharex.com/",
+          "foss": true
+        },
+        {
+          "name": "Spotify",
+          "id": "Spotify.Spotify",
+          "desc": "Musique en streaming",
+          "link": "https://www.spotify.com/",
+          "asUser": true,
+          "detect": "{AppData}\\Spotify\\Spotify.exe",
+          "note": "L'installateur de Spotify refuse les droits administrateur : il est lancé en mode utilisateur."
+        },
+        {
+          "name": "VLC Media Player",
+          "id": "VideoLAN.VLC",
+          "desc": "Lit tous les formats audio et vidéo",
+          "link": "https://www.videolan.org/vlc/",
+          "foss": true,
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "Gaming",
+      "icon": "IcoGamepad",
+      "gradient": "GradOrange",
+      "apps": [
+        {
+          "name": "Battle.net",
+          "id": "Blizzard.BattleNet",
+          "desc": "Lanceur des jeux Blizzard",
+          "link": "https://battle.net"
+        },
+        {
+          "name": "Cemu",
+          "id": "Cemu.Cemu",
+          "desc": "Émulateur Wii U",
+          "link": "https://cemu.info/",
+          "foss": true
+        },
+        {
+          "name": "CurseForge",
+          "id": "Overwolf.CurseForge",
+          "desc": "Gestionnaire de mods pour vos jeux",
+          "link": "https://www.overwolf.com/app/overwolf-curseforge"
+        },
+        {
+          "name": "EA app",
+          "id": "ElectronicArts.EADesktop",
+          "desc": "Lanceur des jeux EA",
+          "link": "https://www.ea.com/ea-app"
+        },
+        {
+          "name": "EmulationStation Desktop Edition",
+          "id": "ES-DE.EmulationStation-DE",
+          "desc": "Interface unique pour vos émulateurs",
+          "link": "https://es-de.org/",
+          "foss": true
+        },
+        {
+          "name": "Epic Games Launcher",
+          "id": "EpicGames.EpicGamesLauncher",
+          "desc": "Boutique Epic et jeux gratuits",
+          "link": "https://www.epicgames.com/store/en-US/"
+        },
+        {
+          "name": "GeForce NOW",
+          "id": "Nvidia.GeForceNow",
+          "desc": "Jeux en streaming dans le cloud",
+          "link": "https://www.nvidia.com/en-us/geforce-now/"
+        },
+        {
+          "name": "GOG Galaxy",
+          "id": "GOG.Galaxy",
+          "desc": "Lanceur des jeux GOG sans DRM",
+          "link": "https://www.gog.com/galaxy"
+        },
+        {
+          "name": "Heroic Games Launcher",
+          "id": "HeroicGamesLauncher.HeroicGamesLauncher",
+          "desc": "Lanceur libre pour Epic, GOG et Amazon",
+          "link": "https://heroicgameslauncher.com/",
+          "foss": true
+        },
+        {
+          "name": "itch.io",
+          "id": "ItchIo.Itch",
+          "desc": "Jeux indépendants itch.io",
+          "link": "https://itch.io/",
+          "foss": true
+        },
+        {
+          "name": "Modrinth App",
+          "id": "Modrinth.ModrinthApp",
+          "desc": "Gestion des mods Minecraft",
+          "link": "https://modrinth.com/app",
+          "foss": true
+        },
+        {
+          "name": "Playnite",
+          "id": "Playnite.Playnite",
+          "desc": "Bibliothèque unique pour tous vos jeux",
+          "link": "https://playnite.link/",
+          "foss": true
+        },
+        {
+          "name": "Prism Launcher",
+          "id": "PrismLauncher.PrismLauncher",
+          "desc": "Lanceur Minecraft multi-instances",
+          "link": "https://prismlauncher.org/",
+          "foss": true
+        },
+        {
+          "name": "Roblox",
+          "id": "Roblox.Roblox",
+          "desc": "Plateforme de jeux Roblox",
+          "link": "https://www.roblox.com/"
+        },
+        {
+          "name": "Steam",
+          "id": "Valve.Steam",
+          "desc": "La plateforme de jeux PC",
+          "link": "https://store.steampowered.com/about/"
+        },
+        {
+          "name": "Ubisoft Connect",
+          "id": "Ubisoft.Connect",
+          "desc": "Lanceur des jeux Ubisoft",
+          "link": "https://ubisoftconnect.com/"
+        },
+        {
+          "name": "Virtual Desktop Streamer",
+          "id": "VirtualDesktop.Streamer",
+          "desc": "Streaming du PC vers un casque VR",
+          "link": "https://www.vrdesktop.net/"
+        }
+      ]
+    },
+    {
+      "name": "Bureautique & documents",
+      "icon": "IcoFile",
+      "gradient": "GradSlate",
+      "apps": [
+        {
+          "name": "Adobe Acrobat Reader",
+          "id": "Adobe.Acrobat.Reader.64-bit",
+          "desc": "Lecteur PDF d'Adobe",
+          "link": "https://www.adobe.com/acrobat/pdf-reader.html"
+        },
+        {
+          "name": "Foxit PDF Reader",
+          "id": "Foxit.FoxitReader",
+          "desc": "Lecteur PDF rapide",
+          "link": "https://www.foxit.com/pdf-reader/"
+        },
+        {
+          "name": "Joplin",
+          "id": "Joplin.Joplin",
+          "desc": "Prise de notes synchronisée",
+          "link": "https://joplinapp.org/",
+          "foss": true
+        },
+        {
+          "name": "LibreOffice",
+          "id": "TheDocumentFoundation.LibreOffice",
+          "desc": "Suite bureautique libre (traitement de texte, tableur…)",
+          "link": "https://www.libreoffice.org/",
+          "foss": true
+        },
+        {
+          "name": "NAPS2",
+          "id": "Cyanfish.NAPS2",
+          "desc": "Numérisation de documents",
+          "link": "https://www.naps2.com/",
+          "foss": true
+        },
+        {
+          "name": "Obsidian",
+          "id": "Obsidian.Obsidian",
+          "desc": "Notes reliées en Markdown",
+          "link": "https://obsidian.md/"
+        },
+        {
+          "name": "Okular",
+          "id": "KDE.Okular",
+          "desc": "Lecteur de documents universel",
+          "link": "https://okular.kde.org/",
+          "foss": true
+        },
+        {
+          "name": "ONLYOFFICE Desktop",
+          "id": "ONLYOFFICE.DesktopEditors",
+          "desc": "Suite bureautique compatible Office",
+          "link": "https://www.onlyoffice.com/desktop.aspx",
+          "foss": true
+        },
+        {
+          "name": "PDF-XChange Editor",
+          "id": "TrackerSoftware.PDF-XChangeEditor",
+          "desc": "Lecture et annotation de PDF",
+          "link": "https://www.pdf-xchange.com/"
+        },
+        {
+          "name": "PDF24 Creator",
+          "id": "geeksoftwareGmbH.PDF24Creator",
+          "desc": "Créer, fusionner et compresser des PDF",
+          "link": "https://tools.pdf24.org/en/creator"
+        },
+        {
+          "name": "PDFgear",
+          "id": "PDFgear.PDFgear",
+          "desc": "Éditeur PDF gratuit",
+          "link": "https://www.pdfgear.com/"
+        },
+        {
+          "name": "PDFsam Basic",
+          "id": "PDFsam.PDFsam",
+          "desc": "Fusionner et découper des PDF",
+          "link": "https://pdfsam.org/",
+          "foss": true
+        },
+        {
+          "name": "QOwnNotes",
+          "id": "pbek.QOwnNotes",
+          "desc": "Notes Markdown compatibles Nextcloud",
+          "link": "https://www.qownnotes.org/",
+          "foss": true
+        },
+        {
+          "name": "Simplenote",
+          "id": "Automattic.Simplenote",
+          "desc": "Notes simples synchronisées",
+          "link": "https://simplenote.com/",
+          "foss": true
+        },
+        {
+          "name": "Sumatra PDF",
+          "id": "SumatraPDF.SumatraPDF",
+          "desc": "Lecteur PDF ultra léger",
+          "link": "https://www.sumatrapdfreader.org/free-pdf-reader.html",
+          "foss": true
+        },
+        {
+          "name": "Xournal++",
+          "id": "Xournal++.Xournal++",
+          "desc": "Prise de notes manuscrites",
+          "link": "https://xournalpp.github.io/",
+          "foss": true
+        },
+        {
+          "name": "Zotero",
+          "id": "DigitalScholar.Zotero",
+          "desc": "Gestion de références bibliographiques",
+          "link": "https://www.zotero.org/",
+          "foss": true
+        }
+      ]
+    },
+    {
+      "name": "Utilitaires",
+      "icon": "IcoToolbox",
+      "gradient": "GradAmber",
+      "apps": [
+        {
+          "name": "1Password",
+          "id": "AgileBits.1Password",
+          "desc": "Gestionnaire de mots de passe",
+          "link": "https://1password.com/"
+        },
+        {
+          "name": "7-Zip",
+          "id": "7zip.7zip",
+          "desc": "Compression et extraction d'archives",
+          "link": "https://www.7-zip.org/",
+          "foss": true,
+          "default": true
+        },
+        {
+          "name": "AB Download Manager",
+          "id": "amir1376.ABDownloadManager",
+          "desc": "Gestionnaire de téléchargements",
+          "link": "https://abdownloadmanager.com/",
+          "foss": true
+        },
+        {
+          "name": "AutoHotkey",
+          "id": "AutoHotkey.AutoHotkey",
+          "desc": "Automatiser clavier et souris",
+          "link": "https://www.autohotkey.com/",
+          "foss": true
+        },
+        {
+          "name": "Bitwarden",
+          "id": "Bitwarden.Bitwarden",
+          "desc": "Gestionnaire de mots de passe libre",
+          "link": "https://bitwarden.com/",
+          "foss": true
+        },
+        {
+          "name": "BlurAutoClicker",
+          "id": "Blur009.BlurAutoClicker",
+          "desc": "Clic automatique",
+          "link": "https://blur009.vercel.app/projects/blur-autoclicker/",
+          "foss": true
+        },
+        {
+          "name": "Cloudflare WARP",
+          "id": "Cloudflare.Warp",
+          "desc": "VPN gratuit et DNS rapide de Cloudflare",
+          "link": "https://one.one.one.one"
+        },
+        {
+          "name": "Deskflow",
+          "id": "Deskflow.Deskflow",
+          "desc": "Partager clavier et souris entre plusieurs PC",
+          "link": "https://github.com/deskflow/deskflow",
+          "foss": true
+        },
+        {
+          "name": "Dropbox",
+          "id": "Dropbox.Dropbox",
+          "desc": "Stockage et partage en ligne",
+          "link": "https://www.dropbox.com/desktop"
+        },
+        {
+          "name": "Ente Auth",
+          "id": "ente-io.auth-desktop",
+          "desc": "Codes de double authentification",
+          "link": "https://ente.io/auth/",
+          "foss": true
+        },
+        {
+          "name": "Everything",
+          "id": "voidtools.Everything",
+          "desc": "Recherche de fichiers instantanée",
+          "link": "https://www.voidtools.com/"
+        },
+        {
+          "name": "F.lux",
+          "id": "flux.flux",
+          "desc": "Adapte la couleur de l'écran le soir",
+          "link": "https://justgetflux.com/"
+        },
+        {
+          "name": "Files",
+          "id": "FilesCommunity.Files",
+          "desc": "Explorateur de fichiers moderne",
+          "link": "https://files.community",
+          "foss": true
+        },
+        {
+          "name": "GlazeWM",
+          "id": "glzr-io.glazewm",
+          "desc": "Gestionnaire de fenêtres en mosaïque",
+          "link": "https://github.com/glzr-io/glazewm",
+          "foss": true
+        },
+        {
+          "name": "Google Drive",
+          "id": "Google.GoogleDrive",
+          "desc": "Stockage en ligne de Google",
+          "link": "https://www.google.com/drive/"
+        },
+        {
+          "name": "HxD",
+          "id": "MHNexus.HxD",
+          "desc": "Éditeur hexadécimal",
+          "link": "https://mh-nexus.de/en/hxd/"
+        },
+        {
+          "name": "Internet Download Manager",
+          "id": "Tonec.InternetDownloadManager",
+          "desc": "Accélérateur de téléchargements (payant)",
+          "link": "https://www.internetdownloadmanager.com/"
+        },
+        {
+          "name": "JPEGView",
+          "id": "sylikc.JPEGView",
+          "desc": "Visionneuse d'images légère",
+          "link": "https://github.com/sylikc/jpegview",
+          "foss": true
+        },
+        {
+          "name": "KeePassXC",
+          "id": "KeePassXCTeam.KeePassXC",
+          "desc": "Coffre de mots de passe local",
+          "link": "https://keepassxc.org/",
+          "foss": true
+        },
+        {
+          "name": "MiniTool Partition Wizard",
+          "id": "MiniTool.PartitionWizard.Free",
+          "desc": "Gestion des partitions de disque",
+          "link": "https://www.partitionwizard.com/"
+        },
+        {
+          "name": "MSEdgeRedirect",
+          "id": "rcmaehl.MSEdgeRedirect",
+          "desc": "Ouvre les liens de Windows dans votre navigateur",
+          "link": "https://github.com/rcmaehl/MSEdgeRedirect",
+          "foss": true
+        },
+        {
+          "name": "NanaZip",
+          "id": "M2Team.NanaZip",
+          "desc": "7-Zip modernisé, intégré à Windows 11",
+          "link": "https://nanazip.org",
+          "foss": true
+        },
+        {
+          "name": "Nilesoft Shell",
+          "id": "Nilesoft.Shell",
+          "desc": "Menu clic droit personnalisable",
+          "link": "https://nilesoft.org/"
+        },
+        {
+          "name": "OFGB",
+          "id": "xM4ddy.OFGB",
+          "desc": "Supprime les publicités de Windows 11",
+          "link": "https://github.com/xM4ddy/OFGB",
+          "foss": true
+        },
+        {
+          "name": "OPAutoClicker",
+          "id": "OPAutoClicker.OPAutoClicker",
+          "desc": "Clic automatique simple",
+          "link": "https://www.opautoclicker.com"
+        },
+        {
+          "name": "OpenRGB",
+          "id": "OpenRGB.OpenRGB",
+          "desc": "Contrôle des éclairages RGB",
+          "link": "https://openrgb.org/",
+          "foss": true
+        },
+        {
+          "name": "Oracle VirtualBox",
+          "id": "Oracle.VirtualBox",
+          "desc": "Machines virtuelles",
+          "link": "https://www.virtualbox.org/",
+          "foss": true
+        },
+        {
+          "name": "PeaZip",
+          "id": "Giorgiotani.Peazip",
+          "desc": "Archiveur libre",
+          "link": "https://peazip.github.io/",
+          "foss": true
+        },
+        {
+          "name": "Policy Plus",
+          "id": "Fleex255.PolicyPlus",
+          "desc": "Éditeur de stratégies pour toutes les éditions de Windows",
+          "link": "https://github.com/Fleex255/PolicyPlus",
+          "foss": true
+        },
+        {
+          "name": "Process Lasso",
+          "id": "BitSum.ProcessLasso",
+          "desc": "Optimisation des priorités des processus",
+          "link": "https://bitsum.com/"
+        },
+        {
+          "name": "Proton Authenticator",
+          "id": "Proton.ProtonAuthenticator",
+          "desc": "Codes de double authentification Proton",
+          "link": "https://proton.me/authenticator",
+          "foss": true
+        },
+        {
+          "name": "Proton Drive",
+          "id": "Proton.ProtonDrive",
+          "desc": "Stockage en ligne chiffré",
+          "link": "https://proton.me/drive",
+          "foss": true
+        },
+        {
+          "name": "Proton Pass",
+          "id": "Proton.ProtonPass",
+          "desc": "Gestionnaire de mots de passe Proton",
+          "link": "https://proton.me/pass",
+          "foss": true
+        },
+        {
+          "name": "qBittorrent",
+          "id": "qBittorrent.qBittorrent",
+          "desc": "Client torrent libre sans publicité",
+          "link": "https://www.qbittorrent.org/",
+          "foss": true
+        },
+        {
+          "name": "SignalRGB",
+          "id": "WhirlwindFX.SignalRgb",
+          "desc": "Synchronisation des éclairages RGB",
+          "link": "https://www.signalrgb.com/"
+        },
+        {
+          "name": "StartAllBack",
+          "id": "StartIsBack.StartAllBack",
+          "desc": "Menu Démarrer classique (payant)",
+          "link": "https://www.startallback.com/"
+        },
+        {
+          "name": "Total Commander",
+          "id": "Ghisler.TotalCommander",
+          "desc": "Gestionnaire de fichiers à deux panneaux",
+          "link": "https://www.ghisler.com/"
+        },
+        {
+          "name": "TranslucentTB",
+          "id": "CharlesMilette.TranslucentTB",
+          "desc": "Barre des tâches transparente",
+          "link": "https://translucenttb.github.io",
+          "foss": true
+        },
+        {
+          "name": "TreeSize Free",
+          "id": "JAMSoftware.TreeSize.Free",
+          "desc": "Voir ce qui remplit le disque",
+          "link": "https://www.jam-software.com/treesize_free/"
+        },
+        {
+          "name": "UniGetUI",
+          "id": "Devolutions.UniGetUI",
+          "desc": "Interface graphique pour winget et les gestionnaires de paquets",
+          "link": "https://devolutions.net/unigetui/",
+          "foss": true,
+          "fallbackIds": [
+            "MartiCliment.UniGetUI"
+          ]
+        },
+        {
+          "name": "WinRAR",
+          "id": "RARLab.WinRAR",
+          "desc": "Archiveur RAR et ZIP",
+          "link": "https://www.win-rar.com/"
+        },
+        {
+          "name": "WizTree",
+          "id": "AntibodySoftware.WizTree",
+          "desc": "Analyse ultra rapide de l'espace disque",
+          "link": "https://wiztreefree.com/"
+        }
+      ]
+    },
+    {
+      "name": "Dépannage & assistance à distance",
+      "icon": "IcoLifebuoy",
+      "gradient": "GradRed",
+      "apps": [
+        {
+          "name": "Assistance rapide",
+          "id": "msstore:9P7BP5VNWKX5",
+          "desc": "Aide à distance intégrée à Windows (raccourci Ctrl+Win+Q)",
+          "link": "https://support.microsoft.com/windows/quick-assist"
+        },
+        {
+          "name": "TeamViewer",
+          "id": "TeamViewer.TeamViewer",
+          "desc": "Prise en main à distance",
+          "link": "https://www.teamviewer.com/"
+        },
+        {
+          "name": "AnyDesk",
+          "id": "AnyDesk.AnyDesk",
+          "desc": "Prise en main à distance rapide",
+          "link": "https://anydesk.com/"
+        },
+        {
+          "name": "RustDesk",
+          "id": "RustDesk.RustDesk",
+          "desc": "Prise en main à distance libre",
+          "link": "https://rustdesk.com/",
+          "foss": true
+        },
+        {
+          "name": "UltraViewer",
+          "id": "DucFabulous.UltraViewer",
+          "desc": "Prise en main à distance simple",
+          "link": "https://www.ultraviewer.net/"
+        },
+        {
+          "name": "TightVNC",
+          "id": "GlavSoft.TightVNC",
+          "desc": "Contrôle à distance via VNC",
+          "link": "https://www.tightvnc.com/",
+          "foss": true
+        },
+        {
+          "name": "Parsec",
+          "id": "Parsec.Parsec",
+          "desc": "Bureau à distance très fluide, idéal pour les jeux",
+          "link": "https://parsec.app/"
+        },
+        {
+          "name": "Autoruns",
+          "id": "Microsoft.Sysinternals.Autoruns",
+          "desc": "Tout ce qui démarre avec Windows",
+          "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns"
+        },
+        {
+          "name": "Bulk Crap Uninstaller (BCU)",
+          "id": "Klocman.BulkCrapUninstaller",
+          "desc": "Désinstallation en masse et nettoyage des restes",
+          "link": "https://www.bcuninstaller.com/",
+          "foss": true
+        },
+        {
+          "name": "DDU (Display Driver Uninstaller)",
+          "id": "Wagnardsoft.DisplayDriverUninstaller",
+          "desc": "Supprime complètement un pilote graphique",
+          "link": "https://www.wagnardsoft.com/display-driver-uninstaller-DDU-",
+          "foss": true
+        },
+        {
+          "name": "Malwarebytes",
+          "id": "Malwarebytes.Malwarebytes",
+          "desc": "Analyse et suppression des logiciels malveillants",
+          "link": "https://www.malwarebytes.com/"
+        },
+        {
+          "name": "NVCleanstall",
+          "id": "TechPowerUp.NVCleanstall",
+          "desc": "Installation allégée des pilotes NVIDIA",
+          "link": "https://www.techpowerup.com/nvcleanstall/"
+        },
+        {
+          "name": "Process Explorer",
+          "id": "Microsoft.Sysinternals.ProcessExplorer",
+          "desc": "Gestionnaire des tâches avancé",
+          "link": "https://learn.microsoft.com/sysinternals/downloads/process-explorer"
+        },
+        {
+          "name": "Process Monitor",
+          "id": "Microsoft.Sysinternals.ProcessMonitor",
+          "desc": "Surveille fichiers, registre et processus",
+          "link": "https://docs.microsoft.com/en-us/sysinternals/downloads/procmon"
+        },
+        {
+          "name": "Revo Uninstaller",
+          "id": "RevoUninstaller.RevoUninstaller",
+          "desc": "Désinstallation complète avec nettoyage",
+          "link": "https://www.revouninstaller.com/"
+        },
+        {
+          "name": "Rufus",
+          "id": "Rufus.Rufus",
+          "desc": "Créer une clé USB démarrable",
+          "link": "https://rufus.ie/",
+          "foss": true
+        },
+        {
+          "name": "Snappy Driver Installer Origin",
+          "id": "GlennDelahoy.SnappyDriverInstallerOrigin",
+          "desc": "Installation de pilotes, même hors ligne",
+          "link": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
+          "foss": true
+        },
+        {
+          "name": "Speedtest by Ookla",
+          "id": "Ookla.Speedtest.Desktop",
+          "desc": "Tester la vitesse de la connexion",
+          "link": "https://www.speedtest.net/apps/windows"
+        },
+        {
+          "name": "System Informer",
+          "id": "WinsiderSS.SystemInformer",
+          "desc": "Surveillance avancée du système",
+          "link": "https://systeminformer.com/",
+          "foss": true
+        },
+        {
+          "name": "TCPView",
+          "id": "Microsoft.Sysinternals.TCPView",
+          "desc": "Connexions réseau en temps réel",
+          "link": "https://docs.microsoft.com/en-us/sysinternals/downloads/tcpview"
+        },
+        {
+          "name": "Ventoy",
+          "id": "Ventoy.Ventoy",
+          "desc": "Clé USB multiboot avec plusieurs ISO",
+          "link": "https://www.ventoy.net/",
+          "foss": true
+        },
+        {
+          "name": "Wise Program Uninstaller",
+          "id": "WiseCleaner.WiseProgramUninstaller",
+          "desc": "Désinstallation forcée des programmes récalcitrants",
+          "link": "https://www.wisecleaner.com/wise-program-uninstaller.html"
+        }
+      ]
+    },
+    {
+      "name": "Diagnostic matériel",
+      "icon": "IcoCpu",
+      "gradient": "GradTeal",
+      "apps": [
+        {
+          "name": "Cinebench R23",
+          "id": "Maxon.CinebenchR23",
+          "desc": "Test de performance du processeur",
+          "link": "https://www.maxon.net/en/cinebench"
+        },
+        {
+          "name": "CPU-Z",
+          "id": "CPUID.CPU-Z",
+          "desc": "Détails du processeur, de la carte mère et de la RAM",
+          "link": "https://www.cpuid.com/softwares/cpu-z.html"
+        },
+        {
+          "name": "CrystalDiskInfo",
+          "id": "CrystalDewWorld.CrystalDiskInfo",
+          "desc": "Santé des disques (SMART)",
+          "link": "https://crystalmark.info/en/software/crystaldiskinfo/",
+          "foss": true
+        },
+        {
+          "name": "CrystalDiskMark",
+          "id": "CrystalDewWorld.CrystalDiskMark",
+          "desc": "Vitesse des disques",
+          "link": "https://crystalmark.info/en/software/crystaldiskmark/",
+          "foss": true
+        },
+        {
+          "name": "GPU-Z",
+          "id": "TechPowerUp.GPU-Z",
+          "desc": "Détails de la carte graphique",
+          "link": "https://www.techpowerup.com/gpuz/"
+        },
+        {
+          "name": "HWiNFO",
+          "id": "REALiX.HWiNFO",
+          "desc": "Informations et capteurs très détaillés",
+          "link": "https://www.hwinfo.com/"
+        },
+        {
+          "name": "HWMonitor",
+          "id": "CPUID.HWMonitor",
+          "desc": "Températures, tensions et ventilateurs",
+          "link": "https://www.cpuid.com/softwares/hwmonitor.html"
+        },
+        {
+          "name": "MSI Afterburner",
+          "id": "Guru3D.Afterburner",
+          "desc": "Surveillance et réglages de la carte graphique",
+          "link": "https://www.msi.com/Landing/afterburner"
+        }
+      ]
+    },
+    {
+      "name": "Réseau & sécurité",
+      "icon": "IcoShield",
+      "gradient": "GradBlue",
+      "apps": [
+        {
+          "name": "Advanced IP Scanner",
+          "id": "Famatech.AdvancedIPScanner",
+          "desc": "Trouver les appareils du réseau local",
+          "link": "https://www.advanced-ip-scanner.com/"
+        },
+        {
+          "name": "Angry IP Scanner",
+          "id": "angryziber.AngryIPScanner",
+          "desc": "Scanner d'adresses IP et de ports",
+          "link": "https://angryip.org/",
+          "foss": true
+        },
+        {
+          "name": "Mullvad VPN",
+          "id": "MullvadVPN.MullvadVPN",
+          "desc": "VPN anonyme Mullvad",
+          "link": "https://mullvad.net/",
+          "foss": true
+        },
+        {
+          "name": "Nmap",
+          "id": "Insecure.Nmap",
+          "desc": "Exploration et audit réseau",
+          "link": "https://nmap.org/",
+          "foss": true
+        },
+        {
+          "name": "OpenVPN Connect",
+          "id": "OpenVPNTechnologies.OpenVPNConnect",
+          "desc": "Client VPN OpenVPN",
+          "link": "https://openvpn.net/"
+        },
+        {
+          "name": "Proton VPN",
+          "id": "Proton.ProtonVPN",
+          "desc": "VPN Proton avec offre gratuite",
+          "link": "https://protonvpn.com/",
+          "foss": true
+        },
+        {
+          "name": "PuTTY",
+          "id": "PuTTY.PuTTY",
+          "desc": "Client SSH et Telnet",
+          "link": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+          "foss": true
+        },
+        {
+          "name": "Simplewall",
+          "id": "Henry++.simplewall",
+          "desc": "Pare-feu simple pour contrôler les connexions",
+          "link": "https://github.com/henrypp/simplewall",
+          "foss": true
+        },
+        {
+          "name": "Tailscale",
+          "id": "Tailscale.Tailscale",
+          "desc": "Réseau privé entre vos appareils",
+          "link": "https://tailscale.com/"
+        },
+        {
+          "name": "WinSCP",
+          "id": "WinSCP.WinSCP",
+          "desc": "Transferts de fichiers SFTP et FTP",
+          "link": "https://winscp.net/",
+          "foss": true
+        },
+        {
+          "name": "WireGuard",
+          "id": "WireGuard.WireGuard",
+          "desc": "VPN moderne et rapide",
+          "link": "https://www.wireguard.com/",
+          "foss": true
+        },
+        {
+          "name": "Wireshark",
+          "id": "WiresharkFoundation.Wireshark",
+          "desc": "Analyse du trafic réseau",
+          "link": "https://www.wireshark.org/",
+          "foss": true
+        }
+      ]
+    },
+    {
+      "name": "Développement",
+      "icon": "IcoCode",
+      "gradient": "GradViolet",
+      "apps": [
+        {
+          "name": "Amazon Corretto 21 (LTS)",
+          "id": "Amazon.Corretto.21.JDK",
+          "desc": "Java 21 (Amazon Corretto)",
+          "link": "https://aws.amazon.com/corretto",
+          "foss": true
+        },
+        {
+          "name": "Amazon Corretto 25 (LTS)",
+          "id": "Amazon.Corretto.25.JDK",
+          "desc": "Java 25 (Amazon Corretto)",
+          "link": "https://aws.amazon.com/corretto",
+          "foss": true
+        },
+        {
+          "name": "Amazon Corretto 8 (LTS)",
+          "id": "Amazon.Corretto.8.JDK",
+          "desc": "Java 8 (Amazon Corretto)",
+          "link": "https://aws.amazon.com/corretto",
+          "foss": true
+        },
+        {
+          "name": "Bruno",
+          "id": "Bruno.Bruno",
+          "desc": "Client d'API, alternative à Postman",
+          "link": "https://www.usebruno.com/",
+          "foss": true
+        },
+        {
+          "name": "ChatGPT",
+          "id": "msstore:9NT1R1C2HH7J",
+          "desc": "Application ChatGPT (Microsoft Store)",
+          "link": "https://openai.com/chatgpt/download/"
+        },
+        {
+          "name": "Claude",
+          "id": "Anthropic.Claude",
+          "desc": "Application de bureau Claude",
+          "link": "https://claude.ai/download"
+        },
+        {
+          "name": "Claude Code",
+          "id": "Anthropic.ClaudeCode",
+          "desc": "Claude Code en ligne de commande",
+          "link": "https://code.claude.com/"
+        },
+        {
+          "name": "CMake",
+          "id": "Kitware.CMake",
+          "desc": "Outil de compilation multiplateforme",
+          "link": "https://cmake.org/",
+          "foss": true
+        },
+        {
+          "name": "Codex",
+          "id": "OpenAI.Codex",
+          "desc": "Agent de code OpenAI en ligne de commande",
+          "link": "https://developers.openai.com/codex/cli",
+          "foss": true
+        },
+        {
+          "name": "Cursor",
+          "id": "Anysphere.Cursor",
+          "desc": "Éditeur de code avec IA",
+          "link": "https://cursor.com/"
+        },
+        {
+          "name": "Docker Desktop",
+          "id": "Docker.DockerDesktop",
+          "desc": "Conteneurs Docker",
+          "link": "https://www.docker.com/products/docker-desktop/"
+        },
+        {
+          "name": "Fast Node Manager",
+          "id": "Schniz.fnm",
+          "desc": "Gestionnaire de versions de Node.js",
+          "link": "https://github.com/Schniz/fnm",
+          "foss": true
+        },
+        {
+          "name": "Git",
+          "id": "Git.Git",
+          "desc": "Gestion de versions Git",
+          "link": "https://git-scm.com/",
+          "foss": true
+        },
+        {
+          "name": "Git Extensions",
+          "id": "GitExtensionsTeam.GitExtensions",
+          "desc": "Interface graphique pour Git",
+          "link": "https://gitextensions.github.io/",
+          "foss": true
+        },
+        {
+          "name": "GitHub CLI",
+          "id": "GitHub.cli",
+          "desc": "GitHub en ligne de commande",
+          "link": "https://cli.github.com/",
+          "foss": true
+        },
+        {
+          "name": "GitHub Desktop",
+          "id": "GitHub.GitHubDesktop",
+          "desc": "Application GitHub",
+          "link": "https://desktop.github.com/",
+          "foss": true
+        },
+        {
+          "name": "Go",
+          "id": "GoLang.Go",
+          "desc": "Langage Go",
+          "link": "https://go.dev/",
+          "foss": true
+        },
+        {
+          "name": "gsudo",
+          "id": "gerardog.gsudo",
+          "desc": "Commande sudo pour Windows",
+          "link": "https://github.com/gerardog/gsudo",
+          "foss": true
+        },
+        {
+          "name": "Hugo",
+          "id": "Hugo.Hugo.Extended",
+          "desc": "Générateur de sites statiques",
+          "link": "https://gohugo.io",
+          "foss": true
+        },
+        {
+          "name": "ImHex",
+          "id": "WerWolv.ImHex",
+          "desc": "Éditeur hexadécimal pour développeurs",
+          "link": "https://imhex.werwolv.net/",
+          "foss": true
+        },
+        {
+          "name": "JetBrains Toolbox",
+          "id": "JetBrains.Toolbox",
+          "desc": "Installe et met à jour les IDE JetBrains",
+          "link": "https://www.jetbrains.com/toolbox/"
+        },
+        {
+          "name": "Lazygit",
+          "id": "JesseDuffield.lazygit",
+          "desc": "Git dans le terminal",
+          "link": "https://github.com/jesseduffield/lazygit/",
+          "foss": true
+        },
+        {
+          "name": "Lua",
+          "id": "rjpcomputing.luaforwindows",
+          "desc": "Langage Lua",
+          "link": "https://github.com/rjpcomputing/luaforwindows",
+          "foss": true
+        },
+        {
+          "name": "Neovim",
+          "id": "Neovim.Neovim",
+          "desc": "Éditeur de texte Vim modernisé",
+          "link": "https://neovim.io/",
+          "foss": true
+        },
+        {
+          "name": "Node.js",
+          "id": "OpenJS.NodeJS",
+          "desc": "Node.js (dernière version)",
+          "link": "https://nodejs.org/",
+          "foss": true
+        },
+        {
+          "name": "Node.js LTS",
+          "id": "OpenJS.NodeJS.LTS",
+          "desc": "Node.js (version longue durée)",
+          "link": "https://nodejs.org/",
+          "foss": true
+        },
+        {
+          "name": "Notepad++",
+          "id": "Notepad++.Notepad++",
+          "desc": "Éditeur de texte et de code",
+          "link": "https://notepad-plus-plus.org/",
+          "foss": true,
+          "default": true
+        },
+        {
+          "name": "Oh My Posh",
+          "id": "JanDeDobbeleer.OhMyPosh",
+          "desc": "Invite de commande personnalisée",
+          "link": "https://ohmyposh.dev/",
+          "foss": true
+        },
+        {
+          "name": "OpenCode",
+          "id": "SST.opencode",
+          "desc": "Agent de code IA dans le terminal",
+          "link": "https://opencode.ai/",
+          "foss": true
+        },
+        {
+          "name": "pnpm",
+          "id": "pnpm.pnpm",
+          "desc": "Gestionnaire de paquets JavaScript",
+          "link": "https://pnpm.io/",
+          "foss": true
+        },
+        {
+          "name": "Postman",
+          "id": "Postman.Postman",
+          "desc": "Test d'API",
+          "link": "https://www.postman.com/downloads/"
+        },
+        {
+          "name": "Python 3",
+          "id": "Python.Python.3.14",
+          "desc": "Langage Python",
+          "link": "https://www.python.org/",
+          "foss": true
+        },
+        {
+          "name": "Ruby",
+          "id": "RubyInstallerTeam.Ruby.4.0",
+          "desc": "Langage Ruby",
+          "link": "https://rubyinstaller.org/",
+          "foss": true
+        },
+        {
+          "name": "Rust",
+          "id": "Rustlang.Rust.MSVC",
+          "desc": "Langage Rust",
+          "link": "https://www.rust-lang.org/",
+          "foss": true
+        },
+        {
+          "name": "Starship",
+          "id": "Starship.Starship",
+          "desc": "Invite de commande rapide et personnalisable",
+          "link": "https://starship.rs/",
+          "foss": true
+        },
+        {
+          "name": "Sublime Text",
+          "id": "SublimeHQ.SublimeText.4",
+          "desc": "Éditeur de code rapide",
+          "link": "https://www.sublimetext.com/"
+        },
+        {
+          "name": "Unity Hub",
+          "id": "Unity.UnityHub",
+          "desc": "Moteur de jeu Unity",
+          "link": "https://unity.com/"
+        },
+        {
+          "name": "uv",
+          "id": "astral-sh.uv",
+          "desc": "Gestionnaire Python ultra rapide",
+          "link": "https://docs.astral.sh/uv/getting-started/installation/",
+          "foss": true
+        },
+        {
+          "name": "Vagrant",
+          "id": "Hashicorp.Vagrant",
+          "desc": "Environnements de développement virtuels",
+          "link": "https://developer.hashicorp.com/vagrant"
+        },
+        {
+          "name": "Visual Studio 2022",
+          "id": "Microsoft.VisualStudio.2022.Community",
+          "desc": "IDE Visual Studio 2022",
+          "link": "https://visualstudio.microsoft.com/"
+        },
+        {
+          "name": "Visual Studio 2026",
+          "id": "Microsoft.VisualStudio.Community",
+          "desc": "IDE Visual Studio 2026",
+          "link": "https://visualstudio.microsoft.com/"
+        },
+        {
+          "name": "Visual Studio Code",
+          "id": "Microsoft.VisualStudioCode",
+          "desc": "Éditeur de code de Microsoft",
+          "link": "https://code.visualstudio.com/",
+          "foss": true
+        },
+        {
+          "name": "VSCodium",
+          "id": "VSCodium.VSCodium",
+          "desc": "VS Code sans télémétrie",
+          "link": "https://vscodium.com/",
+          "foss": true
+        },
+        {
+          "name": "Yarn",
+          "id": "Yarn.Yarn",
+          "desc": "Gestionnaire de paquets JavaScript",
+          "link": "https://yarnpkg.com/",
+          "foss": true
+        },
+        {
+          "name": "Zed",
+          "id": "ZedIndustries.Zed",
+          "desc": "Éditeur de code très rapide",
+          "link": "https://zed.dev/",
+          "foss": true
+        }
+      ]
+    },
+    {
+      "name": "Outils Microsoft",
+      "icon": "IcoMonitor",
+      "gradient": "GradSlate",
+      "apps": [
+        {
+          "name": "DISMTools",
+          "id": "CodingWondersSoftware.DISMTools.Stable",
+          "desc": "Interface graphique pour DISM",
+          "link": "https://github.com/CodingWonders/DISMTools",
+          "foss": true
+        },
+        {
+          "name": "NTLite",
+          "id": "Nlitesoft.NTLite",
+          "desc": "Personnaliser une image Windows",
+          "link": "https://ntlite.com"
+        },
+        {
+          "name": "NuGet",
+          "id": "Microsoft.NuGet",
+          "desc": "Gestionnaire de paquets .NET",
+          "link": "https://www.nuget.org/",
+          "foss": true
+        },
+        {
+          "name": "OneDrive",
+          "id": "Microsoft.OneDrive",
+          "desc": "Stockage en ligne de Microsoft",
+          "link": "https://onedrive.live.com/"
+        },
+        {
+          "name": "PowerShell 7",
+          "id": "Microsoft.PowerShell",
+          "desc": "PowerShell 7, la version moderne",
+          "link": "https://github.com/PowerShell/PowerShell",
+          "foss": true
+        },
+        {
+          "name": "PowerToys",
+          "id": "Microsoft.PowerToys",
+          "desc": "Outils pratiques de Microsoft",
+          "link": "https://github.com/microsoft/PowerToys",
+          "foss": true
+        },
+        {
+          "name": "PsTools",
+          "id": "Microsoft.Sysinternals.PsTools",
+          "desc": "Outils d'administration en ligne de commande",
+          "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/pstools"
+        },
+        {
+          "name": "RDCMan",
+          "id": "Microsoft.Sysinternals.RDCMan",
+          "desc": "Gérer plusieurs bureaux à distance",
+          "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/rdcman"
+        },
+        {
+          "name": "Windows Terminal",
+          "id": "Microsoft.WindowsTerminal",
+          "desc": "Terminal moderne de Windows",
+          "link": "https://aka.ms/terminal",
+          "foss": true
+        }
+      ]
+    },
+    {
+      "name": "Partage & auto-hébergement",
+      "icon": "IcoDrive",
+      "gradient": "GradGreen",
+      "apps": [
+        {
+          "name": "Jellyfin Media Player",
+          "id": "Jellyfin.JellyfinMediaPlayer",
+          "desc": "Lecteur pour votre serveur Jellyfin",
+          "link": "https://jellyfin.org/",
+          "foss": true
+        },
+        {
+          "name": "Jellyfin Server",
+          "id": "Jellyfin.Server",
+          "desc": "Serveur multimédia personnel libre",
+          "link": "https://jellyfin.org/",
+          "foss": true
+        },
+        {
+          "name": "Kodi Media Center",
+          "id": "XBMCFoundation.Kodi",
+          "desc": "Centre multimédia",
+          "link": "https://kodi.tv/",
+          "foss": true
+        },
+        {
+          "name": "LocalSend",
+          "id": "LocalSend.LocalSend",
+          "desc": "Partager des fichiers en local, comme AirDrop",
+          "link": "https://localsend.org/",
+          "foss": true
+        },
+        {
+          "name": "Moonlight",
+          "id": "MoonlightGameStreamingProject.Moonlight",
+          "desc": "Recevoir le streaming de jeux",
+          "link": "https://moonlight-stream.org/",
+          "foss": true
+        },
+        {
+          "name": "NetBird",
+          "id": "Netbird.Netbird",
+          "desc": "Réseau privé entre vos appareils",
+          "link": "https://netbird.io/",
+          "foss": true
+        },
+        {
+          "name": "Nextcloud Desktop",
+          "id": "Nextcloud.NextcloudDesktop",
+          "desc": "Synchronisation avec Nextcloud",
+          "link": "https://nextcloud.com/install/#install-clients",
+          "foss": true
+        },
+        {
+          "name": "Plex Desktop",
+          "id": "Plex.Plex",
+          "desc": "Lecteur Plex",
+          "link": "https://www.plex.tv"
+        },
+        {
+          "name": "Plex Media Server",
+          "id": "Plex.PlexMediaServer",
+          "desc": "Serveur multimédia Plex",
+          "link": "https://www.plex.tv/your-media/"
+        },
+        {
+          "name": "Sunshine",
+          "id": "LizardByte.Sunshine",
+          "desc": "Serveur de streaming de jeux",
+          "link": "https://app.lizardbyte.dev/Sunshine/",
+          "foss": true
+        },
+        {
+          "name": "Syncthing",
+          "id": "Syncthing.Syncthing",
+          "desc": "Synchronisation de fichiers entre appareils",
+          "link": "https://syncthing.net/",
+          "foss": true
+        },
+        {
+          "name": "SyncTrayzor",
+          "id": "GermanCoding.SyncTrayzor",
+          "desc": "Syncthing dans la barre des tâches",
+          "link": "https://github.com/GermanCoding/SyncTrayzor"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "roots": [
+    {
+      "key": "AppRoot",
+      "label": "AppRoot",
+      "description": "Dépôt des logiciels et installateurs",
+      "folders": ["1_Systeme", "2_Drivers", "3_Desinstallation", "4_Diagnostic", "5_Reseau", "6_Securite", "7_Utilitaires", "8_Installation", "9_Backup"]
+    },
+    {
+      "key": "AdminRoot",
+      "label": "AdminRoot",
+      "description": "Boîte à outils d'administration sur le Bureau",
+      "folders": ["1_Systeme", "2_Drivers", "3_Desinstallation", "4_Diagnostic", "5_Reseau", "6_Securite", "7_Utilitaires", "8_Installation", "9_Backup"]
+    }
+  ],
+  "links": [
+    { "type": "folder", "root": "AdminRoot", "folder": "", "name": "Dépôt logiciels", "target": "AppRoot" },
+    { "type": "url", "root": "AdminRoot", "folder": "2_Drivers", "name": "NVIDIA - Pilotes", "url": "https://www.nvidia.com/en-us/drivers/" },
+    { "type": "url", "root": "AdminRoot", "folder": "2_Drivers", "name": "AMD - Pilotes", "url": "https://www.amd.com/en/support/download/drivers.html" },
+    { "type": "url", "root": "AdminRoot", "folder": "2_Drivers", "name": "Intel - Assistant pilotes", "url": "https://www.intel.com/content/www/us/en/support/detect.html" },
+    { "type": "url", "root": "AdminRoot", "folder": "2_Drivers", "name": "DDU - Display Driver Uninstaller", "url": "https://www.wagnardsoft.com/display-driver-uninstaller-ddu" },
+    { "type": "url", "root": "AdminRoot", "folder": "1_Systeme", "name": "Sysinternals", "url": "https://learn.microsoft.com/sysinternals/" },
+    { "type": "url", "root": "AdminRoot", "folder": "4_Diagnostic", "name": "CrystalDewWorld", "url": "https://crystalmark.info/en/" },
+    { "type": "url", "root": "AdminRoot", "folder": "5_Reseau", "name": "Speedtest", "url": "https://www.speedtest.net/" },
+    { "type": "url", "root": "AdminRoot", "folder": "6_Securite", "name": "VirusTotal", "url": "https://www.virustotal.com/" },
+    { "type": "url", "root": "AdminRoot", "folder": "6_Securite", "name": "O&O ShutUp10++", "url": "https://www.oo-software.com/en/shutup10" },
+    { "type": "url", "root": "AdminRoot", "folder": "8_Installation", "name": "Ninite", "url": "https://ninite.com/" }
+  ]
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Serveur Discord ClickByChris
+    url: https://discord.gg/c4jUPmvc7p
+    about: Pour une question rapide ou de l'aide en direct.
+  - name: Guide « En cas de problème »
+    url: https://github.com/christophe939/ClickByChris-Tools#en-cas-de-problème
+    about: Les solutions aux problèmes les plus courants.

@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Vérifications statiques du PowerShell (pas de pwsh sous Linux).
+
+- délimiteurs () {} [] équilibrés, en tenant compte des chaînes, here-strings et commentaires
+- guillemets typographiques interdits (PowerShell les traite comme de vrais guillemets)
+- syntaxe PowerShell 7 uniquement (?? ?. && ||) interdite : cible Windows PowerShell 5.1
+- "$var:" dans une chaîne entre guillemets doubles (interprété comme lecteur/portée)
+- fonctions *-Cbc* appelées mais jamais définies
+- éléments d'interface ($ui.X) et ressources (Ico*, Grad*…) inexistants dans le XAML
+- JSON valides et cohérents
+Usage : python3 check_ps.py <racine_projet> <dossier_contenant_xaml_names.txt>
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+meta = Path(sys.argv[2])
+names = set((meta / "xaml_names.txt").read_text(encoding="utf-8").split())
+keys = set((meta / "xaml_keys.txt").read_text(encoding="utf-8").split())
+errors, warnings = [], []
+SMART = "‘’‚‛“”„"
+SCOPES = {"env", "script", "global", "local", "private", "using", "function", "variable"}
+
+def scan(path):
+    src = path.read_text(encoding="utf-8-sig")
+    lines = src.split("\n")
+    stack = []          # (char, line)
+    i, n, line = 0, len(src), 1
+    mode = ["code"]     # pile : code | dq | sq | hdq | hsq | sub
+    pairs = {")": "(", "}": "{", "]": "["}
+    def err(msg, ln=None):
+        errors.append(f"{path.relative_to(root)}:{ln or line}: {msg}")
+    while i < n:
+        c = src[i]
+        m = mode[-1]
+        if c == "\n":
+            line += 1
+        if m in ("code", "sub"):
+            if c == "<" and src.startswith("<#", i):
+                j = src.find("#>", i + 2)
+                if j < 0:
+                    err("commentaire <# non fermé"); break
+                line += src.count("\n", i, j)
+                i = j + 2; continue
+            if c == "#":
+                j = src.find("\n", i)
+                i = n if j < 0 else j
+                continue
+            if c in SMART:
+                err(f"guillemet typographique {c!r} dans le code")
+            if c == "@" and src.startswith("@'", i) and src[i + 2:i + 3] in ("\n", "\r"):
+                mode.append("hsq"); i += 2; continue
+            if c == "@" and src.startswith('@"', i) and src[i + 2:i + 3] in ("\n", "\r"):
+                mode.append("hdq"); i += 2; continue
+            if c == "'":
+                mode.append("sq"); i += 1; continue
+            if c == '"':
+                mode.append("dq"); i += 1; continue
+            if c == "`":
+                if src[i + 1:i + 2] == "\n":
+                    line += 1
+                i += 2; continue
+            for op in ("??", "?.", "&&", "||"):
+                if src.startswith(op, i):
+                    err(f"opérateur PowerShell 7 « {op} » (incompatible 5.1)")
+            if c in "({[":
+                stack.append((c, line))
+            elif c in ")}]":
+                if c == ")" and stack and stack[-1][0] == "SUB":
+                    stack.pop(); mode.pop(); i += 1; continue
+                if not stack or stack[-1][0] != pairs[c]:
+                    err(f"« {c} » sans ouverture correspondante")
+                else:
+                    stack.pop()
+            i += 1; continue
+        if m == "sq":
+            if c in "‘’‚‛":
+                err("guillemet typographique simple dans une chaîne '…' : la chaîne se termine ici !")
+            if c == "'":
+                if src.startswith("''", i):
+                    i += 2; continue
+                mode.pop()
+            i += 1; continue
+        if m == "dq":
+            if c in "“”„":
+                err("guillemet typographique double dans une chaîne \"…\" : la chaîne se termine ici !")
+            if c == "`":
+                i += 2; continue
+            if c == '"':
+                if src.startswith('""', i):
+                    i += 2; continue
+                mode.pop(); i += 1; continue
+            if c == "$" and src.startswith("$(", i):
+                stack.append(("SUB", line)); mode.append("sub"); i += 2; continue
+            mvar = re.match(r"\$([A-Za-z_][A-Za-z0-9_]*):", src[i:])
+            if mvar and mvar.group(1).lower() not in SCOPES:
+                err(f"« ${mvar.group(1)}: » dans une chaîne : utilisez ${{{mvar.group(1)}}}: ou $($…)")
+            i += 1; continue
+        if m in ("hsq", "hdq"):
+            term = "'@" if m == "hsq" else '"@'
+            if c == "\n" and src.startswith(term, i + 1):
+                line += 1
+                mode.pop(); i += 3; continue
+            if m == "hdq" and c == "$" and src.startswith("$(", i):
+                stack.append(("SUB", line)); mode.append("sub"); i += 2; continue
+            i += 1; continue
+    if len(mode) > 1:
+        err(f"chaîne ou bloc non fermé en fin de fichier (mode {mode[-1]})")
+    for ch, ln in stack:
+        err(f"« {ch} » jamais fermé", ln)
+    return src
+
+ps_files = sorted(root.rglob("*.ps1"))
+sources = {}
+for f in ps_files:
+    sources[f] = scan(f)
+
+# fonctions définies / appelées
+defined = set()
+for s in sources.values():
+    defined |= set(re.findall(r"(?im)^\s*function\s+([A-Za-z]+-Cbc[A-Za-z]+)", s))
+called = {}
+for f, s in sources.items():
+    code = re.sub(r"(?m)#.*$", "", s)
+    for fn in re.findall(r"\b([A-Z][A-Za-z]+-Cbc[A-Za-z]+)\b", code):
+        called.setdefault(fn, set()).add(f.name)
+for fn, where in sorted(called.items()):
+    if fn not in defined:
+        errors.append(f"Fonction appelée mais jamais définie : {fn} (dans {', '.join(sorted(where))})")
+
+
+# paramètres nommés utilisés dans les appels
+params = {}
+for s in sources.values():
+    for m in re.finditer(r"(?im)^\s*function\s+([A-Za-z]+-Cbc[A-Za-z]+)\s*\{", s):
+        body = s[m.end():]
+        pm = re.match(r"\s*(?:#[^\n]*\n\s*)*param\s*\(", body, re.I)
+        names_ = set()
+        if pm:
+            depth, j = 1, pm.end()
+            while j < len(body) and depth:
+                if body[j] == "(": depth += 1
+                elif body[j] == ")": depth -= 1
+                j += 1
+            names_ = {x.lower() for x in re.findall(r"\$([A-Za-z_][A-Za-z0-9_]*)", body[pm.end():j])}
+        params[m.group(1)] = names_
+COMMON = {"erroraction", "warningaction", "verbose", "debug", "outvariable", "whatif"}
+for f, s in sources.items():
+    code = re.sub(r"(?m)^\s*#.*$", "", s)
+    for m in re.finditer(r"\b([A-Z][A-Za-z]+-Cbc[A-Za-z]+)\b", code):
+        fn = m.group(1)
+        if fn not in params: continue
+        start = m.end()
+        prev = code[max(0, m.start() - 9):m.start()]
+        if "function" in prev: continue
+        depth, j, args = 0, start, ""
+        while j < len(code):
+            ch = code[j]
+            if ch in "({[": depth += 1
+            elif ch in ")}]":
+                if depth == 0: break
+                depth -= 1
+            elif ch in "\n|;" and depth == 0:
+                if ch == "\n" and code[j - 1] == "`": j += 1; continue
+                break
+            args += ch if depth == 0 else " "
+            j += 1
+        args = re.sub(r"'[^']*'|\"[^\"]*\"", " ", args)
+        for pn in re.findall(r"(?:^|\s)-([A-Za-z]+)(?::|\b)", args):
+            low = pn.lower()
+            if low in COMMON or low in ("f", "eq", "ne", "match", "and", "or", "not", "gt", "lt", "ge", "le", "join", "split", "replace", "as", "is", "contains", "notmatch", "in", "notin", "like"):
+                continue
+            if low not in params[fn]:
+                errors.append(f"{f.name} : {fn} appelé avec -{pn}, paramètre inexistant")
+
+# éléments d'interface
+ui_refs = set()
+for f, s in sources.items():
+    ui_refs |= set(re.findall(r"\$ui\.([A-Za-z][A-Za-z0-9_]*)", s))
+    ui_refs |= set(re.findall(r"\$Global:Cbc\.UI\.([A-Za-z][A-Za-z0-9_]*)", s))
+    ui_refs |= set(re.findall(r"\$ui\[\s*'([A-Za-z0-9_]+)'\s*\]", s))
+    for lst in re.findall(r"foreach \(\$name in @\(([^)]*)\)\)", s):
+        ui_refs |= set(re.findall(r"'([A-Za-z0-9_]+)'", lst))
+methods = {"ContainsKey", "Keys", "Values", "Count", "Add", "Remove"}
+pages = ["Home", "Info", "Apps", "Runtimes", "Optimize", "Drivers", "Tools", "Shortcuts", "Contact", "Logs"]
+for p in pages:
+    ui_refs |= {f"Nav{p}", f"Page{p}"}
+for lvl in ["INFO", "WARN", "ERROR", "OK"]:
+    ui_refs |= {f"LogFilter{lvl}", f"LogCount{lvl}"}
+main = sources[root / "ClickByChris.ps1"]
+ab = re.search(r"ActionButtons\s*=\s*@\(([^)]*)\)", main, re.S)
+if ab:
+    ui_refs |= set(re.findall(r"'([A-Za-z0-9_]+)'", ab.group(1)))
+for r in sorted(ui_refs - methods):
+    if r not in names:
+        errors.append(f"Élément d'interface introuvable dans le XAML : {r}")
+
+# ressources utilisées dans le code
+res_refs = set()
+for s in sources.values():
+    res_refs |= set(re.findall(r"'((?:Ico|Grad)[A-Za-z]+)'", s))
+    res_refs |= set(re.findall(r"Get-CbcResource\s+'([A-Za-z]+)'", s))
+    res_refs |= set(re.findall(r"-Foreground\s+'([A-Za-z]+)'", s))
+for r in sorted(res_refs):
+    if r not in keys:
+        errors.append(f"Ressource XAML introuvable : {r}")
+
+# JSON
+cfg = root / "config"
+def load(name):
+    try:
+        return json.loads((cfg / name).read_text(encoding="utf-8"))
+    except Exception as e:
+        errors.append(f"JSON invalide {name} : {e}")
+        return {}
+settings, apps, runtimes, tweaks, structure, shortcuts, drivers = (
+    load("settings.json"), load("apps.json"), load("runtimes.json"), load("tweaks.json"),
+    load("structure.json"), load("shortcuts.json"), load("drivers.json"))
+def need_key(k, where):
+    if k and k not in keys:
+        errors.append(f"{where} : ressource « {k} » inexistante")
+ids = set()
+for cat in apps.get("categories", []):
+    need_key(cat.get("icon"), f"apps.json/{cat['name']}"); need_key(cat.get("gradient"), f"apps.json/{cat['name']}")
+    for a in cat["apps"]:
+        if a["id"] in ids: errors.append(f"apps.json : id en double {a['id']}")
+        ids.add(a["id"])
+        if not re.match(r"^([^.\s:]+(\.[^.\s]+)+|msstore:[0-9A-Z]{12})$", a["id"]): errors.append(f"apps.json : id suspect {a['id']}")
+        if not a.get("desc"): errors.append(f"apps.json : description manquante pour {a['name']}")
+trouble = load("troubleshoot.json")
+for t in trouble.get("remote", []):
+    need_key(t.get("icon"), f"troubleshoot.json/{t.get('id')}"); need_key(t.get("gradient"), f"troubleshoot.json/{t.get('id')}")
+    if not re.match(r"^([^.\s:]+(\.[^.\s]+)+|msstore:[0-9A-Z]{12})$", t.get("package", "")): errors.append(f"troubleshoot.json : paquet suspect {t.get('package')}")
+    _trouble_paths = globals().setdefault("_trouble_paths", [])
+    _trouble_paths.extend((pth, f"troubleshoot.json/{t.get('id')}") for pth in t.get("paths", []))
+    if not t.get("paths") and not t.get("appx"): errors.append(f"troubleshoot.json : {t.get('id')} sans moyen d'ouverture")
+fix_ids = set()
+for f in trouble.get("fixes", []):
+    need_key(f.get("icon"), f"troubleshoot.json/{f.get('id')}"); need_key(f.get("gradient"), f"troubleshoot.json/{f.get('id')}")
+    fix_ids.add(f.get("id"))
+for f in trouble.get("features", []):
+    if not f.get("features") and not f.get("script"): errors.append(f"troubleshoot.json : fonctionnalité {f.get('id')} vide")
+for p in trouble.get("panels", []):
+    need_key(p.get("icon"), f"troubleshoot.json/{p.get('name')}")
+    if not p.get("file"): errors.append(f"troubleshoot.json : panneau sans fichier {p.get('name')}")
+# chaque réparation du catalogue doit exister dans Invoke-CbcFix (et inversement)
+_fix_src = (root / "src" / "Engine" / "Troubleshoot.ps1").read_text(encoding="utf-8-sig")
+_engine_ids = set(re.findall(r"^\s*'(\w+)'\s*\{\s*\w+-Cbc\w+ -Name \$Name\s*\}", _fix_src, re.M))
+for missing in sorted(fix_ids - _engine_ids): errors.append(f"troubleshoot.json : réparation « {missing} » absente de Invoke-CbcFix")
+for extra in sorted(_engine_ids - fix_ids): errors.append(f"Invoke-CbcFix : réparation « {extra} » absente du catalogue")
+_scripts = set(re.findall(r"^\s*'(\w+)'\s*\{", _fix_src.split("function Invoke-CbcFeatureScript", 1)[1].split("function Enable-CbcSshServer", 1)[0], re.M))
+for f in trouble.get("features", []):
+    if f.get("script") and f["script"] not in _scripts: errors.append(f"troubleshoot.json : script « {f['script']} » absent de Invoke-CbcFeatureScript")
+for g in runtimes.get("groups", []):
+    need_key(g.get("icon"), "runtimes.json"); need_key(g.get("gradient"), "runtimes.json")
+    for it in g["items"]:
+        if not it.get("ids") and not it.get("feature"): errors.append(f"runtimes.json : {it['name']} sans ids ni feature")
+ACTIONS = {"registry": {"path", "name", "kind", "value"}, "service": {"name", "startup"}, "powerplan": {"scheme"},
+           "command": {"file", "apply", "undo"}, "process": {"name"}, "appx": {"packages"}}
+prof = {p["key"] for p in tweaks.get("profiles", [])}
+for p in tweaks.get("profiles", []):
+    need_key(p.get("icon"), "tweaks.json/profil"); need_key(p.get("gradient"), "tweaks.json/profil")
+tids = set()
+for t in tweaks.get("tweaks", []):
+    if t["id"] in tids: errors.append(f"tweaks.json : id en double {t['id']}")
+    tids.add(t["id"])
+    if t["profile"] not in prof: errors.append(f"tweaks.json : profil inconnu {t['profile']}")
+    for a in t["actions"]:
+        req = ACTIONS.get(a["type"])
+        if req is None: errors.append(f"tweaks.json : action inconnue {a['type']}"); continue
+        miss = req - set(a)
+        if miss: errors.append(f"tweaks.json/{t['id']} : champs manquants {miss}")
+        if a["type"] == "registry":
+            if not re.match(r"^HK(LM|CU):\\", a["path"]): errors.append(f"tweaks.json/{t['id']} : chemin registre invalide {a['path']}")
+            if a["kind"] not in {"DWord", "String", "QWord", "ExpandString", "MultiString", "Binary"}: errors.append(f"tweaks.json/{t['id']} : type {a['kind']}")
+        if a["type"] == "service" and a["startup"] not in {"Automatic", "Manual", "Disabled", "AutomaticDelayed"}:
+            errors.append(f"tweaks.json/{t['id']} : démarrage {a['startup']}")
+roots = {r["key"] for r in structure.get("roots", [])}
+for l in structure.get("links", []):
+    if l["root"] not in roots: errors.append(f"structure.json : racine inconnue {l['root']}")
+    if l["type"] == "folder" and l.get("target") not in roots: errors.append("structure.json : cible de dossier inconnue")
+TOK = {"{Desktop}", "{ProgramFiles}", "{ProgramFilesX86}", "{LocalAppData}", "{AppData}", "{ProgramData}", "{Programs}",
+       "{CommonPrograms}", "{UserProfile}", "{SystemDrive}"}
+def check_tokens(text, where):
+    for tok in re.findall(r"\{[A-Za-z0-9]+\}", text):
+        if tok not in TOK: errors.append(f"{where} : jeton de chemin inconnu {tok}")
+for _pth, _where in globals().get("_trouble_paths", []): check_tokens(_pth, _where)
+for cat in shortcuts.get("categories", []):
+    need_key(cat.get("icon"), "shortcuts.json"); need_key(cat.get("gradient"), "shortcuts.json")
+    for a in cat["apps"]:
+        if not a.get("targets") and not a.get("links"): errors.append(f"shortcuts.json : {a['name']} sans cible")
+        for t in a.get("targets", []) + a.get("links", []): check_tokens(t, f"shortcuts.json/{a['name']}")
+for cat in apps.get("categories", []):
+    for a in cat["apps"]:
+        if a.get("detect"): check_tokens(a["detect"], f"apps.json/{a['name']}")
+for k, v in settings.get("paths", {}).items(): check_tokens(v, f"settings.json/{k}")
+for v in drivers.get("vendors", []):
+    need_key(v.get("icon"), "drivers.json"); need_key(v.get("gradient"), "drivers.json")
+for r in settings.get("resources", []): need_key(r.get("icon"), "settings.json/resources")
+for q in settings.get("quickTools", []): need_key(q.get("icon"), "settings.json/quickTools")
+
+print(f"Fichiers PowerShell : {len(ps_files)}  |  fonctions Cbc définies : {len(defined)}  |  appelées : {len(called)}")
+print(f"Références interface : {len(ui_refs - methods)}  |  ressources : {len(res_refs)}")
+unused = sorted(defined - set(called))
+if unused:
+    print("Fonctions définies mais jamais appelées (info) :", ", ".join(unused))
+if errors:
+    print(f"\n{len(errors)} PROBLÈME(S) :")
+    for e in errors:
+        print("  -", e)
+    sys.exit(1)
+print("PowerShell + JSON OK")

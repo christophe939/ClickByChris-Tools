@@ -1,0 +1,57 @@
+<Grid x:Name="PageDrivers" Visibility="Collapsed" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,34,40,32">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Drivers" Style="{StaticResource PageTitle}"/>
+                    <TextBlock x:Name="DriversSubtitle" Text="Téléchargez les pilotes officiels pour votre matériel" Style="{StaticResource PageSubtitle}"/>
+                </StackPanel>
+                <Button x:Name="DriversWindowsUpdate" Grid.Column="1" Style="{StaticResource GhostButton}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                        ToolTip="Ouvre Windows Update (mises à jour facultatives : pilotes)">
+                    <StackPanel Orientation="Horizontal">
+                        <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoRefresh}" Width="16" Height="16"/>
+                        <TextBlock Text="Windows Update" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <UniformGrid x:Name="DriverCards" Columns="2" Margin="0,28,-20,0"/>
+
+            <Grid Margin="0,4,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" CornerRadius="16" Background="#103B82F6" BorderBrush="#2E3B82F6" BorderThickness="1" Padding="24,20">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoInfo}" Width="18" Height="18" Foreground="#60A5FA"/>
+                            <TextBlock Text="Conseils" Margin="10,0,0,0" FontSize="16" FontWeight="Bold" Foreground="#93C5FD" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,12,0,0" Text="•  Mettez à jour les pilotes graphiques régulièrement (surtout avant un nouveau jeu)."/>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,4,0,0" Text="•  Utilisez DDU pour repartir de zéro en cas de problème d'affichage."/>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,4,0,0" Text="•  Créez un point de restauration avant toute mise à jour de pilote."/>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,4,0,0" Text="•  Téléchargez toujours depuis les sites officiels ci-dessus."/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" CornerRadius="16" Background="#12F59E0B" BorderBrush="#33F59E0B" BorderThickness="1" Padding="24,20">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoAlert}" Width="18" Height="18" Foreground="#F59E0B"/>
+                            <TextBlock Text="Important" Margin="10,0,0,0" FontSize="16" FontWeight="Bold" Foreground="#FCD34D" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,12,0,0" Text="•  Vérifiez que le pilote correspond exactement à votre matériel."/>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,4,0,0" Text="•  Lisez les notes de version avant d'installer."/>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,4,0,0" Text="•  Fermez les jeux et logiciels avant l'installation d'un pilote."/>
+                        <TextBlock Style="{StaticResource BodyText}" Margin="0,4,0,0" Text="•  Redémarrez le PC après l'installation."/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

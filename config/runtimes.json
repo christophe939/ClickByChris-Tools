@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "name": "Visual C++ Redistributables", "icon": "IcoShield", "gradient": "GradViolet",
+      "items": [
+        { "name": "Visual C++ 2005 (x86 & x64)", "ids": ["Microsoft.VCRedist.2005.x86", "Microsoft.VCRedist.2005.x64"] },
+        { "name": "Visual C++ 2008 (x86 & x64)", "ids": ["Microsoft.VCRedist.2008.x86", "Microsoft.VCRedist.2008.x64"] },
+        { "name": "Visual C++ 2010 (x86 & x64)", "ids": ["Microsoft.VCRedist.2010.x86", "Microsoft.VCRedist.2010.x64"] },
+        { "name": "Visual C++ 2012 (x86 & x64)", "ids": ["Microsoft.VCRedist.2012.x86", "Microsoft.VCRedist.2012.x64"] },
+        { "name": "Visual C++ 2013 (x86 & x64)", "ids": ["Microsoft.VCRedist.2013.x86", "Microsoft.VCRedist.2013.x64"] },
+        { "name": "Visual C++ 2015-2022 (x86 & x64)", "ids": ["Microsoft.VCRedist.2015+.x86", "Microsoft.VCRedist.2015+.x64"], "default": true, "badge": "Recommandé" }
+      ]
+    },
+    {
+      "name": ".NET", "icon": "IcoCode", "gradient": "GradBlue",
+      "items": [
+        { "name": ".NET Desktop Runtime 10 (LTS)", "ids": ["Microsoft.DotNet.DesktopRuntime.10"], "default": true, "badge": "Recommandé" },
+        { "name": ".NET Desktop Runtime 9", "ids": ["Microsoft.DotNet.DesktopRuntime.9"], "badge": "Fin de support", "badgeColor": "#F59E0B", "note": "Seulement pour les logiciels qui l'exigent encore" },
+        { "name": ".NET Desktop Runtime 8", "ids": ["Microsoft.DotNet.DesktopRuntime.8"], "badge": "Fin de support", "badgeColor": "#F59E0B", "note": "Seulement pour les logiciels qui l'exigent encore" },
+        { "name": ".NET Framework 3.5", "feature": "NetFx3", "badge": "Fonctionnalité Windows", "badgeColor": "#60A5FA", "note": "Pour les vieux logiciels et jeux (activation via Windows Update)" }
+      ]
+    },
+    {
+      "name": "Autres composants", "icon": "IcoPackage", "gradient": "GradPink",
+      "items": [
+        { "name": "WebView2 Runtime", "ids": ["Microsoft.EdgeWebView2Runtime"], "default": true },
+        { "name": "DirectX End-User Runtime", "ids": ["Microsoft.DirectX"], "default": true, "note": "Anciennes bibliothèques DirectX utilisées par beaucoup de jeux" },
+        { "name": "XNA Framework 4.0", "ids": ["Microsoft.XNARedist"], "note": "Pour certains jeux indépendants anciens" },
+        { "name": "OpenAL", "ids": ["CreativeTechnology.OpenAL"], "note": "Audio 3D pour certains jeux" }
+      ]
+    }
+  ]
+}

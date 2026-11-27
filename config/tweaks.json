@@ -1,0 +1,153 @@
+{
+  "profiles": [
+    { "key": "safe", "name": "SAFE", "subtitle": "Optimisations sûres recommandées pour tous", "icon": "IcoShield", "gradient": "GradGreen" },
+    { "key": "gaming", "name": "GAMING", "subtitle": "Optimisations pour les performances en jeu", "icon": "IcoZap", "gradient": "GradOrange" },
+    { "key": "advanced", "name": "AVANCÉ", "subtitle": "Réservé aux utilisateurs expérimentés", "icon": "IcoAlert", "gradient": "GradRed" }
+  ],
+  "tweaks": [
+    {
+      "id": "safe-telemetry", "profile": "safe", "default": true, "risk": "low",
+      "name": "Réduire la télémétrie Windows",
+      "description": "Limite les données de diagnostic envoyées à Microsoft, désactive l'identifiant publicitaire et les expériences personnalisées.",
+      "actions": [
+        { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "name": "AllowTelemetry", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "name": "Enabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "name": "TailoredExperiencesWithDiagnosticDataEnabled", "kind": "DWord", "value": 0 },
+        { "type": "service", "name": "DiagTrack", "startup": "Disabled", "stop": true }
+      ]
+    },
+    {
+      "id": "safe-ads", "profile": "safe", "default": true, "risk": "low",
+      "name": "Désactiver les suggestions et publicités",
+      "description": "Coupe les applis installées sans demander, les suggestions du menu Démarrer et les publicités de l'Explorateur.",
+      "actions": [
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SilentInstalledAppsEnabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SystemPaneSuggestionsEnabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SoftLandingEnabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338388Enabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338389Enabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353694Enabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353696Enabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowSyncProviderNotifications", "kind": "DWord", "value": 0 }
+      ]
+    },
+    {
+      "id": "safe-bing", "profile": "safe", "default": true, "risk": "low",
+      "name": "Désactiver la recherche Bing du menu Démarrer",
+      "description": "La recherche du menu Démarrer ne cherche plus sur Internet : elle est plus rapide et ne montre que vos fichiers et applis.",
+      "actions": [
+        { "type": "registry", "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer", "name": "DisableSearchBoxSuggestions", "kind": "DWord", "value": 1 }
+      ]
+    },
+    {
+      "id": "safe-extensions", "profile": "safe", "default": true, "risk": "low",
+      "name": "Afficher les extensions de fichiers",
+      "description": "Affiche .pdf, .exe, .zip… dans l'Explorateur : indispensable pour repérer un faux document piégé.",
+      "actions": [
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "HideFileExt", "kind": "DWord", "value": 0 }
+      ]
+    },
+    {
+      "id": "safe-widgets", "profile": "safe", "default": false, "risk": "low",
+      "name": "Désactiver les Widgets (actualités, météo)",
+      "description": "Retire le panneau Widgets de Windows 11 et ses actualités, qui consomment de la mémoire en arrière-plan.",
+      "actions": [
+        { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh", "name": "AllowNewsAndInterests", "kind": "DWord", "value": 0 }
+      ]
+    },
+    {
+      "id": "safe-animations", "profile": "safe", "default": false, "risk": "low",
+      "name": "Réduire les animations",
+      "description": "Supprime les animations des fenêtres et de la barre des tâches. Utile sur les PC modestes (prend effet après reconnexion).",
+      "actions": [
+        { "type": "registry", "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "name": "MinAnimate", "kind": "String", "value": "0" },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAnimations", "kind": "DWord", "value": 0 }
+      ]
+    },
+    {
+      "id": "game-mode", "profile": "gaming", "default": true, "risk": "low",
+      "name": "Activer le mode Jeu",
+      "description": "Windows donne la priorité au jeu en cours et évite les mises à jour pendant les parties.",
+      "actions": [
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "kind": "DWord", "value": 1 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AllowAutoGameMode", "kind": "DWord", "value": 1 }
+      ]
+    },
+    {
+      "id": "game-dvr", "profile": "gaming", "default": true, "risk": "low",
+      "name": "Désactiver l'enregistrement en arrière-plan (Game DVR)",
+      "description": "Coupe la capture vidéo permanente de la Xbox Game Bar, qui coûte des images par seconde.",
+      "actions": [
+        { "type": "registry", "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_Enabled", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "name": "AppCaptureEnabled", "kind": "DWord", "value": 0 }
+      ]
+    },
+    {
+      "id": "game-power", "profile": "gaming", "default": true, "risk": "low", "laptopWarning": true,
+      "name": "Plan d'alimentation « Performances élevées »",
+      "description": "Le processeur reste à pleine vitesse. Sur un portable, la batterie se vide plus vite.",
+      "actions": [
+        { "type": "powerplan", "scheme": "SCHEME_MIN" }
+      ]
+    },
+    {
+      "id": "game-mouse", "profile": "gaming", "default": false, "risk": "low",
+      "name": "Désactiver l'accélération de la souris",
+      "description": "Le pointeur bouge exactement comme la souris : visée plus précise dans les jeux.",
+      "actions": [
+        { "type": "registry", "path": "HKCU:\\Control Panel\\Mouse", "name": "MouseSpeed", "kind": "String", "value": "0" },
+        { "type": "registry", "path": "HKCU:\\Control Panel\\Mouse", "name": "MouseThreshold1", "kind": "String", "value": "0" },
+        { "type": "registry", "path": "HKCU:\\Control Panel\\Mouse", "name": "MouseThreshold2", "kind": "String", "value": "0" }
+      ]
+    },
+    {
+      "id": "game-hags", "profile": "gaming", "default": false, "risk": "medium", "reboot": true,
+      "name": "Activer la planification GPU accélérée (HAGS)",
+      "description": "Confie la gestion de la mémoire vidéo à la carte graphique. Nécessite une carte récente et un redémarrage.",
+      "actions": [
+        { "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "HwSchMode", "kind": "DWord", "value": 2 }
+      ]
+    },
+    {
+      "id": "adv-hibernate", "profile": "advanced", "default": false, "risk": "medium", "laptopWarning": true,
+      "name": "Désactiver l'hibernation",
+      "description": "Libère plusieurs Go sur le disque système. Désactive aussi le démarrage rapide. Déconseillé sur un portable.",
+      "actions": [
+        { "type": "command", "file": "powercfg.exe", "apply": ["/hibernate", "off"], "undo": ["/hibernate", "on"] }
+      ]
+    },
+    {
+      "id": "adv-sysmain", "profile": "advanced", "default": false, "risk": "medium", "condition": "systemDriveSsd",
+      "name": "Désactiver SysMain (uniquement sur SSD)",
+      "description": "Le préchargement d'applications est inutile sur un SSD. Ignoré automatiquement si Windows est sur un disque dur.",
+      "actions": [
+        { "type": "service", "name": "SysMain", "startup": "Disabled", "stop": true }
+      ]
+    },
+    {
+      "id": "adv-search", "profile": "advanced", "default": false, "risk": "medium",
+      "name": "Désactiver l'indexation de la recherche",
+      "description": "Soulage les vieux disques durs, mais la recherche Windows et Outlook deviennent beaucoup plus lentes.",
+      "actions": [
+        { "type": "service", "name": "WSearch", "startup": "Disabled", "stop": true }
+      ]
+    },
+    {
+      "id": "adv-onedrive", "profile": "advanced", "default": false, "risk": "medium",
+      "name": "Désactiver OneDrive",
+      "description": "Empêche OneDrive de synchroniser les fichiers. À ne cocher que si la personne n'utilise pas OneDrive.",
+      "actions": [
+        { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive", "name": "DisableFileSyncNGSC", "kind": "DWord", "value": 1 },
+        { "type": "process", "name": "OneDrive" }
+      ]
+    },
+    {
+      "id": "adv-bloat", "profile": "advanced", "default": false, "risk": "high", "reversible": false,
+      "name": "Supprimer les applications superflues",
+      "description": "Retire Actualités, Météo, Solitaire, Astuces, Hub de commentaires, Clipchamp… pour l'utilisateur actuel. Réinstallables depuis le Microsoft Store.",
+      "actions": [
+        { "type": "appx", "packages": ["Microsoft.BingNews", "Microsoft.BingWeather", "Microsoft.GetHelp", "Microsoft.Getstarted", "Microsoft.MicrosoftSolitaireCollection", "Microsoft.WindowsFeedbackHub", "Clipchamp.Clipchamp", "Microsoft.MicrosoftOfficeHub", "Microsoft.PowerAutomateDesktop", "Microsoft.ZuneVideo", "Microsoft.People"] }
+      ]
+    }
+  ]
+}

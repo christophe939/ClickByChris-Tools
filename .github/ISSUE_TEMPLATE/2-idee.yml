@@ -1,0 +1,28 @@
+name: Proposer une idée
+description: Une application, une réparation, une optimisation ou une amélioration à ajouter
+labels: ["idée"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type d'idée
+      options:
+        - Application à ajouter
+        - Réparation (page Dépannage)
+        - Optimisation
+        - Interface
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: Votre idée
+      description: Ce que vous aimeriez, et à quoi cela servirait.
+    validations:
+      required: true
+  - type: input
+    id: lien
+    attributes:
+      label: Lien utile (facultatif)
+      description: Site du logiciel, identifiant winget (winget search …), article…

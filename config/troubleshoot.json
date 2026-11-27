@@ -1,0 +1,365 @@
+{
+  "remoteHelp": "Avec l'Assistance rapide (Ctrl + Win + Q), c'est vous, la personne qui aide, qui cliquez sur « Aider quelqu'un » : vous vous connectez avec votre compte Microsoft, vous obtenez un code à 6 chiffres et votre ami le saisit de son côté. Avec TeamViewer, AnyDesk, RustDesk ou UltraViewer, c'est l'inverse : il vous donne l'identifiant affiché sur son écran.",
+  "remote": [
+    {
+      "id": "quickassist",
+      "name": "Assistance rapide",
+      "desc": "Intégrée à Windows : vous lui donnez un code à 6 chiffres, il le saisit et partage son écran.",
+      "icon": "IcoChat",
+      "gradient": "GradBlue",
+      "package": "msstore:9P7BP5VNWKX5",
+      "appx": "MicrosoftCorporationII.QuickAssist",
+      "appsFolder": "MicrosoftCorporationII.QuickAssist_8wekyb3d8bbwe!App"
+    },
+    {
+      "id": "teamviewer",
+      "name": "TeamViewer",
+      "desc": "La référence de la prise en main à distance.",
+      "icon": "IcoMonitor",
+      "gradient": "GradBlue",
+      "package": "TeamViewer.TeamViewer",
+      "paths": [
+        "{ProgramFiles}\\TeamViewer\\TeamViewer.exe",
+        "{ProgramFilesX86}\\TeamViewer\\TeamViewer.exe"
+      ]
+    },
+    {
+      "id": "anydesk",
+      "name": "AnyDesk",
+      "desc": "Rapide et léger, très simple pour la personne aidée.",
+      "icon": "IcoMonitor",
+      "gradient": "GradRed",
+      "package": "AnyDesk.AnyDesk",
+      "paths": [
+        "{ProgramFilesX86}\\AnyDesk\\AnyDesk.exe",
+        "{ProgramFiles}\\AnyDesk\\AnyDesk.exe"
+      ]
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "desc": "Alternative libre et gratuite à TeamViewer.",
+      "icon": "IcoMonitor",
+      "gradient": "GradOrange",
+      "package": "RustDesk.RustDesk",
+      "paths": [
+        "{ProgramFiles}\\RustDesk\\rustdesk.exe"
+      ]
+    },
+    {
+      "id": "ultraviewer",
+      "name": "UltraViewer",
+      "desc": "Gratuit et simple, très utilisé pour le dépannage.",
+      "icon": "IcoMonitor",
+      "gradient": "GradTeal",
+      "package": "DucFabulous.UltraViewer",
+      "paths": [
+        "{ProgramFilesX86}\\UltraViewer\\UltraViewer_Desktop.exe",
+        "{ProgramFiles}\\UltraViewer\\UltraViewer_Desktop.exe"
+      ]
+    }
+  ],
+  "fixes": [
+    {
+      "id": "repair",
+      "name": "Réparer les fichiers système",
+      "desc": "Répare l'image de Windows (DISM) puis les fichiers système (SFC). À lancer en cas de plantages ou d'erreurs inexpliquées.",
+      "icon": "IcoShield",
+      "gradient": "GradTeal",
+      "duration": "10 à 30 min"
+    },
+    {
+      "id": "disk",
+      "name": "Vérifier le disque système",
+      "desc": "Analyse le disque sans redémarrer (chkdsk /scan) et programme une réparation au prochain démarrage si besoin.",
+      "icon": "IcoDrive",
+      "gradient": "GradSlate",
+      "duration": "2 à 10 min"
+    },
+    {
+      "id": "network",
+      "name": "Réinitialiser le réseau",
+      "desc": "Remet à zéro Winsock, TCP/IP et le proxy, puis vide le cache DNS. Utile quand Internet ne marche plus.",
+      "icon": "IcoGlobe",
+      "gradient": "GradBlue",
+      "duration": "1 min",
+      "reboot": true
+    },
+    {
+      "id": "dns",
+      "name": "Vider le cache DNS",
+      "desc": "Corrige les sites qui ne s'ouvrent plus après un changement de box ou de réseau.",
+      "icon": "IcoGlobe",
+      "gradient": "GradBlue",
+      "duration": "quelques secondes"
+    },
+    {
+      "id": "wureset",
+      "name": "Réparer Windows Update",
+      "desc": "Arrête les services, vide le cache des téléchargements, retire les réglages qui bloquent les mises à jour et relance une recherche.",
+      "icon": "IcoRefresh",
+      "gradient": "GradViolet",
+      "duration": "2 à 5 min",
+      "reboot": true
+    },
+    {
+      "id": "winget",
+      "name": "Réparer WinGet",
+      "desc": "Réinstalle le gestionnaire de paquets qui sert à installer les applications (module officiel Microsoft).",
+      "icon": "IcoPackage",
+      "gradient": "GradViolet",
+      "duration": "2 à 5 min"
+    },
+    {
+      "id": "time",
+      "name": "Resynchroniser l'heure",
+      "desc": "Règle la synchronisation sur pool.ntp.org et remet l'horloge à l'heure.",
+      "icon": "IcoClock",
+      "gradient": "GradAmber",
+      "duration": "quelques secondes"
+    },
+    {
+      "id": "temp",
+      "name": "Nettoyer les fichiers temporaires",
+      "desc": "Supprime les fichiers temporaires de Windows et de l'utilisateur. Les fichiers en cours d'utilisation sont ignorés.",
+      "icon": "IcoTrash",
+      "gradient": "GradAmber",
+      "duration": "1 min"
+    },
+    {
+      "id": "explorer",
+      "name": "Redémarrer l'Explorateur",
+      "desc": "Relance la barre des tâches et l'Explorateur quand ils sont figés.",
+      "icon": "IcoRefresh",
+      "gradient": "GradSlate",
+      "duration": "quelques secondes"
+    },
+    {
+      "id": "spooler",
+      "name": "Débloquer l'impression",
+      "desc": "Vide la file d'attente d'impression bloquée et redémarre le service d'impression.",
+      "icon": "IcoFile",
+      "gradient": "GradSlate",
+      "duration": "quelques secondes"
+    },
+    {
+      "id": "store",
+      "name": "Réinitialiser le Microsoft Store",
+      "desc": "Vide le cache du Store quand les téléchargements ou les mises à jour restent bloqués.",
+      "icon": "IcoPackage",
+      "gradient": "GradBlue",
+      "duration": "1 min"
+    },
+    {
+      "id": "iconcache",
+      "name": "Reconstruire le cache des icônes",
+      "desc": "Corrige les icônes blanches ou incorrectes. L'Explorateur redémarre.",
+      "icon": "IcoSparkle",
+      "gradient": "GradPink",
+      "duration": "quelques secondes"
+    },
+    {
+      "id": "battery",
+      "name": "Rapport de batterie",
+      "desc": "Génère un rapport sur l'usure de la batterie (PC portables), l'enregistre sur le Bureau et l'ouvre.",
+      "icon": "IcoActivity",
+      "gradient": "GradGreen",
+      "duration": "quelques secondes"
+    },
+    {
+      "id": "autologon",
+      "name": "Connexion automatique",
+      "desc": "Télécharge Autologon (Sysinternals, Microsoft) pour ouvrir la session sans taper le mot de passe. Signature vérifiée avant lancement.",
+      "icon": "IcoKey",
+      "gradient": "GradOrange",
+      "duration": "1 min"
+    }
+  ],
+  "features": [
+    {
+      "id": "dotnet",
+      "name": ".NET Framework 3.5 et 4.8 avancé",
+      "desc": "Nécessaire à beaucoup d'anciens logiciels et jeux.",
+      "features": [
+        "NetFx4-AdvSrvs",
+        "NetFx3"
+      ]
+    },
+    {
+      "id": "legacymedia",
+      "name": "Composants multimédias hérités",
+      "desc": "Lecteur Windows Media et DirectPlay, pour les vieux jeux.",
+      "features": [
+        "WindowsMediaPlayer",
+        "MediaPlayback",
+        "DirectPlay",
+        "LegacyComponents"
+      ]
+    },
+    {
+      "id": "wsl",
+      "name": "Sous-système Linux (WSL)",
+      "desc": "Exécuter Linux dans Windows. Redémarrage nécessaire.",
+      "features": [
+        "VirtualMachinePlatform",
+        "Microsoft-Windows-Subsystem-Linux"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "name": "Bac à sable Windows",
+      "desc": "Tester un logiciel douteux dans une fenêtre isolée (éditions Pro et plus).",
+      "features": [
+        "Containers-DisposableClientVM"
+      ]
+    },
+    {
+      "id": "hyperv",
+      "name": "Hyper-V",
+      "desc": "Machines virtuelles de Microsoft (éditions Pro et plus).",
+      "features": [
+        "Microsoft-Hyper-V-All"
+      ]
+    },
+    {
+      "id": "nfs",
+      "name": "Client NFS",
+      "desc": "Accéder aux partages réseau NFS (NAS, serveurs Linux).",
+      "features": [
+        "ServicesForNFS-ClientOnly",
+        "ClientForNFS-Infrastructure",
+        "NFS-Administration"
+      ],
+      "script": "nfs"
+    },
+    {
+      "id": "ssh",
+      "name": "Serveur OpenSSH",
+      "desc": "Prendre la main sur ce PC en ligne de commande (port 22).",
+      "script": "ssh"
+    },
+    {
+      "id": "regbackup",
+      "name": "Sauvegarde quotidienne du registre",
+      "desc": "Réactive la copie automatique du registre, désactivée par Microsoft depuis 2018.",
+      "script": "regbackup"
+    },
+    {
+      "id": "f8on",
+      "name": "Menu de démarrage F8 classique",
+      "desc": "Accès au mode sans échec avec F8 au démarrage.",
+      "script": "f8on"
+    },
+    {
+      "id": "f8off",
+      "name": "Menu de démarrage standard",
+      "desc": "Annule le menu F8 classique.",
+      "script": "f8off"
+    }
+  ],
+  "panels": [
+    {
+      "name": "Panneau de configuration",
+      "file": "control.exe",
+      "icon": "IcoToolbox"
+    },
+    {
+      "name": "Programmes et fonctionnalités",
+      "file": "appwiz.cpl",
+      "icon": "IcoPackage"
+    },
+    {
+      "name": "Gestion de l'ordinateur",
+      "file": "compmgmt.msc",
+      "icon": "IcoMonitor"
+    },
+    {
+      "name": "Propriétés système",
+      "file": "sysdm.cpl",
+      "icon": "IcoCpu"
+    },
+    {
+      "name": "Connexions réseau",
+      "file": "ncpa.cpl",
+      "icon": "IcoGlobe"
+    },
+    {
+      "name": "Options d'alimentation",
+      "file": "powercfg.cpl",
+      "icon": "IcoZap"
+    },
+    {
+      "name": "Son",
+      "file": "mmsys.cpl",
+      "icon": "IcoActivity"
+    },
+    {
+      "name": "Souris",
+      "file": "main.cpl",
+      "icon": "IcoUser"
+    },
+    {
+      "name": "Imprimantes",
+      "file": "explorer.exe",
+      "args": "shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}",
+      "icon": "IcoFile"
+    },
+    {
+      "name": "Date et heure",
+      "file": "timedate.cpl",
+      "icon": "IcoClock"
+    },
+    {
+      "name": "Région",
+      "file": "intl.cpl",
+      "icon": "IcoGlobe"
+    },
+    {
+      "name": "Sécurité et maintenance",
+      "file": "wscui.cpl",
+      "icon": "IcoShield"
+    },
+    {
+      "name": "Pare-feu Windows",
+      "file": "firewall.cpl",
+      "icon": "IcoShield"
+    },
+    {
+      "name": "Restauration du système",
+      "file": "rstrui.exe",
+      "icon": "IcoRestore"
+    },
+    {
+      "name": "Moniteur de fiabilité",
+      "file": "perfmon.exe",
+      "args": "/rel",
+      "icon": "IcoActivity"
+    },
+    {
+      "name": "Diagnostic de la mémoire",
+      "file": "mdsched.exe",
+      "icon": "IcoMemory"
+    },
+    {
+      "name": "Comptes d'utilisateurs",
+      "file": "netplwiz.exe",
+      "icon": "IcoUser"
+    },
+    {
+      "name": "Variables d'environnement",
+      "file": "rundll32.exe",
+      "args": "sysdm.cpl,EditEnvironmentVariables",
+      "icon": "IcoCode"
+    },
+    {
+      "name": "Planificateur de tâches",
+      "file": "taskschd.msc",
+      "icon": "IcoClock"
+    },
+    {
+      "name": "Éditeur du registre",
+      "file": "regedit.exe",
+      "icon": "IcoKey"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "categories": [
+    {
+      "name": "Navigateurs", "icon": "IcoGlobe", "gradient": "GradBlue",
+      "apps": [
+        { "name": "Google Chrome", "targets": ["{ProgramFiles}\\Google\\Chrome\\Application\\chrome.exe", "{ProgramFilesX86}\\Google\\Chrome\\Application\\chrome.exe", "{LocalAppData}\\Google\\Chrome\\Application\\chrome.exe"] },
+        { "name": "Mozilla Firefox", "targets": ["{ProgramFiles}\\Mozilla Firefox\\firefox.exe", "{ProgramFilesX86}\\Mozilla Firefox\\firefox.exe"] },
+        { "name": "Brave", "targets": ["{ProgramFiles}\\BraveSoftware\\Brave-Browser\\Application\\brave.exe", "{LocalAppData}\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"] },
+        { "name": "Opera GX", "targets": ["{LocalAppData}\\Programs\\Opera GX\\launcher.exe"] }
+      ]
+    },
+    {
+      "name": "Communication", "icon": "IcoChat", "gradient": "GradGreen",
+      "apps": [
+        { "name": "Discord", "targets": [], "links": ["{Programs}\\Discord Inc\\Discord.lnk"] },
+        { "name": "Telegram", "targets": ["{AppData}\\Telegram Desktop\\Telegram.exe"] },
+        { "name": "Zoom", "targets": ["{AppData}\\Zoom\\bin\\Zoom.exe", "{ProgramFiles}\\Zoom\\bin\\Zoom.exe"] },
+        { "name": "Slack", "targets": ["{LocalAppData}\\slack\\slack.exe"], "links": ["{Programs}\\Slack Technologies Inc\\Slack.lnk"] }
+      ]
+    },
+    {
+      "name": "Gaming", "icon": "IcoGamepad", "gradient": "GradOrange",
+      "apps": [
+        { "name": "Steam", "targets": ["{ProgramFilesX86}\\Steam\\steam.exe", "{ProgramFiles}\\Steam\\steam.exe"] },
+        { "name": "Epic Games Launcher", "targets": ["{ProgramFilesX86}\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe", "{ProgramFilesX86}\\Epic Games\\Launcher\\Portal\\Binaries\\Win32\\EpicGamesLauncher.exe"] },
+        { "name": "GOG Galaxy", "targets": ["{ProgramFilesX86}\\GOG Galaxy\\GalaxyClient.exe", "{ProgramFiles}\\GOG Galaxy\\GalaxyClient.exe"] },
+        { "name": "EA app", "targets": ["{ProgramFiles}\\Electronic Arts\\EA Desktop\\EA Desktop\\EADesktop.exe"] },
+        { "name": "Ubisoft Connect", "targets": ["{ProgramFilesX86}\\Ubisoft\\Ubisoft Game Launcher\\UbisoftConnect.exe"] }
+      ]
+    },
+    {
+      "name": "Multimédia", "icon": "IcoVideo", "gradient": "GradPink",
+      "apps": [
+        { "name": "Spotify", "targets": ["{AppData}\\Spotify\\Spotify.exe"] },
+        { "name": "VLC Media Player", "targets": ["{ProgramFiles}\\VideoLAN\\VLC\\vlc.exe", "{ProgramFilesX86}\\VideoLAN\\VLC\\vlc.exe"] },
+        { "name": "OBS Studio", "targets": ["{ProgramFiles}\\obs-studio\\bin\\64bit\\obs64.exe"] },
+        { "name": "Audacity", "targets": ["{ProgramFiles}\\Audacity\\Audacity.exe"] }
+      ]
+    },
+    {
+      "name": "Développement", "icon": "IcoCode", "gradient": "GradViolet",
+      "apps": [
+        { "name": "Visual Studio Code", "targets": ["{LocalAppData}\\Programs\\Microsoft VS Code\\Code.exe", "{ProgramFiles}\\Microsoft VS Code\\Code.exe"] },
+        { "name": "Git Bash", "targets": ["{ProgramFiles}\\Git\\git-bash.exe"] },
+        { "name": "PowerShell 7", "targets": ["{ProgramFiles}\\PowerShell\\7\\pwsh.exe"] }
+      ]
+    },
+    {
+      "name": "Utilitaires", "icon": "IcoToolbox", "gradient": "GradAmber",
+      "apps": [
+        { "name": "7-Zip", "targets": ["{ProgramFiles}\\7-Zip\\7zFM.exe", "{ProgramFilesX86}\\7-Zip\\7zFM.exe"] },
+        { "name": "Notepad++", "targets": ["{ProgramFiles}\\Notepad++\\notepad++.exe", "{ProgramFilesX86}\\Notepad++\\notepad++.exe"] },
+        { "name": "Everything", "targets": ["{ProgramFiles}\\Everything\\Everything.exe", "{ProgramFilesX86}\\Everything\\Everything.exe"] },
+        { "name": "PowerToys", "targets": ["{ProgramFiles}\\PowerToys\\PowerToys.exe", "{LocalAppData}\\PowerToys\\PowerToys.exe"] },
+        { "name": "ShareX", "targets": ["{ProgramFiles}\\ShareX\\ShareX.exe"] }
+      ]
+    },
+    {
+      "name": "Diagnostic", "icon": "IcoActivity", "gradient": "GradTeal",
+      "apps": [
+        { "name": "CPU-Z", "targets": ["{ProgramFiles}\\CPUID\\CPU-Z\\cpuz.exe"] },
+        { "name": "HWMonitor", "targets": ["{ProgramFiles}\\CPUID\\HWMonitor\\HWMonitor.exe"] },
+        { "name": "HWiNFO", "targets": ["{ProgramFiles}\\HWiNFO64\\HWiNFO64.exe"] },
+        { "name": "CrystalDiskInfo", "targets": ["{ProgramFiles}\\CrystalDiskInfo\\DiskInfo64.exe", "{ProgramFilesX86}\\CrystalDiskInfo\\DiskInfo32.exe"] },
+        { "name": "BCUninstaller", "targets": ["{ProgramFiles}\\BCUninstaller\\BCUninstaller.exe"], "links": ["{CommonPrograms}\\BCUninstaller\\BCUninstaller.lnk"] }
+      ]
+    }
+  ]
+}

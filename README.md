@@ -1,0 +1,386 @@
+<div align="center">
+
+<img src="assets/readme/banner.jpg" alt="Click by Chris Tools : installer, optimiser et dépanner un PC en quelques clics" width="100%">
+
+<br>
+
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.6-339BE4)](CHANGELOG.md)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-rejoindre-5865F2)](https://discord.gg/c4jUPmvc7p)
+
+**[Installer en une commande](#démarrage-rapide)** · [Télécharger le zip](https://github.com/christophe939/ClickByChris-Tools/archive/refs/heads/main.zip) · [En cas de problème](#en-cas-de-problème) · [Services Click by Chris](#besoin-dun-dépannage--click-by-chris) · [Contact](#contact-et-aide)
+
+</div>
+
+---
+
+## Sommaire
+
+- [Présentation](#présentation)
+- [Démarrage rapide](#démarrage-rapide)
+- [Ce que fait l'outil](#ce-que-fait-loutil)
+- [Guides pas à pas](#guides-pas-à-pas)
+- [Sécurité et confidentialité](#sécurité-et-confidentialité)
+- [En cas de problème](#en-cas-de-problème)
+- [Besoin d'un dépannage ? Click by Chris](#besoin-dun-dépannage--click-by-chris)
+- [Contact et aide](#contact-et-aide)
+- [Pour les développeurs](#pour-les-développeurs)
+- [Feuille de route](#feuille-de-route)
+- [Crédits et licence](#crédits-et-licence)
+
+---
+
+## Présentation
+
+**Click by Chris Tools** est un outil gratuit et open source pour Windows 10 et 11. Il réunit dans une seule fenêtre tout ce qu'il faut pour **préparer un PC neuf**, **l'optimiser** et **le dépanner**, pour soi ou pour aider ses proches, y compris à distance.
+
+Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer, il fonctionne avec ce qui est déjà présent dans Windows.
+
+**Les points forts**
+
+- **240 applications** installables en un clic (navigateurs, jeux, bureautique, outils de dépannage…), avec désinstallation et mise à jour de toutes les applications.
+- **Optimisations annulables** : chaque réglage est sauvegardé avant d'être modifié, et un point de restauration est proposé.
+- **Page Dépannage** : prise en main à distance, 14 réparations rapides (fichiers système, réseau, Windows Update…), panneaux et fonctionnalités Windows.
+- **Mode démo** pour tout découvrir sans rien modifier.
+- **Journal détaillé** de chaque opération et rapport CSV.
+- Interface en français, plein écran, thème sombre.
+
+---
+
+## Démarrage rapide
+
+### Configuration requise
+
+| | |
+|---|---|
+| **Système** | Windows 10 (version 2004 ou plus récente) ou Windows 11, 64 bits |
+| **PowerShell** | Windows PowerShell 5.1, déjà inclus dans Windows |
+| **Droits** | Administrateur : l'outil les demande au lancement (sauf en mode démo) |
+| **Internet** | Nécessaire pour installer des applications et pour certaines réparations |
+| **winget** | Inclus dans Windows 11 et Windows 10 à jour. S'il manque : page **Dépannage → Réparer WinGet** |
+
+### Méthode 1 : la commande en une ligne (recommandée)
+
+1. Faites un clic droit sur le bouton **Démarrer**, puis choisissez **Terminal** (ou **Windows PowerShell**).
+2. Collez cette commande puis appuyez sur **Entrée** :
+
+   ```powershell
+   irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1 | iex
+   ```
+
+3. Acceptez la demande d'autorisation de Windows : l'outil a besoin des droits administrateur.
+
+La commande télécharge la dernière version publiée dans les [Releases](https://github.com/christophe939/ClickByChris-Tools/releases) et **vérifie son empreinte SHA-256**. Si aucune version n'est encore publiée, elle prend directement la version du dépôt. Elle installe ensuite l'outil dans `%LOCALAPPDATA%\ClickByChris-Tools` et le lance. Un raccourci **Click by Chris Tools** est ajouté au menu Démarrer pour les fois suivantes. Relancer la commande met l'outil à jour, sans perdre vos journaux ni vos réglages.
+
+<details>
+<summary>Découvrir l'outil sans rien modifier (mode démo)</summary>
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1))) -Demo
+```
+
+Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
+
+</details>
+
+### Méthode 2 : télécharger le zip
+
+1. Téléchargez **[le zip de l'outil](https://github.com/christophe939/ClickByChris-Tools/archive/refs/heads/main.zip)** (ou, quand elle existe, la dernière version des [Releases](https://github.com/christophe939/ClickByChris-Tools/releases/latest) : fichier `ClickByChris-Tools.zip`).
+2. Faites un clic droit sur le zip → **Propriétés** → cochez **Débloquer** → **OK**. Cela évite les avertissements de Windows.
+3. Faites un clic droit sur le zip → **Extraire tout**. L'outil a besoin de tous ses fichiers : ne le lancez pas depuis l'intérieur du zip.
+4. Double-cliquez sur le lanceur de votre choix :
+
+| Lanceur | À quoi il sert |
+|---|---|
+| `Launch_Demo.cmd` | **Mode démo** : tout est simulé, rien n'est modifié. Idéal pour découvrir l'outil. |
+| `Launch_ClickByChris.cmd` | **Mode normal** : les droits administrateur sont demandés. |
+| `Launch_Debug.cmd` | Mode démo avec la console visible, pour voir une erreur si rien ne s'ouvre. |
+
+---
+
+## Ce que fait l'outil
+
+### Les pages
+
+| Page | Ce qu'elle fait |
+|---|---|
+| **Accueil** | Vue d'ensemble, accès rapide à chaque page et bouton **TOUT FAIRE** |
+| **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec un bouton « Copier le rapport » |
+| **Applications** | 240 applications en 12 catégories ; filtres, recherche, installation, désinstallation, mise à jour globale |
+| **Compatibilité** | Visual C++ (2005 à 2022), .NET Desktop Runtime, .NET Framework 3.5, WebView2, DirectX, XNA, OpenAL |
+| **Optimisation** | Trois profils (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
+| **Drivers** | Détecte la carte graphique et le fabricant du PC, ouvre les pages officielles des pilotes |
+| **Dépannage** | Assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
+| **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
+| **Raccourcis** | Crée les raccourcis des applications installées (sur le Bureau ou dans le dossier d'administration) |
+| **Contact / Aide** | Discord, e-mail, liens utiles et crédits |
+| **Logs** | Journal filtrable de toutes les opérations, copie et ouverture du fichier |
+
+### Applications
+
+- **240 applications** reprises du projet [WinUtil](https://github.com/ChrisTitusTech/winutil), décrites en français et rangées en 12 catégories : Navigateurs, Communication, Multimédia, Gaming, Bureautique & documents, Utilitaires, **Dépannage & assistance à distance**, Diagnostic matériel, Réseau & sécurité, Développement, Outils Microsoft, Partage & auto-hébergement.
+- **Recherche** sur le nom et sur l'usage : tapez « pdf », « vpn » ou « mot de passe ».
+- Boutons **Installer**, **Désinstaller** et **Tout mettre à jour**.
+- Installation avec **winget**, le gestionnaire de paquets officiel de Windows. Les installateurs viennent des sites des éditeurs, et le résultat est vérifié par le code retour de winget.
+- Les applications du **Microsoft Store** (WhatsApp, ChatGPT, Assistance rapide…) s'installent aussi.
+- Survolez une application pour voir sa description, sa source et si elle est libre (open source).
+
+### Optimisation
+
+- Trois profils : **SAFE** (confidentialité et confort, sans risque), **GAMING** (mode jeu, plan d'alimentation, Game DVR…) et **AVANCÉ** (réglages plus profonds, signalés).
+- **Avant chaque modification, la valeur d'origine est sauvegardée** : le bouton **Annuler les modifications** remet tout comme avant.
+- Un **point de restauration** est proposé avant d'appliquer. Les réglages impossibles à annuler ne s'appliquent que si ce point a bien été créé.
+
+### Dépannage
+
+| Section | Contenu |
+|---|---|
+| **Assistance à distance** | Assistance rapide (intégrée à Windows), TeamViewer, AnyDesk, RustDesk, UltraViewer : un bouton pour ouvrir, un pour installer |
+| **Réparations rapides** | Fichiers système (DISM + SFC), disque, réseau, cache DNS, Windows Update, WinGet, heure, fichiers temporaires, Explorateur, impression, Microsoft Store, cache des icônes, rapport de batterie, connexion automatique |
+| **Outils et panneaux Windows** | 20 accès directs : panneau de configuration, programmes, gestion de l'ordinateur, réseau, alimentation, restauration du système, moniteur de fiabilité, diagnostic de la mémoire… |
+| **Fonctionnalités Windows** | .NET Framework 3.5, composants multimédias hérités, WSL, Bac à sable, Hyper-V, client NFS, serveur OpenSSH, sauvegarde du registre, menu F8 |
+
+Chaque réparation affiche sa durée estimée et indique si un redémarrage sera nécessaire.
+
+### TOUT FAIRE
+
+Le bouton **TOUT FAIRE** enchaîne, dans l'ordre : point de restauration → structure de dossiers → compatibilité → applications → optimisations → raccourcis. Une fenêtre récapitulative permet de choisir les étapes avant de lancer, et un résumé s'affiche à la fin.
+
+### Affichage
+
+- L'outil s'ouvre **en plein écran**. Le bouton en haut à droite, ou la touche **F11**, bascule entre plein écran et fenêtre.
+- Pour démarrer en fenêtre, mettez `"startFullScreen": false` dans `config/settings.json`.
+
+---
+
+## Guides pas à pas
+
+### Préparer un PC neuf
+
+1. Lancez l'outil (méthode 1 ou 2). L'analyse du PC démarre toute seule.
+2. Page **Applications** : cochez vos applications. Chrome, Discord, VLC, 7-Zip et Notepad++ sont déjà cochées.
+3. Page **Compatibilité** : laissez les composants recommandés cochés.
+4. Page **Optimisation** : choisissez un profil.
+5. Cliquez sur **TOUT FAIRE**, vérifiez les étapes, puis lancez. La progression s'affiche en bas de la fenêtre et un résumé apparaît à la fin.
+
+### Aider un ami à distance
+
+1. Envoyez-lui la commande d'installation (méthode 1), à coller dans **Terminal** :
+   `irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1 | iex`
+2. Chez lui : page **Dépannage → Assistance à distance**.
+3. **Avec l'Assistance rapide** (`Ctrl + Win + Q`) : c'est **vous** qui cliquez sur « Aider quelqu'un » et qui vous connectez avec votre compte Microsoft. Vous obtenez un code à 6 chiffres que votre ami saisit de son côté.
+   **Avec TeamViewer, AnyDesk, RustDesk ou UltraViewer** : c'est l'inverse, il vous donne l'identifiant affiché sur son écran.
+4. Une fois connecté, lancez les réparations utiles : réseau, Windows Update, fichiers système…
+
+> Ne prenez la main que sur le PC de personnes qui vous l'ont demandé, et ne laissez jamais un inconnu prendre la main sur le vôtre.
+
+### Annuler des optimisations
+
+- Page **Optimisation → Annuler les modifications** : les valeurs d'origine sauvegardées sont remises en place.
+- Pour revenir plus loin en arrière : page **Dépannage → Restauration du système**, puis choisissez le point créé par l'outil (« ClickByChris - avant optimisation »).
+
+### Mettre à jour toutes les applications
+
+Page **Applications → Tout mettre à jour**. Toutes les applications que winget sait mettre à jour le sont, y compris celles installées sans l'outil.
+
+---
+
+## Sécurité et confidentialité
+
+- **Code source ouvert** : tout ce que fait l'outil est lisible dans ce dépôt.
+- **Mode démo** : toutes les actions sont simulées, aucun droit administrateur n'est demandé.
+- **Réglages annulables** : sauvegarde automatique avant chaque modification, point de restauration proposé, réglages risqués signalés.
+- **Aucune télémétrie** : l'outil n'envoie aucune donnée. Les journaux restent sur le PC, dans le dossier `Logs`.
+- **Sources officielles** : les applications sont installées avec winget depuis les sites des éditeurs. Quand une version est publiée dans les Releases, la commande en une ligne vérifie l'empreinte SHA-256 de son zip. Autologon est téléchargé chez Microsoft et sa signature numérique est vérifiée avant lancement.
+- **Pas de piratage** : l'outil n'active pas Windows ni Office illégalement. Il affiche seulement l'état d'activation.
+- Téléchargez toujours l'outil depuis ce dépôt (ou avec la commande ci-dessus).
+
+Une faille de sécurité ? Voir [SECURITY.md](SECURITY.md).
+
+---
+
+## En cas de problème
+
+<details>
+<summary><b>Rien ne s'ouvre quand je lance l'outil</b></summary>
+
+Lancez **`Launch_Debug.cmd`** : c'est le mode démo avec la console visible. Si une erreur s'affiche, faites-en une capture d'écran et envoyez-la (voir [Contact et aide](#contact-et-aide)).
+</details>
+
+<details>
+<summary><b>Un message d'erreur s'affiche au démarrage</b></summary>
+
+L'erreur est enregistrée dans le dossier **`Logs`** de l'outil : fichier `crash_*.log`, et `interface_assemblee.xaml` si c'est l'interface qui pose problème. Joignez ces fichiers à votre message.
+</details>
+
+<details>
+<summary><b>« Windows a protégé votre ordinateur » (écran bleu SmartScreen)</b></summary>
+
+Cliquez sur **Informations complémentaires**, puis **Exécuter quand même**. Pour l'éviter, débloquez le zip avant de l'extraire : clic droit → Propriétés → **Débloquer**.
+</details>
+
+<details>
+<summary><b>« L'exécution de scripts est désactivée sur ce système »</b></summary>
+
+Les lanceurs `.cmd` et la commande en une ligne contournent cette restriction pour l'outil seulement, sans rien changer à votre système. Si vous lancez `ClickByChris.ps1` à la main, utilisez :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\ClickByChris.ps1
+```
+</details>
+
+<details>
+<summary><b>La commande en une ligne affiche « téléchargement impossible »</b></summary>
+
+Vérifiez la connexion Internet, puis réessayez. Certaines connexions d'entreprise ou d'école bloquent GitHub : utilisez alors la [méthode 2](#méthode-2--télécharger-le-zip) depuis une autre connexion.
+</details>
+
+<details>
+<summary><b>« winget introuvable » ou les applications ne s'installent pas</b></summary>
+
+Page **Dépannage → Réparer WinGet**, ou installez « App Installer » depuis le Microsoft Store. Le code d'erreur exact de chaque application est indiqué dans la page **Logs**.
+</details>
+
+<details>
+<summary><b>Une application refuse de s'installer ou de se désinstaller</b></summary>
+
+- Fermez l'application si elle est ouverte, puis recommencez.
+- Spotify refuse les droits administrateur : l'outil l'installe automatiquement en mode utilisateur, dans une fenêtre séparée.
+- Les applications du Microsoft Store demandent que le Store fonctionne : en cas de blocage, utilisez **Dépannage → Réinitialiser le Microsoft Store**.
+</details>
+
+<details>
+<summary><b>Mon antivirus bloque l'outil</b></summary>
+
+Les scripts PowerShell téléchargés sur Internet déclenchent parfois une fausse alerte. Le code est entièrement lisible dans ce dépôt. Vérifiez que vous l'avez bien téléchargé ici, puis autorisez le dossier de l'outil dans votre antivirus.
+</details>
+
+<details>
+<summary><b>Je veux revenir en arrière après une optimisation</b></summary>
+
+Voir [Annuler des optimisations](#annuler-des-optimisations).
+</details>
+
+<details>
+<summary><b>L'outil est trop grand ou trop petit à l'écran</b></summary>
+
+Appuyez sur **F11** pour passer en fenêtre et la redimensionner, ou mettez `"startFullScreen": false` dans `config/settings.json`.
+</details>
+
+**Toujours bloqué ?** Ouvrez un ticket avec le formulaire [« Signaler un problème »](https://github.com/christophe939/ClickByChris-Tools/issues/new/choose). Indiquez la version de l'outil (affichée en bas de la barre latérale), votre version de Windows et le contenu du journal.
+
+---
+
+## Besoin d'un dépannage ? Click by Chris
+
+Click by Chris Tools est l'outil que j'ai créé pour mes propres dépannages. **Click by Chris**, c'est aussi un service de dépannage informatique :
+
+| | |
+|---|---|
+| **Réparation & installation** | Réparation, installation et configuration de vos appareils |
+| **Sauvegarde de données** | Sauvegarde et restauration de vos fichiers |
+| **Maintenance & assistance** | Suivi et aide, même à distance |
+| **Nettoyage & entretien** | Nettoyage système Android, Apple et Windows |
+| **Tous vos appareils** | PC, consoles, téléphones, iPhone, et l'aide pour les sites, le streaming et les jeux |
+
+- **Secteur** : Oise (60) et Seine-et-Marne (77)
+- **Réponse rapide garantie**
+- Instagram · Snapchat · TikTok : **@ClickByChris60**
+- E-mail : [chris.clickby@gmail.com](mailto:chris.clickby@gmail.com)
+
+---
+
+## Contact et aide
+
+| Moyen | Pour quoi |
+|---|---|
+| [**Discord ClickByChris**](https://discord.gg/c4jUPmvc7p) | Questions, aide en direct, nouveautés |
+| **E-mail** : [chris.clickby@gmail.com](mailto:chris.clickby@gmail.com) | Message privé, demande de dépannage |
+| **Instagram · Snapchat · TikTok** : @ClickByChris60 | Actualités et contact Click by Chris |
+| [**Tickets GitHub**](https://github.com/christophe939/ClickByChris-Tools/issues) | Signaler un bug ou proposer une idée |
+
+Pour une aide plus rapide, indiquez : la version de l'outil, votre version de Windows, ce que vous avez fait, une capture d'écran et, si possible, le contenu du journal (page **Logs → Copier**).
+
+---
+
+## Pour les développeurs
+
+### Organisation du projet
+
+```
+ClickByChris-Tools/
+├── ClickByChris.ps1          Point d'entrée (droits administrateur, chargement des modules)
+├── Launch_*.cmd              Lanceurs : normal, démo, diagnostic
+├── install.ps1               Installation en une ligne (irm … | iex)
+├── config/                   Catalogues JSON : applications, compatibilité, optimisations,
+│                             dépannage, structure, raccourcis, drivers, réglages
+├── src/
+│   ├── Core/                 Outils communs, journal
+│   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration…
+│   └── UI/                   Interface WPF : fenêtre, thème, pages XAML, actions
+├── assets/                   Logo, icône et images de cette page
+└── tools/                    Vérifications automatiques et construction de la version (Python)
+```
+
+Toutes les opérations longues tournent **en arrière-plan** : l'interface ne se fige jamais, et chaque étape est écrite dans le journal.
+
+### Ajouter une application
+
+Dans `config/apps.json`, ajoutez une ligne dans la catégorie voulue :
+
+```json
+{ "name": "LibreOffice", "id": "TheDocumentFoundation.LibreOffice", "desc": "Suite bureautique libre" }
+```
+
+L'identifiant se trouve avec `winget search libreoffice`. Pour une application du Microsoft Store : `"id": "msstore:9XXXXXXXXXXX"`. Ajoutez `"default": true` pour qu'elle soit cochée par défaut.
+
+### Ajouter une réparation ou une optimisation
+
+- **Réparation** : une entrée dans `config/troubleshoot.json` (`fixes`) et le code correspondant dans `Invoke-CbcFix` (`src/Engine/Troubleshoot.ps1`).
+- **Optimisation** : une entrée dans `config/tweaks.json`, composée d'actions `registry`, `service`, `powerplan`, `command`, `process` ou `appx`. La sauvegarde pour l'annulation est automatique.
+
+### Vérifier et construire une version
+
+Depuis la racine du dépôt (Python 3 et le module `lxml` sont nécessaires) :
+
+```bash
+python3 tools/build.py
+```
+
+Le script prépare les fichiers pour Windows (UTF-8 avec BOM, fins de ligne CRLF). Il lance cinq vérificateurs : XAML, syntaxe PowerShell 5.1 et JSON, pièges d'exécution, propriétés WPF, appels de fonctions. Il crée ensuite dans `dist/` le zip de la Release et son empreinte SHA-256.
+
+Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## Feuille de route
+
+- [x] Interface WPF fidèle aux maquettes, tâches en arrière-plan, mode démo, plein écran
+- [x] Optimisations annulables, point de restauration fiable, winget jugé par ses codes retour
+- [x] Catalogue de 240 applications, désinstallation et mise à jour globale
+- [x] Page Dépannage : assistance à distance, réparations rapides, fonctionnalités Windows
+- [x] Installation en une ligne, avec vérification SHA-256 des versions publiées
+- [x] Nouveau nom, nouveau logo en haute définition et nouvelle page
+- [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
+- [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance
+- [ ] Rapport complet du PC en HTML
+- [ ] Profils exportables (« PC gamer », « PC bureautique »…)
+- [ ] Lecteur de musique pendant les opérations (en attente)
+
+L'historique détaillé des versions est dans [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## Crédits et licence
+
+- Créé par **Click by Chris** ([@christophe939](https://github.com/christophe939)).
+- Le catalogue d'applications et une partie des réparations sont repris et adaptés de [**WinUtil**](https://github.com/ChrisTitusTech/winutil) de Chris Titus Tech (licence MIT). Détails dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Distribué sous **licence MIT** : voir [LICENSE](LICENSE).
+
+<div align="center">
+
+Si l'outil vous a rendu service, laissez une ⭐ au dépôt et parlez-en autour de vous !
+
+</div>

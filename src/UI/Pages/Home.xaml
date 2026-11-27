@@ -1,0 +1,160 @@
+<Grid x:Name="PageHome" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,34,40,32">
+            <Border x:Name="HomeDemoBanner" Visibility="Collapsed" Background="#1AF59E0B" BorderBrush="#4DF59E0B" BorderThickness="1"
+                    CornerRadius="12" Padding="16,12" Margin="0,0,0,22">
+                <StackPanel Orientation="Horizontal">
+                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoEye}" Width="18" Height="18" Foreground="#FBBF24"/>
+                    <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#FCD34D" FontSize="13"
+                               Text="Mode démo : vous pouvez tout tester, aucune modification ne sera faite sur ce PC (les actions sont simulées)."/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Bienvenue sur Click by Chris Tools" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Votre assistant tout-en-un pour préparer, optimiser et dépanner un PC Windows" Style="{StaticResource PageSubtitle}"/>
+
+            <!-- Cartes modules -->
+            <UniformGrid Columns="5" Margin="0,28,-14,0">
+                <Button Style="{StaticResource CardButton}" Margin="0,0,14,0" Tag="Info" x:Name="HomeCardInfo">
+                    <StackPanel>
+                        <Border Width="48" Height="48" CornerRadius="12" Background="{StaticResource GradViolet}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoMonitor}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Infos PC" FontSize="16" FontWeight="Bold" Margin="0,22,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="Accéder" Foreground="{StaticResource TextSecondary}"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoArrowRight}" Width="14" Height="14" Margin="6,0,0,0" Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource CardButton}" Margin="0,0,14,0" Tag="Apps" x:Name="HomeCardApps">
+                    <StackPanel>
+                        <Border Width="48" Height="48" CornerRadius="12" Background="{StaticResource GradBlue}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoPackage}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Applications" FontSize="16" FontWeight="Bold" Margin="0,22,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="Accéder" Foreground="{StaticResource TextSecondary}"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoArrowRight}" Width="14" Height="14" Margin="6,0,0,0" Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource CardButton}" Margin="0,0,14,0" Tag="Optimize" x:Name="HomeCardOptimize">
+                    <StackPanel>
+                        <Border Width="48" Height="48" CornerRadius="12" Background="{StaticResource GradOrange}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoZap}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Optimisation" FontSize="16" FontWeight="Bold" Margin="0,22,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="Accéder" Foreground="{StaticResource TextSecondary}"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoArrowRight}" Width="14" Height="14" Margin="6,0,0,0" Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource CardButton}" Margin="0,0,14,0" Tag="Tools" x:Name="HomeCardTools">
+                    <StackPanel>
+                        <Border Width="48" Height="48" CornerRadius="12" Background="{StaticResource GradGreen}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoToolbox}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Outils" FontSize="16" FontWeight="Bold" Margin="0,22,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="Accéder" Foreground="{StaticResource TextSecondary}"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoArrowRight}" Width="14" Height="14" Margin="6,0,0,0" Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource CardButton}" Margin="0,0,14,0" Tag="Runtimes" x:Name="HomeCardRuntimes">
+                    <StackPanel>
+                        <Border Width="48" Height="48" CornerRadius="12" Background="{StaticResource GradRed}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoShield}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Compatibilité" FontSize="16" FontWeight="Bold" Margin="0,22,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="Accéder" Foreground="{StaticResource TextSecondary}"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoArrowRight}" Width="14" Height="14" Margin="6,0,0,0" Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <!-- Étapes + Important -->
+            <Grid Margin="0,24,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoCheckCircle}" Width="24" Height="24" Foreground="#4ADE80"/>
+                            <TextBlock Text="Étapes à suivre" Style="{StaticResource SectionTitle}" FontSize="20" Margin="12,0,0,0"/>
+                        </StackPanel>
+                        <ItemsControl x:Name="HomeSteps">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#08FFFFFF" BorderBrush="#10FFFFFF" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentGradient}">
+                                                <TextBlock Text="{Binding Number}" FontSize="12" FontWeight="Bold" Foreground="White"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Text}" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="13.5" Foreground="#E4E4E7" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoAlertCircle}" Width="24" Height="24" Foreground="#F59E0B"/>
+                            <TextBlock Text="Important" Style="{StaticResource SectionTitle}" FontSize="20" Margin="12,0,0,0"/>
+                        </StackPanel>
+                        <ItemsControl x:Name="HomeNotes">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#12F59E0B" BorderBrush="#33F59E0B" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoAlertCircle}" Width="18" Height="18" Foreground="#F59E0B" VerticalAlignment="Top"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding}" Margin="12,0,0,0" FontSize="13.5" Foreground="#E4E4E7" TextWrapping="Wrap"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Appel à l'action -->
+            <Border Margin="0,24,0,0" CornerRadius="16" BorderBrush="#2E8B5CF6" BorderThickness="1" Padding="32,30">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1F8B5CF6" Offset="0"/>
+                        <GradientStop Color="#0D3B82F6" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="Prêt à commencer ?" FontSize="28" FontWeight="Bold" Foreground="{StaticResource TitleGradient}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Utilisez l'assistant TOUT FAIRE pour exécuter automatiquement toutes les étapes en une seule fois."
+                               Margin="0,10,0,0" FontSize="14" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                    <Button x:Name="HomeRunAll" Style="{StaticResource PrimaryButton}" Margin="0,20,0,0" HorizontalAlignment="Center" Padding="24,12">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoSparkle}" Width="18" Height="18"/>
+                            <TextBlock Text="Lancer l'assistant TOUT FAIRE" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

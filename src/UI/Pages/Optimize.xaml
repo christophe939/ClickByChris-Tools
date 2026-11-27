@@ -1,0 +1,59 @@
+<Grid x:Name="PageOptimize" Visibility="Collapsed" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,34,40,32">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Optimisation" Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="Améliorez les performances de votre PC Windows" Style="{StaticResource PageSubtitle}"/>
+                </StackPanel>
+                <Button x:Name="OptUndo" Grid.Column="1" Style="{StaticResource GhostButton}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                        ToolTip="Remet les réglages modifiés par l'outil dans leur état d'origine">
+                    <StackPanel Orientation="Horizontal">
+                        <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoUndo}" Width="16" Height="16"/>
+                        <TextBlock x:Name="OptUndoText" Text="Annuler les modifications" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <UniformGrid x:Name="OptTabs" Columns="3" Margin="0,28,-16,0"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,24,0,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="OptHeaderTile" Width="42" Height="42" CornerRadius="12" Background="{StaticResource GradGreen}">
+                            <ContentControl x:Name="OptHeaderIcon" Style="{StaticResource Icon}" Tag="{StaticResource IcoShield}" Width="20" Height="20" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="OptHeaderTitle" Text="Options SAFE" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock x:Name="OptHeaderCount" Text="0 option sélectionnée" FontSize="12.5" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="OptSelectAll" Style="{StaticResource GhostButton}" Content="Tout sélectionner" Margin="0,0,10,0"/>
+                            <Button x:Name="OptApply" Style="{StaticResource PrimaryButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoZap}" Width="16" Height="16"/>
+                                    <TextBlock Text="Appliquer" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <UniformGrid x:Name="OptOptions" Columns="2" Margin="0,0,-12,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoInfo}" Width="16" Height="16" Foreground="#60A5FA"/>
+                        <TextBlock Margin="10,0,0,0" FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Text="« Appliquer » exécute toutes les options cochées des trois profils. Un point de restauration est proposé avant, et chaque réglage peut être annulé ensuite."/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

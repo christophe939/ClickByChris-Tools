@@ -1,0 +1,23 @@
+{
+  "vendors": [
+    { "key": "nvidia", "name": "NVIDIA", "description": "Pilotes GeForce et application NVIDIA", "url": "https://www.nvidia.com/en-us/drivers/", "gradient": "GradGreen", "icon": "IcoGpu", "detect": "NVIDIA" },
+    { "key": "amd", "name": "AMD", "description": "Pilotes pour cartes graphiques AMD Radeon", "url": "https://www.amd.com/en/support/download/drivers.html", "gradient": "GradRed", "icon": "IcoGpu", "detect": "AMD" },
+    { "key": "intel", "name": "Intel", "description": "Assistant pilotes Intel (graphiques, Wi-Fi, chipset)", "url": "https://www.intel.com/content/www/us/en/support/detect.html", "gradient": "GradBlue", "icon": "IcoCpu", "detect": "Intel" },
+    { "key": "oem", "name": "Fabricant PC", "description": "Site support du fabricant (Dell, HP, Lenovo, ASUS…)", "url": "", "gradient": "GradViolet", "icon": "IcoFactory", "detect": "OEM" },
+    { "key": "ddu", "name": "Display Driver Uninstaller (DDU)", "description": "Désinstalle complètement les pilotes graphiques (à lancer en mode sans échec)", "url": "https://www.wagnardsoft.com/display-driver-uninstaller-ddu", "gradient": "GradAmber", "icon": "IcoTrash", "detect": "" }
+  ],
+  "oemSupport": [
+    { "match": "Dell", "url": "https://www.dell.com/support/home/" },
+    { "match": "HP|Hewlett", "url": "https://support.hp.com/drivers" },
+    { "match": "Lenovo", "url": "https://pcsupport.lenovo.com/" },
+    { "match": "ASUS", "url": "https://www.asus.com/support/download-center/" },
+    { "match": "Acer", "url": "https://www.acer.com/support" },
+    { "match": "MSI|Micro-Star", "url": "https://www.msi.com/support" },
+    { "match": "Gigabyte", "url": "https://www.gigabyte.com/Support" },
+    { "match": "ASRock", "url": "https://www.asrock.com/support/index.asp" },
+    { "match": "Microsoft", "url": "https://support.microsoft.com/surface" },
+    { "match": "Samsung", "url": "https://www.samsung.com/support/" },
+    { "match": "Toshiba|Dynabook", "url": "https://support.dynabook.com/" },
+    { "match": "Huawei", "url": "https://consumer.huawei.com/support/" }
+  ]
+}

@@ -1,0 +1,3 @@
+# Les fichiers sont stockés tels quels, sans conversion des fins de ligne :
+# Windows PowerShell 5.1 a besoin des .ps1 en UTF-8 avec BOM et CRLF pour afficher les accents.
+* -text

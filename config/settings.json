@@ -1,0 +1,42 @@
+{
+  "app": {
+    "name": "Click by Chris Tools",
+    "version": "2.0.0-alpha.6",
+    "year": "2026"
+  },
+  "window": {
+    "startFullScreen": true
+  },
+  "paths": {
+    "AppRoot": "{SystemDrive}\\Logiciel Pre-Installer",
+    "AdminRoot": "{Desktop}\\Administrateur"
+  },
+  "contact": {
+    "author": "ClickByChris",
+    "role": "Développeur & créateur de Click by Chris Tools",
+    "bio": "Passionné par l'optimisation Windows et l'automatisation, j'ai créé cet outil pour simplifier la préparation et le dépannage des PC Windows.",
+    "github": { "label": "github.com/christophe939", "url": "https://github.com/christophe939/ClickByChris-Tools" },
+    "email": { "label": "chris.clickby@gmail.com", "url": "mailto:chris.clickby@gmail.com" },
+    "discord": { "label": "Serveur Discord ClickByChris", "url": "https://discord.gg/c4jUPmvc7p" }
+  },
+  "resources": [
+    { "title": "Documentation", "description": "Guide d'utilisation de l'outil", "url": "https://github.com/christophe939/ClickByChris-Tools#readme", "icon": "IcoBook" },
+    { "title": "Signaler un problème", "description": "Ouvrir un ticket sur GitHub", "url": "https://github.com/christophe939/ClickByChris-Tools/issues", "icon": "IcoHelp" },
+    { "title": "Code source", "description": "Le projet complet sur GitHub", "url": "https://github.com/christophe939/ClickByChris-Tools", "icon": "IcoCode" },
+    { "title": "Crédits : WinUtil", "description": "Catalogue d'applications et réparations repris de Chris Titus Tech (licence MIT)", "url": "https://github.com/ChrisTitusTech/winutil", "icon": "IcoSparkle" }
+  ],
+  "quickTools": [
+    { "label": "Gestionnaire des tâches", "file": "taskmgr.exe", "icon": "IcoActivity" },
+    { "label": "Panneau de configuration", "file": "control.exe", "icon": "IcoMonitor" },
+    { "label": "Programmes installés", "file": "appwiz.cpl", "icon": "IcoPackage" },
+    { "label": "Gestionnaire de périphériques", "file": "devmgmt.msc", "icon": "IcoCpu" },
+    { "label": "Gestion des disques", "file": "diskmgmt.msc", "icon": "IcoDrive" },
+    { "label": "Services", "file": "services.msc", "icon": "IcoToolbox" },
+    { "label": "Observateur d'événements", "file": "eventvwr.msc", "icon": "IcoFile" },
+    { "label": "Windows Update", "file": "ms-settings:windowsupdate", "icon": "IcoRefresh" },
+    { "label": "Nettoyage de disque", "file": "cleanmgr.exe", "icon": "IcoTrash" },
+    { "label": "Moniteur de ressources", "file": "resmon.exe", "icon": "IcoActivity" },
+    { "label": "Informations système", "file": "msinfo32.exe", "icon": "IcoInfo" },
+    { "label": "Configuration système", "file": "msconfig.exe", "icon": "IcoZap" }
+  ]
+}

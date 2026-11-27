@@ -1,0 +1,92 @@
+# Journal des versions
+
+## [2.0.0-alpha.6] — 2026-11-27
+
+### Nouveau
+- **Nouveau nom : Click by Chris Tools** (dépôt `ClickByChris-Tools`), aligné sur la marque Click by Chris.
+- **Nouveau logo en haute définition**, à fond transparent, et une icône dédiée pour la fenêtre et la barre des tâches.
+- **Nouvelle page GitHub** : bannière, présentation complète, services Click by Chris et contact.
+- **La commande d'installation marche sans version publiée** : si les Releases sont vides, elle récupère directement la version du dépôt.
+
+### Modifié
+- Commande d'installation : `irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1 | iex`.
+- L'outil s'installe dans `%LOCALAPPDATA%\ClickByChris-Tools`, avec le raccourci **Click by Chris Tools** dans le menu Démarrer.
+
+## [2.0.0-alpha.5] — 2026-11-27
+
+### Nouveau
+- **README entièrement réécrit** : présentation, démarrage rapide, rôle de chaque page, guides pas à pas, sécurité, solutions aux problèmes courants, contact.
+- **Nouvelle installation en une ligne** (`irm … | iex`) :
+  - télécharge la dernière version publiée et vérifie son empreinte SHA-256 ;
+  - installe l'outil dans `%LOCALAPPDATA%\ClickByChris-Tools`, en gardant les journaux et les réglages personnels lors d'une mise à jour ;
+  - ajoute un raccourci au menu Démarrer ;
+  - option `-Demo` pour découvrir l'outil sans rien modifier.
+- Formulaires GitHub pour signaler un problème ou proposer une idée, guide de contribution (`CONTRIBUTING.md`) et politique de sécurité (`SECURITY.md`).
+- Les outils de vérification et de construction (`tools/`) sont inclus dans le dépôt.
+
+### Corrigé
+- Assistance rapide : c'est la personne qui aide qui obtient le code à 6 chiffres, et la personne aidée qui le saisit. Le texte de la page Dépannage disait l'inverse.
+
+## [2.0.0-alpha.4] — 2026-11-27
+
+### Nouveau
+- **240 applications** reprises de WinUtil (Chris Titus Tech, licence MIT), traduites et rangées en 12 catégories, dont **Dépannage & assistance à distance** (Assistance rapide, TeamViewer, AnyDesk, RustDesk, UltraViewer, Malwarebytes, outils Sysinternals, désinstalleurs, pilotes…).
+- Page Applications : filtres par catégorie, recherche sur le nom et l'usage (« pdf », « vpn »…), colonnes automatiques, boutons **Désinstaller** et **Tout mettre à jour**.
+- Applications du Microsoft Store (identifiants `msstore:`), par exemple WhatsApp, ChatGPT et l'Assistance rapide.
+- Nouvelle page **Dépannage** :
+  - assistance à distance : ouvrir ou installer chaque outil, avec un mode d'emploi pour aider un ami ;
+  - 14 réparations rapides : fichiers système (DISM + SFC), disque, réseau, cache DNS, Windows Update, WinGet, heure, fichiers temporaires, Explorateur, impression, Microsoft Store, cache des icônes, rapport de batterie, connexion automatique ;
+  - 20 panneaux et outils Windows ;
+  - 10 fonctionnalités Windows (.NET 3.5, WSL, Bac à sable, Hyper-V, NFS, OpenSSH, sauvegarde du registre, menu F8…).
+
+### Différences volontaires avec WinUtil
+- « Réparer Windows Update » ne supprime que les réglages qui bloquent les mises à jour : WinUtil efface toutes les stratégies du PC (registre et stratégies de groupe).
+- Autologon n'est lancé qu'après vérification de sa signature Microsoft.
+- Les runtimes .NET et Visual C++ restent dans la page Compatibilité.
+
+## [2.0.0-alpha.3] — 2026-11-26
+
+### Nouveau
+- **Plein écran au démarrage** : la fenêtre occupe tout l'écran, barre des tâches comprise.
+- Le bouton en haut à droite, ou la touche **F11**, bascule entre plein écran et fenêtre redimensionnable. Le double-clic sur la barre du haut, Win+Haut et Win+Bas passent aussi d'un mode à l'autre.
+- Réglage `window.startFullScreen` dans `config/settings.json` pour démarrer en fenêtre.
+
+### Corrigé
+- La demande de confirmation à la fermeture (opération en cours) est rattachée à la fenêtre principale et ne peut plus passer derrière.
+
+## [2.0.0-alpha.2] — 2026-11-26
+
+### Corrigé
+- Plantage au démarrage pendant la création des cartes « Infos PC » (« La propriété HorizontalAlignment est introuvable ») : dans `New-CbcIconTile` et `New-CbcCategoryCard`, une variable locale portait le même nom qu'un paramètre texte (PowerShell ne distingue pas les majuscules), ce qui transformait l'élément d'interface en texte.
+- Variable locale `$switch` renommée (nom réservé par PowerShell dans les blocs `switch`).
+- La console n'est plus masquée quand l'outil est lancé depuis un terminal déjà ouvert (`Launch_Debug.cmd`, lancement manuel).
+
+### Vérifications ajoutées
+- Nouveaux contrôles automatiques avant chaque version : paramètres écrasés par une variable du même nom, valeurs parasites dans la sortie des fonctions, variables non définies, propriétés WPF inexistantes, valeurs d'énumération invalides, appels de fonctions (arguments, paramètres obligatoires), chaînes de format et expressions régulières.
+
+## [2.0.0-alpha.1] — 2026-11-26
+
+Refonte complète de l'outil.
+
+### Nouveau
+- Interface **WPF** inspirée des maquettes : barre latérale, 10 pages, barre d'actions, thème sombre violet, icônes vectorielles, fenêtre sans bordure.
+- Toutes les opérations tournent **en arrière-plan** : l'interface ne gèle plus pendant les installations ; bouton « Arrêter ».
+- **Mode démo** (`Launch_Demo.cmd`) : tout est simulé, idéal pour découvrir l'outil. `Launch_Debug.cmd` lance la même démo en gardant la console visible pour diagnostiquer un problème de démarrage.
+- Catalogues **JSON** (`config/`) : ajouter une appli ou un réglage ne demande plus de toucher au code.
+- Optimisations **annulables** (sauvegarde de l'état d'origine) avec niveau de risque affiché.
+- Point de restauration via CIM : fonctionne aussi avec PowerShell 7 ; la limite « un point par 24 h » est levée le temps de la création.
+- winget : un seul appel par appli, résultat lu dans le **code retour** (plus d'analyse du texte français/anglais), identifiants de repli.
+- Spotify installé en mode utilisateur (son installateur refuse les droits administrateur).
+- Infos PC enrichies (type de RAM, disque SSD/NVMe, activation, temps allumé) + « Copier le rapport ».
+- Drivers : détection de la carte graphique et du fabricant, lien direct vers le bon site.
+- Outils : chemins configurables et sauvegardés, aperçu des dossiers, accès aux outils Windows de dépannage.
+- Raccourcis : seules les applis réellement installées sont proposées, destination au choix.
+- Logs : filtres fonctionnels, compteurs, copie, rapport CSV après chaque opération.
+
+### Retiré
+- Bouton d'activation Windows/Office (script tiers de contournement de licence).
+- Désactivation de Windows Defender, désactivation du service de partage de connexion, suppression de l'appli Xbox / Courrier / Mobile connecté en mode « safe ».
+- Lecteur de musique (mis en attente) et code en double.
+
+## [1.0.0] — 2026-06-16
+- Première version publique (PowerShell + WinForms).

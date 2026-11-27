@@ -1,0 +1,260 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Click by Chris Tools"
+        Width="1440" Height="900" MinWidth="1100" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0A12" Foreground="#F4F4F5"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal">
+    <Window.Resources>
+        <!--THEME-->
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Halo lumineux en fond (comme les maquettes) -->
+        <Grid Grid.ColumnSpan="2" IsHitTestVisible="False" ClipToBounds="True">
+            <Ellipse Width="1150" Height="900" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="380,-430,0,0">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#803B1A73" Offset="0"/>
+                        <GradientStop Color="#003B1A73" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Ellipse Width="1050" Height="850" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-320,-330">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#7012306B" Offset="0"/>
+                        <GradientStop Color="#0012306B" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Ellipse Width="950" Height="750" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="80,0,0,-380">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#604A1442" Offset="0"/>
+                        <GradientStop Color="#004A1442" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+        </Grid>
+
+        <!-- ================= BARRE LATÉRALE ================= -->
+        <Border Grid.Column="0" Background="#E60B0B13" BorderBrush="#14FFFFFF" BorderThickness="0,0,1,0">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="22,26,22,20">
+                    <Border Width="46" Height="46" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1">
+                        <Image x:Name="LogoImage" Margin="3" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Click by Chris" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TitleGradient}"/>
+                        <TextBlock Text="Tools" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                    </StackPanel>
+                </StackPanel>
+                <Border DockPanel.Dock="Top" Height="1" Background="#12FFFFFF" Margin="0,0,0,12"/>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="20,12,20,20">
+                    <Border x:Name="DemoBadge" Visibility="Collapsed" Background="#26F59E0B" BorderBrush="#66F59E0B"
+                            BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoEye}" Width="15" Height="15" Foreground="#FBBF24"/>
+                            <TextBlock Text="MODE DÉMO : aucune modification" Margin="8,0,0,0" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="#FBBF24" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="VersionText" Text="Version 2.0.0" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+                    <TextBlock x:Name="CopyrightText" Text="© 2026 ClickByChris" HorizontalAlignment="Center" FontSize="11" Foreground="#52525B" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Border DockPanel.Dock="Bottom" Height="1" Background="#12FFFFFF"/>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="NavPanel">
+                        <RadioButton x:Name="NavHome" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHome}" Content="Accueil" IsChecked="True"/>
+                        <RadioButton x:Name="NavInfo" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoMonitor}" Content="Infos PC"/>
+                        <RadioButton x:Name="NavApps" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoPackage}" Content="Applications"/>
+                        <RadioButton x:Name="NavRuntimes" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoShield}" Content="Compatibilité"/>
+                        <RadioButton x:Name="NavOptimize" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoZap}" Content="Optimisation"/>
+                        <RadioButton x:Name="NavDrivers" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoDrive}" Content="Drivers"/>
+                        <RadioButton x:Name="NavTroubleshoot" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLifebuoy}" Content="Dépannage"/>
+                        <RadioButton x:Name="NavTools" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoToolbox}" Content="Outils"/>
+                        <RadioButton x:Name="NavShortcuts" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLink}" Content="Raccourcis"/>
+                        <RadioButton x:Name="NavContact" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHelp}" Content="Contact / Aide"/>
+                        <RadioButton x:Name="NavLogs" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoFile}" Content="Logs"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ================= CONTENU ================= -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid x:Name="PagesHost" Grid.Row="0">
+                <!--PAGE:Home-->
+                <!--PAGE:Info-->
+                <!--PAGE:Apps-->
+                <!--PAGE:Runtimes-->
+                <!--PAGE:Optimize-->
+                <!--PAGE:Drivers-->
+                <!--PAGE:Troubleshoot-->
+                <!--PAGE:Tools-->
+                <!--PAGE:Shortcuts-->
+                <!--PAGE:Contact-->
+                <!--PAGE:Logs-->
+            </Grid>
+
+            <!-- Barre d'actions -->
+            <Border Grid.Row="1" Background="#D90C0C15" BorderBrush="#14FFFFFF" BorderThickness="0,1,0,0">
+                <Grid>
+                    <ProgressBar x:Name="TaskProgress" Style="{StaticResource SlimProgress}" VerticalAlignment="Top" Height="3"
+                                 Minimum="0" Maximum="100" Value="0" Visibility="Collapsed"/>
+                    <Grid Margin="24,14,24,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <WrapPanel x:Name="ActionPills" VerticalAlignment="Center">
+                            <Button x:Name="BtnScan" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Analyser le matériel et Windows">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoScan}" Width="16" Height="16"/>
+                                    <TextBlock Text="Scan PC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnApps" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Installer les applications cochées">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoPackage}" Width="16" Height="16"/>
+                                    <TextBlock Text="Installer apps" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnRuntimes" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Installer les composants de compatibilité cochés">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoShield}" Width="16" Height="16"/>
+                                    <TextBlock Text="Compatibilité" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnOptimize" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Appliquer les optimisations cochées">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoZap}" Width="16" Height="16"/>
+                                    <TextBlock Text="Optimisation" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnStructure" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Créer la structure de dossiers">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoTree}" Width="16" Height="16"/>
+                                    <TextBlock Text="Structure" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnShortcuts" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Créer les raccourcis cochés">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoLink}" Width="16" Height="16"/>
+                                    <TextBlock Text="Raccourcis" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnRestore" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Créer un point de restauration Windows">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoRestore}" Width="16" Height="16"/>
+                                    <TextBlock Text="Restauration" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <StackPanel x:Name="TaskStatusPanel" Visibility="Collapsed" Margin="0,0,14,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="TaskStatusText" Text="" FontSize="12" MaxWidth="300" Foreground="{StaticResource TextSecondary}"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <Button x:Name="BtnStop" Style="{StaticResource GhostButton}" Visibility="Collapsed" Margin="0,0,10,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoStop}" Width="15" Height="15"/>
+                                    <TextBlock Text="Arrêter" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnClearLogs" Style="{StaticResource DangerButton}" Margin="0,0,10,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoTrash}" Width="15" Height="15"/>
+                                    <TextBlock Text="Vider logs" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnRunAll" Style="{StaticResource PrimaryButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoSparkle}" Width="16" Height="16"/>
+                                    <TextBlock Text="TOUT FAIRE" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Boutons de fenêtre (réduire / agrandir / fermer) -->
+            <StackPanel x:Name="CaptionButtons" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Top" Panel.ZIndex="50" Visibility="Collapsed">
+                <Button x:Name="BtnMin" Style="{StaticResource CaptionButton}" ToolTip="Réduire">
+                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoMinimize}" Width="14" Height="14"/>
+                </Button>
+                <Button x:Name="BtnMax" Style="{StaticResource CaptionButton}" ToolTip="Plein écran (F11)">
+                    <ContentControl x:Name="MaxIcon" Style="{StaticResource Icon}" Tag="{StaticResource IcoMaximize}" Width="13" Height="13"/>
+                </Button>
+                <Button x:Name="BtnClose" Style="{StaticResource CaptionClose}" ToolTip="Fermer">
+                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoClose}" Width="14" Height="14"/>
+                </Button>
+            </StackPanel>
+
+            <!-- Notification -->
+            <Border x:Name="Toast" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,46,26,0"
+                    Panel.ZIndex="60" Visibility="Collapsed" Background="#F21A1A24" BorderBrush="#2EFFFFFF"
+                    BorderThickness="1" CornerRadius="12" Padding="16,12">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.5" Color="Black"/>
+                </Border.Effect>
+                <StackPanel Orientation="Horizontal">
+                    <ContentControl x:Name="ToastIcon" Style="{StaticResource Icon}" Tag="{StaticResource IcoCheckCircle}"
+                                    Width="18" Height="18" Foreground="#4ADE80"/>
+                    <TextBlock x:Name="ToastText" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="13" MaxWidth="420" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ================= FENÊTRE DE DIALOGUE ================= -->
+        <Grid x:Name="DialogOverlay" Grid.ColumnSpan="2" Visibility="Collapsed" Background="#B3050508" Panel.ZIndex="100">
+            <Border Background="#FF14141D" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="18"
+                    MaxWidth="780" MinWidth="520" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40" Padding="28">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.55" Color="Black"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Border x:Name="DialogIconTile" Width="42" Height="42" CornerRadius="12" Background="{StaticResource AccentGradient}">
+                            <ContentControl x:Name="DialogIcon" Style="{StaticResource Icon}" Tag="{StaticResource IcoSparkle}"
+                                            Width="20" Height="20" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="DialogTitle" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Text="Titre"/>
+                    </StackPanel>
+                    <TextBlock x:Name="DialogMessage" Grid.Row="1" Margin="0,14,0,0" TextWrapping="Wrap" LineHeight="20"
+                               Foreground="{StaticResource TextSecondary}" FontSize="13"/>
+                    <ScrollViewer Grid.Row="2" Margin="0,16,0,0" MaxHeight="460" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="DialogContent"/>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                        <Button x:Name="DialogSecondary" Style="{StaticResource GhostButton}" Content="Annuler" Margin="0,0,10,0"/>
+                        <Button x:Name="DialogPrimary" Style="{StaticResource PrimaryButton}" Content="Confirmer"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

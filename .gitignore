@@ -1,0 +1,18 @@
+# Fichiers générés par l'outil
+Logs/
+Temp/
+*.log
+rapport_*.csv
+
+# Réglages personnels (page Outils > Sauvegarder)
+config/settings.user.json
+
+# Construction (python3 tools/build.py)
+dist/
+__pycache__/
+
+# Divers
+Thumbs.db
+desktop.ini
+.vscode/
+*.zip

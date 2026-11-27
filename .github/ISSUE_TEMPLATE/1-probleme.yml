@@ -1,0 +1,61 @@
+name: Signaler un problème
+description: Quelque chose ne marche pas dans Click by Chris Tools
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler un problème ! Plus il y a de détails, plus la correction sera rapide.
+        Avant d'envoyer, jetez un œil à la section [En cas de problème](https://github.com/christophe939/ClickByChris-Tools#en-cas-de-problème) du README.
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'outil
+      description: Affichée en bas de la barre latérale de l'outil.
+      placeholder: 2.0.0-alpha.6
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Version de Windows
+      options:
+        - Windows 11
+        - Windows 10
+        - Autre
+    validations:
+      required: true
+  - type: dropdown
+    id: lancement
+    attributes:
+      label: Comment l'outil a été lancé
+      options:
+        - Commande en une ligne (irm … | iex)
+        - Launch_ClickByChris.cmd
+        - Launch_Demo.cmd
+        - Launch_Debug.cmd
+    validations:
+      required: true
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Que s'est-il passé ?
+      description: Ce que vous avez fait, ce que vous attendiez, et ce qui s'est passé à la place.
+      placeholder: "Ex. : page Applications, j'ai coché Steam puis cliqué sur Installer, et une erreur est apparue…"
+    validations:
+      required: true
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal ou message d'erreur
+      description: |
+        Collez le contenu de `Logs\crash_*.log`, ou celui de la page Logs (bouton Copier).
+        Vous pouvez aussi glisser une capture d'écran dans ce champ.
+      render: text
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: Vérifications
+      options:
+        - label: J'ai essayé avec Launch_Debug.cmd pour voir l'erreur
+        - label: J'ai lu la section « En cas de problème » du README
