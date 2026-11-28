@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Click by Chris Tools",
-    "version": "2.0.0-alpha.6",
+    "version": "2.0.0-alpha.7",
     "year": "2026"
   },
   "window": {
@@ -14,10 +14,13 @@
   "contact": {
     "author": "ClickByChris",
     "role": "Développeur & créateur de Click by Chris Tools",
-    "bio": "Passionné par l'optimisation Windows et l'automatisation, j'ai créé cet outil pour simplifier la préparation et le dépannage des PC Windows.",
+    "bio": "Passionné par l'optimisation Windows et l'automatisation, j'ai créé cet outil pour simplifier la préparation et le dépannage des PC Windows. Click by Chris, c'est aussi un service de dépannage dans l'Oise (60) et en Seine-et-Marne (77), avec réponse rapide garantie.",
     "github": { "label": "github.com/christophe939", "url": "https://github.com/christophe939/ClickByChris-Tools" },
     "email": { "label": "chris.clickby@gmail.com", "url": "mailto:chris.clickby@gmail.com" },
-    "discord": { "label": "Serveur Discord ClickByChris", "url": "https://discord.gg/c4jUPmvc7p" }
+    "discord": { "label": "Serveur Discord ClickByChris", "url": "https://discord.gg/c4jUPmvc7p" },
+    "instagram": { "label": "@ClickByChris60", "url": "https://www.instagram.com/clickbychris60/" },
+    "snapchat": { "label": "@ClickByChris60", "url": "https://www.snapchat.com/add/clickbychris60" },
+    "tiktok": { "label": "@ClickByChris60", "url": "https://www.tiktok.com/@clickbychris60" }
   },
   "resources": [
     { "title": "Documentation", "description": "Guide d'utilisation de l'outil", "url": "https://github.com/christophe939/ClickByChris-Tools#readme", "icon": "IcoBook" },

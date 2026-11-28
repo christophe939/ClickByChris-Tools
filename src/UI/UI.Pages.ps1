@@ -680,6 +680,24 @@ function Initialize-CbcContactPage {
     foreach ($name in @('ContactGithub', 'ContactEmail', 'ContactDiscord')) {
         $ui[$name].Add_Click({ Open-CbcUrl ([string]$this.Tag) })
     }
+    # Réseaux sociaux : une carte par réseau, masquée si absente des réglages
+    $social = @(
+        @{ Key = 'instagram'; Name = 'ContactInstagram' },
+        @{ Key = 'snapchat'; Name = 'ContactSnapchat' },
+        @{ Key = 'tiktok'; Name = 'ContactTiktok' }
+    )
+    foreach ($s in $social) {
+        $entry = $c.($s.Key)
+        $btn = $ui[$s.Name]
+        if ($null -eq $btn) { continue }
+        if ($null -eq $entry -or -not $entry.url) {
+            $btn.Visibility = 'Collapsed'
+            continue
+        }
+        $ui[($s.Name + 'Label')].Text = [string]$entry.label
+        $btn.Tag = [string]$entry.url
+        $btn.Add_Click({ Open-CbcUrl ([string]$this.Tag) })
+    }
     $ui.ContactFooterVersion.Text = ('{0} v{1}' -f $Global:Cbc.Settings.app.name, $Global:Cbc.Settings.app.version)
     $ui.ContactResources.Children.Clear()
     foreach ($r in @($Global:Cbc.Settings.resources)) {

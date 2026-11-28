@@ -62,11 +62,12 @@
                 <StackPanel DockPanel.Dock="Bottom" Margin="20,12,20,20">
                     <Border x:Name="DemoBadge" Visibility="Collapsed" Background="#26F59E0B" BorderBrush="#66F59E0B"
                             BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,12">
-                        <StackPanel Orientation="Horizontal">
-                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoEye}" Width="15" Height="15" Foreground="#FBBF24"/>
+                        <DockPanel LastChildFill="True">
+                            <ContentControl DockPanel.Dock="Left" Style="{StaticResource Icon}" Tag="{StaticResource IcoEye}" Width="15" Height="15"
+                                            Foreground="#FBBF24" VerticalAlignment="Center"/>
                             <TextBlock Text="MODE DÉMO : aucune modification" Margin="8,0,0,0" FontSize="11" FontWeight="SemiBold"
                                        Foreground="#FBBF24" TextWrapping="Wrap" VerticalAlignment="Center"/>
-                        </StackPanel>
+                        </DockPanel>
                     </Border>
                     <TextBlock x:Name="VersionText" Text="Version 2.0.0" HorizontalAlignment="Center" FontSize="11" Foreground="{StaticResource TextMuted}"/>
                     <TextBlock x:Name="CopyrightText" Text="© 2026 ClickByChris" HorizontalAlignment="Center" FontSize="11" Foreground="#52525B" Margin="0,2,0,0"/>
