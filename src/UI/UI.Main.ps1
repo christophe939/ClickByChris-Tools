@@ -162,15 +162,19 @@ function Import-CbcConfiguration {
         AppRoot   = [string]$Global:Cbc.Settings.paths.AppRoot
         AdminRoot = [string]$Global:Cbc.Settings.paths.AdminRoot
     }
-    # Chemins personnalisés (page Outils > Sauvegarder)
+    # Réglages personnels : chemins (page Outils > Sauvegarder) et choix des statistiques anonymes
+    $Global:Cbc.StatsConsent = $null
     $userFile = Join-Path $cfg 'settings.user.json'
     if (Test-Path -LiteralPath $userFile) {
         try {
             $user = Read-CbcJson $userFile
-            $appRoot = [string](Get-CbcProp $user.paths 'AppRoot' '')
-            $adminRoot = [string](Get-CbcProp $user.paths 'AdminRoot' '')
+            $userPaths = Get-CbcProp $user 'paths' $null
+            $appRoot = [string](Get-CbcProp $userPaths 'AppRoot' '')
+            $adminRoot = [string](Get-CbcProp $userPaths 'AdminRoot' '')
             if ($appRoot) { $Global:Cbc.Paths.AppRoot = $appRoot }
             if ($adminRoot) { $Global:Cbc.Paths.AdminRoot = $adminRoot }
+            $stats = Get-CbcProp (Get-CbcProp $user 'privacy' $null) 'stats' $null
+            if ($null -ne $stats) { $Global:Cbc.StatsConsent = [bool]$stats }
         }
         catch { }
     }

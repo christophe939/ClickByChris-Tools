@@ -2,7 +2,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="40,34,40,32">
             <TextBlock Text="Contact / Aide" Style="{StaticResource PageTitle}"/>
-            <TextBlock Text="Besoin d'aide ? Contactez-moi ou consultez les ressources" Style="{StaticResource PageSubtitle}"/>
+            <TextBlock Text="Besoin d'aide ? Envoyez une demande, contactez-moi ou consultez les ressources" Style="{StaticResource PageSubtitle}"/>
 
             <!-- Profil -->
             <Border Margin="0,28,0,0" CornerRadius="16" BorderBrush="#2E8B5CF6" BorderThickness="1" Padding="32,30">
@@ -22,6 +22,73 @@
                     <TextBlock x:Name="ContactRole" Text="Développeur" FontSize="14" Foreground="#C4B5FD" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                     <TextBlock x:Name="ContactBio" Text="" FontSize="13" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center"
                                TextAlignment="Center" TextWrapping="Wrap" MaxWidth="640" Margin="0,12,0,0" LineHeight="20"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Demande d'aide : envoyée sur le serveur Discord Click by Chris (via le relais) -->
+            <Border Style="{StaticResource Card}" Margin="0,24,0,0" Padding="28,24">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="46" Height="46" CornerRadius="12" Background="{StaticResource GradAmber}" VerticalAlignment="Top">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoLifebuoy}" Width="22" Height="22" Foreground="White"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Demande d'aide" FontSize="19" FontWeight="Bold"/>
+                            <TextBlock Text="Un problème avec votre PC ? Décrivez-le ici : votre demande arrive directement chez Click by Chris."
+                                       Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,22,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="18"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Votre prénom ou pseudo" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TicketName" Style="{StaticResource Field}" Tag="Ex. : Julie" MaxLength="60"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Comment vous répondre ? *" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TicketContact" Style="{StaticResource Field}" Tag="E-mail, pseudo Discord ou téléphone" MaxLength="120"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Type de problème" Style="{StaticResource FieldLabel}" Margin="0,18,0,9"/>
+                    <WrapPanel x:Name="TicketCategories"/>
+
+                    <TextBlock Text="Décrivez le problème *" Style="{StaticResource FieldLabel}" Margin="0,10,0,7"/>
+                    <TextBox x:Name="TicketMessage" Style="{StaticResource FieldArea}" Height="130" MaxLength="3000"
+                             Tag="Que se passe-t-il ? Depuis quand ? Un message d'erreur s'affiche ?"/>
+
+                    <CheckBox x:Name="TicketAttach" Style="{StaticResource CheckRow}" IsChecked="True" Margin="0,14,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Joindre les infos du PC" FontWeight="SemiBold"/>
+                            <TextBlock Text="Windows, processeur, mémoire, carte graphique, stockage et erreurs rencontrées dans l'outil. Jamais le nom du PC ni votre nom d'utilisateur."
+                                       Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </CheckBox>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Votre demande est envoyée au serveur Discord privé de Click by Chris, uniquement pour vous répondre."
+                                   Foreground="{StaticResource TextMuted}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <Button x:Name="TicketSend" Grid.Column="1" Style="{StaticResource PrimaryButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoArrowRight}" Width="16" Height="16"/>
+                                <TextBlock x:Name="TicketSendText" Text="Envoyer la demande" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
                 </StackPanel>
             </Border>
 
@@ -107,6 +174,27 @@
 
             <TextBlock Text="Ressources utiles" Style="{StaticResource SectionTitle}" FontSize="22" Margin="0,30,0,0"/>
             <UniformGrid x:Name="ContactResources" Columns="3" Margin="0,16,-18,0"/>
+
+            <!-- Statistiques anonymes (facultatives, visibles si le relais est configuré) -->
+            <Border x:Name="StatsCard" Style="{StaticResource Card}" Margin="0,24,0,0" Padding="24,18" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="40" Height="40" CornerRadius="11" Background="{StaticResource GradBlue}" VerticalAlignment="Center">
+                        <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoActivity}" Width="20" Height="20" Foreground="White"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="Statistiques anonymes" FontSize="15.5" FontWeight="Bold"/>
+                        <TextBlock Text="Aidez Click by Chris à améliorer l'outil : version, Windows, type de PC et résultat des opérations. Jamais de nom, de nom du PC ni de fichier."
+                                   Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <CheckBox x:Name="StatsSwitch" Grid.Column="2" Style="{StaticResource SwitchToggle}" ToolTip="Activer ou désactiver les statistiques anonymes"/>
+                </Grid>
+            </Border>
 
             <Border Style="{StaticResource Card}" Margin="0,24,0,0" Padding="20">
                 <StackPanel HorizontalAlignment="Center">

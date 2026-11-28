@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.9-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.10-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -45,6 +45,7 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 - **Optimisations annulables** : chaque réglage est sauvegardé avant d'être modifié, et un point de restauration est proposé.
 - **Page Dépannage** : prise en main à distance, 14 réparations rapides (fichiers système, réseau, Windows Update…), panneaux et fonctionnalités Windows.
 - **Rapport PC** à remettre au client : bilan de santé du PC et opérations réalisées, prêt à imprimer ou à enregistrer en PDF.
+- **Demande d'aide intégrée** : on décrit son problème dans l'outil, et la demande arrive directement sur le Discord Click by Chris.
 - **Mode démo** pour tout découvrir sans rien modifier.
 - **Journal détaillé** de chaque opération et rapport CSV.
 - Interface en français, plein écran, thème sombre.
@@ -145,7 +146,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | **Dépannage** | Assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
 | **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
 | **Raccourcis** | Crée les raccourcis des applications installées (sur le Bureau ou dans le dossier d'administration) |
-| **Contact / Aide** | Discord, e-mail, réseaux sociaux, liens utiles et crédits |
+| **Contact / Aide** | Demande d'aide envoyée sur le Discord Click by Chris, statistiques anonymes (facultatives), Discord, e-mail, réseaux sociaux, liens utiles et crédits |
 | **Logs** | Journal filtrable de toutes les opérations, copie et ouverture du fichier |
 
 ### Applications
@@ -190,6 +191,12 @@ Le bouton **Rapport PC** (barre d'actions) ou **Rapport HTML** (page Infos PC) c
 - une zone de signature et vos coordonnées.
 
 Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `Documents\Click by Chris\Rapports`. Il s'ouvre dans le navigateur, où le bouton **Imprimer ou enregistrer en PDF** le transforme en PDF. Il est créé sur le PC : rien n'est envoyé sur Internet.
+
+### Demande d'aide et statistiques anonymes
+
+- **Demande d'aide** (page Contact / Aide) : prénom, moyen de vous répondre (e-mail, pseudo Discord ou téléphone), type de problème et description. Les infos du PC peuvent être jointes : Windows, processeur, mémoire, carte graphique, stockage et erreurs rencontrées dans l'outil, jamais le nom du PC ni le nom d'utilisateur. La demande arrive sur le serveur Discord privé de Click by Chris, avec un numéro (`T-XXXXX`). Sans connexion, elle est copiée et l'outil propose de l'envoyer par Discord ou par e-mail.
+- **Statistiques anonymes, facultatives** : au premier lancement, l'outil demande votre accord. Si vous acceptez, il envoie à chaque lancement et à chaque opération : la version de l'outil, la version de Windows, le type de PC, le processeur, la mémoire, la carte graphique, le nom de l'opération, son résultat et sa durée. Vous pouvez changer d'avis à tout moment dans la page Contact / Aide.
+- Les deux passent par un petit relais hébergé chez Cloudflare, dont le code est dans le dossier [`relais`](relais). Il protège les liens Discord, bloque les abus et n'enregistre rien.
 
 ### Affichage
 
@@ -244,7 +251,8 @@ Page **Applications → Tout mettre à jour**. Toutes les applications que winge
 - **Code source ouvert** : tout ce que fait l'outil est lisible dans ce dépôt.
 - **Mode démo** : toutes les actions sont simulées, aucun droit administrateur n'est demandé.
 - **Réglages annulables** : sauvegarde automatique avant chaque modification, point de restauration proposé, réglages risqués signalés.
-- **Aucune télémétrie** : l'outil n'envoie aucune donnée. Les journaux restent sur le PC, dans le dossier `Logs`, et les rapports PC dans `Documents\Click by Chris\Rapports`.
+- **Statistiques anonymes, et seulement avec votre accord** : rien n'est envoyé sans votre réponse à la question posée au premier lancement, et ce choix se change dans la page Contact / Aide. Elles ne contiennent jamais de nom, de nom du PC, de fichier ni d'adresse IP (voir [Demande d'aide et statistiques anonymes](#demande-daide-et-statistiques-anonymes)). Les journaux restent sur le PC, dans le dossier `Logs`, et les rapports PC dans `Documents\Click by Chris\Rapports`.
+- **Demande d'aide** : elle n'est envoyée que lorsque vous cliquez sur « Envoyer la demande », avec ce que vous avez écrit et, si vous le cochez, les infos du PC (sans nom du PC ni nom d'utilisateur).
 - **Sources officielles** : les applications sont installées avec winget depuis les sites des éditeurs. Quand une version est publiée dans les Releases, la commande en une ligne vérifie l'empreinte SHA-256 de son zip. Autologon est téléchargé chez Microsoft et sa signature numérique est vérifiée avant lancement.
 - **Pas de piratage** : l'outil n'active pas Windows ni Office illégalement. Il affiche seulement l'état d'activation.
 - Téléchargez toujours l'outil depuis ce dépôt (ou avec la commande ci-dessus).
@@ -374,6 +382,7 @@ ClickByChris-Tools/
 │   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration, rapport PC…
 │   └── UI/                   Interface WPF : fenêtre, thème, pages XAML, actions
 ├── assets/                   Logo, icône et images de cette page
+├── relais/                   Relais Cloudflare vers Discord (demandes d'aide, statistiques) et son guide
 └── tools/                    Vérifications automatiques et construction de la version (Python)
 ```
 
@@ -417,7 +426,7 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Installation en une ligne, avec vérification SHA-256 des versions publiées
 - [x] Nouveau nom, nouveau logo en haute définition et nouvelle page
 - [x] Rapport PC en HTML à remettre au client : bilan de santé, opérations réalisées, impression en PDF
-- [ ] Demande d'aide (ticket) envoyée au serveur Discord Click by Chris, et statistiques d'utilisation anonymes et facultatives
+- [x] Demande d'aide (ticket) envoyée au serveur Discord Click by Chris, et statistiques d'utilisation anonymes et facultatives
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance
 - [ ] Profils exportables (« PC gamer », « PC bureautique »…)
