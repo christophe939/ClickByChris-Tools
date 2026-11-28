@@ -1,5 +1,15 @@
 # Journal des versions
 
+## [2.0.0-alpha.9] — 2026-11-28
+
+### Corrigé
+- Rapport PC imprimé : la mise en page « petit écran » ne s'applique plus sur une feuille A4. Le rapport garde ses colonnes, comme à l'écran.
+- Rapport PC imprimé : le navigateur n'ajoute plus son en-tête et son pied de page (adresse du fichier sur le PC, date). Les marges sont gérées par le rapport, sur chaque page.
+
+### Nouveau
+- Bilan de santé : un disque de données ou de sauvegarde presque plein (moins de 10 % libres) est signalé.
+- Bilan de santé : l'usure de la batterie est aussi lue avec le rapport de batterie de Windows, quand les informations WMI ne sont pas disponibles (le cas de beaucoup de PC portables).
+
 ## [2.0.0-alpha.8] — 2026-11-28
 
 ### Nouveau

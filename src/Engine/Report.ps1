@@ -84,6 +84,26 @@ function Get-CbcHealthInfo {
         }
     }
     catch { }
+    if ($null -eq $h.BatteryHealth) {
+        $xmlPath = Join-Path $env:TEMP ('cbc_batterie_{0}.xml' -f $PID)
+        try {
+            & powercfg.exe /batteryreport /xml /output $xmlPath 2>&1 | Out-Null
+            if (Test-Path -LiteralPath $xmlPath) {
+                $doc = New-Object System.Xml.XmlDocument
+                [void]$doc.Load($xmlPath)
+                $bat = @($doc.BatteryReport.Batteries.Battery) | Where-Object { $_ } | Select-Object -First 1
+                if ($bat) {
+                    $design = [double]$bat.DesignCapacity
+                    $fullCap = [double]$bat.FullChargeCapacity
+                    if ($design -gt 0 -and $fullCap -gt 0) {
+                        $h.BatteryHealth = [Math]::Min(100, [int][Math]::Round(100 * $fullCap / $design))
+                    }
+                }
+            }
+        }
+        catch { }
+        finally { Remove-Item -LiteralPath $xmlPath -Force -ErrorAction SilentlyContinue }
+    }
 
     return [pscustomobject]$h
 }
@@ -174,9 +194,9 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;break-i
 .signbox{height:72px;border:1.5px dashed #c8ced8;border-radius:8px}
 .contact{margin-top:14px;font-size:12.5px;text-align:center}
 .fine{margin-top:4px;font-size:11px;color:var(--muted);text-align:center}
-@media (max-width:760px){.cards{grid-template-columns:1fr 1fr}.grid2,.sign{grid-template-columns:1fr}.page{padding:24px;margin:0;border-radius:0}.head{flex-wrap:wrap}.meta{text-align:left}}
-@page{size:A4;margin:12mm}
-@media print{html{background:#fff}body{font-size:12.5px}.no-print{display:none!important}.page{box-shadow:none;margin:0;max-width:none;padding:0;border-radius:0}.logo{width:76px;height:76px}.head{gap:16px}h1{font-size:23px}.kicker{font-size:10px;letter-spacing:.16em}.meta{font-size:11.5px}section{margin-top:18px}.cards{gap:8px}.card{padding:8px 10px}.checks li{padding:6px 10px}.edit{min-height:27px}.edit.tall{min-height:46px}td,th{padding:5px 7px}.edit:empty:before{content:""}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:auto}h2{break-after:avoid}}
+@media screen and (max-width:760px){.cards{grid-template-columns:1fr 1fr}.grid2,.sign{grid-template-columns:1fr}.page{padding:24px;margin:0;border-radius:0}.head{flex-wrap:wrap}.meta{text-align:left}}
+@page{size:A4;margin:0}
+@media print{html{background:#fff}body{font-size:12.5px}.no-print{display:none!important}.page{box-shadow:none;margin:0;max-width:none;padding:11mm 12mm;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.logo{width:76px;height:76px}.head{gap:16px}h1{font-size:23px}.kicker{font-size:10px;letter-spacing:.16em}.meta{font-size:11.5px}section{margin-top:18px}.cards{gap:8px}.card{padding:8px 10px}.checks li{padding:6px 10px}.edit{min-height:27px}.edit.tall{min-height:46px}td,th{padding:5px 7px}.edit:empty:before{content:""}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:auto}h2{break-after:avoid}}
 '@
 }
 
@@ -201,6 +221,16 @@ function Get-CbcHealthRows {
         if ($sys.FreePct -lt 10) { [void]$rows.Add((New-CbcCheckRow 'bad' 'Espace disque' ($txt + '. Il faut libérer de la place : Windows ralentit fortement.') 'Critique')) }
         elseif ($sys.FreePct -lt 20) { [void]$rows.Add((New-CbcCheckRow 'warn' 'Espace disque' ($txt + '. Pensez à faire un peu de ménage.') 'À surveiller')) }
         else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Espace disque' $txt 'Bon')) }
+    }
+
+    # Autres disques presque pleins (disque de données, de sauvegarde…)
+    foreach ($d in @($Health.Disks)) {
+        if ($d.Letter -eq $env:SystemDrive -or $d.FreePct -ge 10) { continue }
+        $name = 'Disque {0}' -f $d.Letter
+        if ($d.Label) { $name += ' « {0} »' -f $d.Label }
+        $pct = '{0} %' -f $d.FreePct
+        if ($d.FreePct -lt 1) { $pct = 'moins de 1 %' }
+        [void]$rows.Add((New-CbcCheckRow 'warn' $name ('{0} Go libres sur {1} Go ({2} libre) : ce disque est presque plein.' -f $d.FreeGB, $d.SizeGB, $pct) 'Presque plein'))
     }
 
     # Type de disque
