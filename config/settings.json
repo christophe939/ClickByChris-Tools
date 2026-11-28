@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Click by Chris Tools",
-    "version": "2.0.0-alpha.9",
+    "version": "2.0.0-alpha.10",
     "year": "2026"
   },
   "window": {
@@ -22,9 +22,13 @@
     "snapchat": { "label": "@ClickByChris60", "url": "https://www.snapchat.com/add/clickbychris60" },
     "tiktok": { "label": "@ClickByChris60", "url": "https://www.tiktok.com/@clickbychris60" }
   },
+  "support": {
+    "relayUrl": "",
+    "ticketCategories": ["PC lent", "Virus ou publicités", "Windows ou mises à jour", "Logiciels", "Matériel (écran, clavier, batterie…)", "Internet ou Wi-Fi", "Autre"]
+  },
   "resources": [
     { "title": "Documentation", "description": "Guide d'utilisation de l'outil", "url": "https://github.com/christophe939/ClickByChris-Tools#readme", "icon": "IcoBook" },
-    { "title": "Signaler un problème", "description": "Ouvrir un ticket sur GitHub", "url": "https://github.com/christophe939/ClickByChris-Tools/issues", "icon": "IcoHelp" },
+    { "title": "Signaler un bug", "description": "Un bug dans l'outil ? Ouvrez une issue sur GitHub", "url": "https://github.com/christophe939/ClickByChris-Tools/issues", "icon": "IcoHelp" },
     { "title": "Code source", "description": "Le projet complet sur GitHub", "url": "https://github.com/christophe939/ClickByChris-Tools", "icon": "IcoCode" },
     { "title": "Crédits : WinUtil", "description": "Catalogue d'applications et réparations repris de Chris Titus Tech (licence MIT)", "url": "https://github.com/ChrisTitusTech/winutil", "icon": "IcoSparkle" }
   ],

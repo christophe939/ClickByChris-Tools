@@ -149,6 +149,8 @@ function Invoke-CbcScan {
             $Global:Cbc.LaptopDefaultsApplied = $true
         }
         Show-CbcToast 'Informations PC récupérées'
+        # Premier lancement : accord pour les statistiques anonymes (si le relais est configuré)
+        try { Invoke-CbcSupportStartup } catch { Write-CbcLog ('Statistiques : {0}' -f $_.Exception.Message) 'WARN' }
     }
 }
 
@@ -344,6 +346,7 @@ Set-CbcProgress 75 'Écriture du rapport…'
 $path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo
 $CbcSync.Data.ReportPath = $path
 Write-CbcLog ('Rapport PC créé : {0}' -f $path) 'OK'
+Add-CbcResult 'Rapport PC' 'OK' 'Rapport créé'
 Set-CbcProgress 100 'Rapport prêt'
 '@
 

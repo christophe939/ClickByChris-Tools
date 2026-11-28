@@ -134,6 +134,8 @@ function Complete-CbcTask {
         }
     }
     catch { }
+    # Statistiques anonymes (seulement avec l'accord de l'utilisateur)
+    try { Send-CbcUsageTask -Title ([string]$task.Title) -Results @($Global:CbcSync.Results.ToArray()) -Started $task.Started } catch { }
     if ($task.OnComplete) {
         try { & $task.OnComplete }
         catch { Write-CbcLog ('Erreur interface : {0}' -f $_.Exception.Message) 'ERROR' }

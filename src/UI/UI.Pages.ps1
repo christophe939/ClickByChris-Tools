@@ -578,7 +578,7 @@ function Save-CbcUserPaths {
     $Global:Cbc.Paths.AdminRoot = $ui.ToolsAdminRoot.Text.Trim()
     $file = Join-Path $Global:Cbc.Root 'config\settings.user.json'
     try {
-        Save-CbcJson -Object @{ paths = @{ AppRoot = $Global:Cbc.Paths.AppRoot; AdminRoot = $Global:Cbc.Paths.AdminRoot } } -Path $file
+        Save-CbcUserSetting -Section 'paths' -Value @{ AppRoot = $Global:Cbc.Paths.AppRoot; AdminRoot = $Global:Cbc.Paths.AdminRoot }
         Write-CbcLog ('Paramètres enregistrés : {0}' -f $file) 'OK'
         Show-CbcToast 'Paramètres enregistrés'
     }
@@ -723,6 +723,7 @@ function Initialize-CbcContactPage {
         $btn.Add_Click({ Open-CbcUrl ([string]$this.Tag) })
         [void]$ui.ContactResources.Children.Add($btn)
     }
+    Initialize-CbcSupport
 }
 
 # ---------------------------------------------------------------------

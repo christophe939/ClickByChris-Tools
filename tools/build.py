@@ -27,7 +27,7 @@ depot = dist / 'depot'
 
 COMMON = ('.git', 'dist', 'Logs', 'Rapports', 'Temp', '*.log', 'settings.user.json', '__pycache__', '*.zip')
 APP_EXCLUDE = shutil.ignore_patterns(*COMMON, '.github', 'tools', 'install.ps1', '.gitattributes', '.gitignore',
-                                     'CONTRIBUTING.md', 'SECURITY.md', 'readme')
+                                     'CONTRIBUTING.md', 'SECURITY.md', 'readme', 'relais')
 REPO_EXCLUDE = shutil.ignore_patterns(*COMMON)
 CRLF = ('.ps1', '.cmd', '.xaml', '.json', '.md')
 LF = ('.yml', '.yaml', '.py')
