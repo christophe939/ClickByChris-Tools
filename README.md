@@ -19,6 +19,7 @@
 ## Sommaire
 
 - [Présentation](#présentation)
+- [Aperçu](#aperçu)
 - [Démarrage rapide](#démarrage-rapide)
 - [Ce que fait l'outil](#ce-que-fait-loutil)
 - [Guides pas à pas](#guides-pas-à-pas)
@@ -46,6 +47,25 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 - **Mode démo** pour tout découvrir sans rien modifier.
 - **Journal détaillé** de chaque opération et rapport CSV.
 - Interface en français, plein écran, thème sombre.
+
+---
+
+## Aperçu
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="assets/readme/screens/accueil.jpg" alt="Page d'accueil de Click by Chris Tools"><br><b>Accueil</b> · les étapes et le bouton TOUT FAIRE</td>
+<td align="center" width="50%"><img src="assets/readme/screens/applications.jpg" alt="Page Applications"><br><b>Applications</b> · 240 applis, recherche et filtres</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="assets/readme/screens/optimisation.jpg" alt="Page Optimisation"><br><b>Optimisation</b> · 3 profils, tout est annulable</td>
+<td align="center" width="50%"><img src="assets/readme/screens/depannage.jpg" alt="Page Dépannage"><br><b>Dépannage</b> · assistance à distance et réparations</td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="assets/readme/screens/infos-pc.jpg" alt="Page Infos PC"><br><b>Infos PC</b> · le matériel et Windows en détail</td>
+<td align="center" width="50%"><img src="assets/readme/screens/drivers.jpg" alt="Page Drivers"><br><b>Drivers</b> · carte graphique et fabricant détectés</td>
+</tr>
+</table>
 
 ---
 
