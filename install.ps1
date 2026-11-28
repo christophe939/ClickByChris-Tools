@@ -1,10 +1,11 @@
 # =====================================================================
 #  Click by Chris Tools - installation en une ligne
 #
+#    irm tinyurl.com/ClickByChrisTools | iex
 #    irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1 | iex
 #
 #  Mode démo (rien n'est modifié) :
-#    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1))) -Demo
+#    & ([scriptblock]::Create((irm tinyurl.com/ClickByChrisTools))) -Demo
 #
 #  1. télécharge la dernière version publiée dans les Releases GitHub et
 #     vérifie son empreinte SHA-256 (sans version publiée : la version du

@@ -103,7 +103,7 @@ section = re.search(r'^## \[([^\]]+)\][^\n]*\n(.*?)(?=^## \[|\Z)', changelog, re
 version = section.group(1) if section else 'inconnue'
 notes = section.group(2).strip() if section else ''
 (dist / 'NOTES_DE_VERSION.md').write_text(
-    f'{notes}\n\n---\n\n**Installation en une ligne** (PowerShell) :\n\n```powershell\nirm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1 | iex\n```\n\n'
+    f'{notes}\n\n---\n\n**Installation en une ligne** (PowerShell) :\n\n```powershell\nirm tinyurl.com/ClickByChrisTools | iex\n```\n\n'
     f'Ou téléchargez `ClickByChris-Tools.zip` ci-dessous, extrayez-le et lancez `Launch_Demo.cmd` pour découvrir l\'outil.\n\n'
     f'Empreinte SHA-256 du zip : `{digest}`\n', encoding='utf-8')
 print(f'Release {version} : {zip_path.name} ({count} fichiers, {zip_path.stat().st_size // 1024} Ko), SHA-256 {digest[:16]}…')

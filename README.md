@@ -87,6 +87,12 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 2. Collez cette commande puis appuyez sur **Entrée** :
 
    ```powershell
+   irm tinyurl.com/ClickByChrisTools | iex
+   ```
+
+   Le lien court mène au script d'installation de ce dépôt. Si votre réseau bloque TinyURL, utilisez l'adresse complète :
+
+   ```powershell
    irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1 | iex
    ```
 
@@ -98,7 +104,7 @@ La commande télécharge la dernière version publiée dans les [Releases](https
 <summary>Découvrir l'outil sans rien modifier (mode démo)</summary>
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1))) -Demo
+& ([scriptblock]::Create((irm tinyurl.com/ClickByChrisTools))) -Demo
 ```
 
 Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
@@ -188,7 +194,7 @@ Le bouton **TOUT FAIRE** enchaîne, dans l'ordre : point de restauration → str
 ### Aider un ami à distance
 
 1. Envoyez-lui la commande d'installation (méthode 1), à coller dans **Terminal** :
-   `irm https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/install.ps1 | iex`
+   `irm tinyurl.com/ClickByChrisTools | iex`
 2. Chez lui : page **Dépannage → Assistance à distance**.
 3. **Avec l'Assistance rapide** (`Ctrl + Win + Q`) : c'est **vous** qui cliquez sur « Aider quelqu'un » et qui vous connectez avec votre compte Microsoft. Vous obtenez un code à 6 chiffres que votre ami saisit de son côté.
    **Avec TeamViewer, AnyDesk, RustDesk ou UltraViewer** : c'est l'inverse, il vous donne l'identifiant affiché sur son écran.
