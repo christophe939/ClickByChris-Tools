@@ -119,6 +119,21 @@ function Complete-CbcTask {
     Receive-CbcLogs
     $Global:CbcSync.Busy = $false
     Set-CbcBusyUi $false
+    # Résultats gardés pour le rapport PC de la session (sauf ceux du rapport lui-même)
+    try {
+        $kept = @()
+        if ([string]$task.Title -ne 'Rapport PC') { $kept = @($Global:CbcSync.Results.ToArray()) }
+        foreach ($r in $kept) {
+            [void]$Global:Cbc.SessionResults.Add([pscustomobject]@{
+                    Task   = [string]$task.Title
+                    Time   = $r.Time
+                    Status = $r.Status
+                    Name   = $r.Name
+                    Detail = $r.Detail
+                })
+        }
+    }
+    catch { }
     if ($task.OnComplete) {
         try { & $task.OnComplete }
         catch { Write-CbcLog ('Erreur interface : {0}' -f $_.Exception.Message) 'ERROR' }

@@ -334,6 +334,48 @@ function Invoke-CbcCreateShortcuts {
     }
 }
 
+# Rapport PC en HTML (bilan de santé + opérations de la session)
+$Global:CbcScripts.Report = @'
+param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo)
+Write-CbcLog 'Création du rapport PC…'
+Set-CbcProgress 15 'Bilan de santé du PC…'
+$health = Get-CbcHealthInfo
+Set-CbcProgress 75 'Écriture du rapport…'
+$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo
+$CbcSync.Data.ReportPath = $path
+Write-CbcLog ('Rapport PC créé : {0}' -f $path) 'OK'
+Set-CbcProgress 100 'Rapport prêt'
+'@
+
+function Invoke-CbcHtmlReport {
+    if (-not $Global:Cbc.SystemInfo) { Show-CbcToast "L'analyse du PC n'est pas encore terminée" 'warn'; return }
+    # Mode normal : dans Documents (facile à retrouver) ; mode démo : dans le dossier de l'outil
+    $outDir = Join-Path $Global:Cbc.Root 'Rapports'
+    if (-not $Global:Cbc.Demo) {
+        $docs = [Environment]::GetFolderPath('MyDocuments')
+        if ($docs) { $outDir = Join-Path $docs 'Click by Chris\Rapports' }
+    }
+    $Global:CbcSync.Data.ReportPath = ''
+    $taskArgs = @{
+        Info     = $Global:Cbc.SystemInfo
+        Results  = @($Global:Cbc.SessionResults.ToArray())
+        Contact  = $Global:Cbc.Settings.contact
+        App      = $Global:Cbc.Settings.app
+        LogoPath = (Join-Path $Global:Cbc.Root 'assets\logo-noir.png')
+        OutDir   = $outDir
+        Demo     = [bool]$Global:Cbc.Demo
+    }
+    Start-CbcTask -Title 'Rapport PC' -Script $Global:CbcScripts.Report -Arguments $taskArgs -Silent -OnComplete {
+        $path = [string]$Global:CbcSync.Data.ReportPath
+        if ($path -and (Test-Path -LiteralPath $path)) {
+            $Global:Cbc.LastHtmlReport = $path
+            Show-CbcToast 'Rapport PC créé : il s''ouvre dans le navigateur'
+            Open-CbcUrl $path
+        }
+        else { Show-CbcToast "Le rapport n'a pas pu être créé (détails dans les logs)" 'error' }
+    }
+}
+
 function Invoke-CbcRestorePoint {
     Show-CbcDialog -Title 'Point de restauration' -Message "Un point de restauration Windows va être créé. Il permet de remettre le système dans son état actuel en cas de problème (Panneau de configuration > Récupération)." `
         -Icon 'IcoRestore' -Gradient 'GradPink' -PrimaryText 'Créer' -OnPrimary {
@@ -443,6 +485,7 @@ function Register-CbcEvents {
     $ui.BtnStructure.Add_Click({ Invoke-CbcCreateStructure })
     $ui.BtnShortcuts.Add_Click({ Invoke-CbcCreateShortcuts })
     $ui.BtnRestore.Add_Click({ Invoke-CbcRestorePoint })
+    $ui.BtnReport.Add_Click({ Invoke-CbcHtmlReport })
     $ui.BtnRunAll.Add_Click({ Show-CbcRunAllDialog })
     $ui.BtnClearLogs.Add_Click({ Clear-CbcLogs; Show-CbcToast 'Logs vidés' 'info' })
     $ui.BtnStop.Add_Click({
@@ -454,6 +497,7 @@ function Register-CbcEvents {
     # Accueil / Infos
     $ui.HomeRunAll.Add_Click({ Show-CbcRunAllDialog })
     $ui.InfoRefresh.Add_Click({ Invoke-CbcScan })
+    $ui.InfoReport.Add_Click({ Invoke-CbcHtmlReport })
     $ui.InfoCopy.Add_Click({
         if (-not $Global:Cbc.SystemInfo) { Show-CbcToast "L'analyse n'est pas encore terminée" 'warn'; return }
         Copy-CbcText -Text (Format-CbcSystemReport $Global:Cbc.SystemInfo) -Done 'Rapport PC copié dans le presse-papiers'

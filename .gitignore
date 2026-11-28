@@ -3,6 +3,7 @@ Logs/
 Temp/
 *.log
 rapport_*.csv
+Rapports/
 
 # Réglages personnels (page Outils > Sauvegarder)
 config/settings.user.json

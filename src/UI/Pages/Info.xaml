@@ -17,6 +17,12 @@
                             <TextBlock Text="Copier le rapport" Margin="8,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
+                    <Button x:Name="InfoReport" Style="{StaticResource GhostButton}" Margin="0,0,10,0" ToolTip="Créer un rapport PC complet (HTML, imprimable en PDF) à remettre au client">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoFile}" Width="16" Height="16"/>
+                            <TextBlock Text="Rapport HTML" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
                     <Button x:Name="InfoRefresh" Style="{StaticResource PrimaryButton}">
                         <StackPanel Orientation="Horizontal">
                             <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoRefresh}" Width="16" Height="16"/>
@@ -37,6 +43,8 @@
                                Text="•  Utilisez « Rafraîchir » pour relancer l'analyse, et « Copier le rapport » pour envoyer la configuration à quelqu'un."/>
                     <TextBlock Style="{StaticResource BodyText}" Margin="0,6,0,0"
                                Text="•  Ces informations servent aussi à proposer les bons pilotes dans la page Drivers."/>
+                    <TextBlock Style="{StaticResource BodyText}" Margin="0,6,0,0"
+                               Text="•  « Rapport HTML » crée un rapport complet (bilan de santé, opérations réalisées) à imprimer ou à enregistrer en PDF pour le client."/>
                 </StackPanel>
             </Border>
         </StackPanel>

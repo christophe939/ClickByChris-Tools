@@ -80,7 +80,7 @@ $CbcInstallOptions = @($args)
         Write-Host ('  > Installation dans {0}…' -f $installDir) -ForegroundColor Cyan
         if (Test-Path -LiteralPath $installDir) {
             # Mise à jour : on garde les journaux et les réglages personnels, on remplace le reste
-            Get-ChildItem -LiteralPath $installDir -Force | Where-Object { $_.Name -notin @('Logs', 'config') } | Remove-Item -Recurse -Force
+            Get-ChildItem -LiteralPath $installDir -Force | Where-Object { $_.Name -notin @('Logs', 'config', 'Rapports') } | Remove-Item -Recurse -Force
             $config = Join-Path $installDir 'config'
             if (Test-Path -LiteralPath $config) {
                 Get-ChildItem -LiteralPath $config -Force | Where-Object { $_.Name -ne 'settings.user.json' } | Remove-Item -Recurse -Force

@@ -94,12 +94,14 @@ try {
         BrushCache     = @{}
         PageNames      = @('Home', 'Info', 'Apps', 'Runtimes', 'Optimize', 'Drivers', 'Troubleshoot', 'Tools', 'Shortcuts', 'Contact', 'Logs')
         ActionButtons  = @('BtnScan', 'BtnApps', 'BtnRuntimes', 'BtnOptimize', 'BtnStructure', 'BtnShortcuts', 'BtnRestore', 'BtnRunAll',
-            'HomeRunAll', 'InfoRefresh', 'AppsInstall', 'AppsUninstall', 'AppsUpgradeAll', 'RuntimesInstall', 'OptApply', 'OptUndo', 'ToolsCreate', 'ShortCreate')
+            'HomeRunAll', 'InfoRefresh', 'AppsInstall', 'AppsUninstall', 'AppsUpgradeAll', 'RuntimesInstall', 'OptApply', 'OptUndo', 'ToolsCreate', 'ShortCreate',
+            'BtnReport', 'InfoReport')
         AppChecks      = New-Object System.Collections.ArrayList
         RuntimeChecks  = New-Object System.Collections.ArrayList
         TweakChecks    = New-Object System.Collections.ArrayList
         ShortcutChecks = New-Object System.Collections.ArrayList
         FeatureChecks  = New-Object System.Collections.ArrayList
+        SessionResults = New-Object System.Collections.ArrayList
         DynamicButtons = @{}
         LogFilters     = @{ INFO = $true; WARN = $true; ERROR = $true; OK = $true }
         LogCounts      = @{ INFO = 0; WARN = 0; ERROR = 0; OK = 0 }

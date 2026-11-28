@@ -1,5 +1,20 @@
 # Journal des versions
 
+## [2.0.0-alpha.8] — 2026-11-28
+
+### Nouveau
+- **Rapport PC en HTML**, à remettre au client : bouton **Rapport PC** dans la barre d'actions, et **Rapport HTML** dans la page Infos PC.
+  - En-tête Click by Chris avec le logo, la date et une référence d'intervention.
+  - Zones à compléter dans la page : client, contact, motif, remarques et conseils.
+  - Le PC en résumé et un **bilan de santé** avec des conseils : espace disque, SSD, activation, antivirus, mises à jour Windows, redémarrage en attente, mémoire, batterie, pilote graphique.
+  - Les **opérations réalisées** pendant la session, avec leur résultat.
+  - Un bouton **Imprimer ou enregistrer en PDF** et une zone de signature.
+- Le rapport est un seul fichier, enregistré dans `Documents\Click by Chris\Rapports`. Il est créé sur le PC, rien n'est envoyé sur Internet.
+- Accueil : nouvelle étape « Créer le rapport PC à remettre au client ».
+
+### Modifié
+- Une mise à jour avec la commande en une ligne garde aussi le dossier `Rapports` de l'outil (rapports créés en mode démo).
+
 ## [2.0.0-alpha.7] — 2026-11-28
 
 ### Nouveau
