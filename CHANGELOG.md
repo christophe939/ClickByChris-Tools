@@ -1,5 +1,13 @@
 # Journal des versions
 
+## [2.0.0-alpha.7] — 2026-11-28
+
+### Nouveau
+- **Page Contact** : les réseaux sociaux Click by Chris (Instagram, Snapchat, TikTok : @ClickByChris60), et une présentation du service de dépannage (Oise et Seine-et-Marne).
+
+### Corrigé
+- Le badge « MODE DÉMO » en bas de la barre latérale n'est plus coupé : le texte passe à la ligne si la place manque.
+
 ## [2.0.0-alpha.6] — 2026-11-27
 
 ### Nouveau

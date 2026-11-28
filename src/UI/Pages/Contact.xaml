@@ -65,6 +65,46 @@
                 </Button>
             </UniformGrid>
 
+            <!-- Réseaux sociaux Click by Chris -->
+            <UniformGrid Columns="3" Margin="0,18,-18,0">
+                <Button x:Name="ContactInstagram" Style="{StaticResource CardButton}" Margin="0,0,18,0">
+                    <StackPanel>
+                        <Border Width="46" Height="46" CornerRadius="12" Background="{StaticResource GradPink}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoSparkle}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                            <TextBlock Text="Instagram" FontSize="16" FontWeight="Bold"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoExternal}" Width="14" Height="14" Margin="8,0,0,0" Foreground="#A78BFA"/>
+                        </StackPanel>
+                        <TextBlock x:Name="ContactInstagramLabel" Text="" Margin="0,6,0,0" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="ContactSnapchat" Style="{StaticResource CardButton}" Margin="0,0,18,0">
+                    <StackPanel>
+                        <Border Width="46" Height="46" CornerRadius="12" Background="{StaticResource GradAmber}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoZap}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                            <TextBlock Text="Snapchat" FontSize="16" FontWeight="Bold"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoExternal}" Width="14" Height="14" Margin="8,0,0,0" Foreground="#A78BFA"/>
+                        </StackPanel>
+                        <TextBlock x:Name="ContactSnapchatLabel" Text="" Margin="0,6,0,0" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="ContactTiktok" Style="{StaticResource CardButton}" Margin="0,0,18,0">
+                    <StackPanel>
+                        <Border Width="46" Height="46" CornerRadius="12" Background="{StaticResource GradTeal}" HorizontalAlignment="Left">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoVideo}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                            <TextBlock Text="TikTok" FontSize="16" FontWeight="Bold"/>
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoExternal}" Width="14" Height="14" Margin="8,0,0,0" Foreground="#A78BFA"/>
+                        </StackPanel>
+                        <TextBlock x:Name="ContactTiktokLabel" Text="" Margin="0,6,0,0" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
             <TextBlock Text="Ressources utiles" Style="{StaticResource SectionTitle}" FontSize="22" Margin="0,30,0,0"/>
             <UniformGrid x:Name="ContactResources" Columns="3" Margin="0,16,-18,0"/>
 

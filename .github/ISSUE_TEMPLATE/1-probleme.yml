@@ -12,7 +12,7 @@ body:
     attributes:
       label: Version de l'outil
       description: Affichée en bas de la barre latérale de l'outil.
-      placeholder: 2.0.0-alpha.6
+      placeholder: 2.0.0-alpha.7
     validations:
       required: true
   - type: dropdown

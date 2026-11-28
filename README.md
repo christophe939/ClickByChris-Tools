@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.6-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.7-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -115,7 +115,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | **Dépannage** | Assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
 | **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
 | **Raccourcis** | Crée les raccourcis des applications installées (sur le Bureau ou dans le dossier d'administration) |
-| **Contact / Aide** | Discord, e-mail, liens utiles et crédits |
+| **Contact / Aide** | Discord, e-mail, réseaux sociaux, liens utiles et crédits |
 | **Logs** | Journal filtrable de toutes les opérations, copie et ouverture du fichier |
 
 ### Applications
@@ -287,7 +287,7 @@ Click by Chris Tools est l'outil que j'ai créé pour mes propres dépannages. *
 
 - **Secteur** : Oise (60) et Seine-et-Marne (77)
 - **Réponse rapide garantie**
-- Instagram · Snapchat · TikTok : **@ClickByChris60**
+- [Instagram](https://www.instagram.com/clickbychris60/) · [Snapchat](https://www.snapchat.com/add/clickbychris60) · [TikTok](https://www.tiktok.com/@clickbychris60) : **@ClickByChris60**
 - E-mail : [chris.clickby@gmail.com](mailto:chris.clickby@gmail.com)
 
 ---
@@ -298,7 +298,7 @@ Click by Chris Tools est l'outil que j'ai créé pour mes propres dépannages. *
 |---|---|
 | [**Discord ClickByChris**](https://discord.gg/c4jUPmvc7p) | Questions, aide en direct, nouveautés |
 | **E-mail** : [chris.clickby@gmail.com](mailto:chris.clickby@gmail.com) | Message privé, demande de dépannage |
-| **Instagram · Snapchat · TikTok** : @ClickByChris60 | Actualités et contact Click by Chris |
+| **[Instagram](https://www.instagram.com/clickbychris60/) · [Snapchat](https://www.snapchat.com/add/clickbychris60) · [TikTok](https://www.tiktok.com/@clickbychris60)** : @ClickByChris60 | Actualités et contact Click by Chris |
 | [**Tickets GitHub**](https://github.com/christophe939/ClickByChris-Tools/issues) | Signaler un bug ou proposer une idée |
 
 Pour une aide plus rapide, indiquez : la version de l'outil, votre version de Windows, ce que vous avez fait, une capture d'écran et, si possible, le contenu du journal (page **Logs → Copier**).
