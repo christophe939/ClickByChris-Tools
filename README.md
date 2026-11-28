@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.8-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.9-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -185,7 +185,7 @@ Le bouton **Rapport PC** (barre d'actions) ou **Rapport HTML** (page Infos PC) c
 - l'en-tête **Click by Chris** avec le logo, la date et une référence d'intervention ;
 - des zones à compléter directement dans la page : client, contact, motif, remarques et conseils ;
 - **le PC en résumé** : système, processeur, mémoire, carte graphique, fabricant, stockage ;
-- un **bilan de santé** avec des conseils : espace disque, SSD ou disque dur, activation, antivirus, mises à jour Windows, redémarrage en attente, mémoire, usure de la batterie, âge du pilote graphique ;
+- un **bilan de santé** avec des conseils : espace disque (et autres disques presque pleins), SSD ou disque dur, activation, antivirus, mises à jour Windows, redémarrage en attente, mémoire, usure de la batterie, âge du pilote graphique ;
 - les **opérations réalisées** pendant la session (applications, optimisations, réparations…), avec leur résultat ;
 - une zone de signature et vos coordonnées.
 
