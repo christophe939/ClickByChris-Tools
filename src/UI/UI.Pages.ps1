@@ -15,7 +15,8 @@ function Initialize-CbcHomePage {
         'Installer les applications essentielles',
         'Appliquer les optimisations Windows',
         'Créer la structure de dossiers personnalisée',
-        'Créer les raccourcis pour un accès rapide'
+        'Créer les raccourcis pour un accès rapide',
+        'Créer le rapport PC à remettre au client'
     )
     $items = @()
     for ($i = 0; $i -lt $steps.Count; $i++) {

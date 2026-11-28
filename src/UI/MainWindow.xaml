@@ -166,6 +166,12 @@
                                     <TextBlock Text="Restauration" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
+                            <Button x:Name="BtnReport" Style="{StaticResource PillButton}" Margin="0,4,10,4" ToolTip="Créer le rapport PC (HTML, imprimable en PDF)">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoFile}" Width="16" Height="16"/>
+                                    <TextBlock Text="Rapport PC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
                         </WrapPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                             <StackPanel x:Name="TaskStatusPanel" Visibility="Collapsed" Margin="0,0,14,0" VerticalAlignment="Center">

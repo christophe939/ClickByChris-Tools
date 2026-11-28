@@ -25,7 +25,7 @@ app = dist / 'ClickByChris-Tools'
 checks_dir = dist / '.verifications'
 depot = dist / 'depot'
 
-COMMON = ('.git', 'dist', 'Logs', 'Temp', '*.log', 'settings.user.json', '__pycache__', '*.zip')
+COMMON = ('.git', 'dist', 'Logs', 'Rapports', 'Temp', '*.log', 'settings.user.json', '__pycache__', '*.zip')
 APP_EXCLUDE = shutil.ignore_patterns(*COMMON, '.github', 'tools', 'install.ps1', '.gitattributes', '.gitignore',
                                      'CONTRIBUTING.md', 'SECURITY.md', 'readme')
 REPO_EXCLUDE = shutil.ignore_patterns(*COMMON)

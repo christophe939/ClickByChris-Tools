@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.7-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.8-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -44,6 +44,7 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 - **240 applications** installables en un clic (navigateurs, jeux, bureautique, outils de dépannage…), avec désinstallation et mise à jour de toutes les applications.
 - **Optimisations annulables** : chaque réglage est sauvegardé avant d'être modifié, et un point de restauration est proposé.
 - **Page Dépannage** : prise en main à distance, 14 réparations rapides (fichiers système, réseau, Windows Update…), panneaux et fonctionnalités Windows.
+- **Rapport PC** à remettre au client : bilan de santé du PC et opérations réalisées, prêt à imprimer ou à enregistrer en PDF.
 - **Mode démo** pour tout découvrir sans rien modifier.
 - **Journal détaillé** de chaque opération et rapport CSV.
 - Interface en français, plein écran, thème sombre.
@@ -64,6 +65,9 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 <tr>
 <td align="center" width="50%"><img src="assets/readme/screens/infos-pc.jpg" alt="Page Infos PC"><br><b>Infos PC</b> · le matériel et Windows en détail</td>
 <td align="center" width="50%"><img src="assets/readme/screens/drivers.jpg" alt="Page Drivers"><br><b>Drivers</b> · carte graphique et fabricant détectés</td>
+</tr>
+<tr>
+<td align="center" colspan="2"><img src="assets/readme/screens/rapport-pc.jpg" alt="Exemple de rapport PC : en-tête Click by Chris, résumé du PC, bilan de santé et opérations réalisées"><br><b>Rapport PC</b> · le rapport d'intervention à remettre au client (exemple avec des données fictives)</td>
 </tr>
 </table>
 
@@ -133,7 +137,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | Page | Ce qu'elle fait |
 |---|---|
 | **Accueil** | Vue d'ensemble, accès rapide à chaque page et bouton **TOUT FAIRE** |
-| **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec un bouton « Copier le rapport » |
+| **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec les boutons « Copier le rapport » et « Rapport HTML » |
 | **Applications** | 240 applications en 12 catégories ; filtres, recherche, installation, désinstallation, mise à jour globale |
 | **Compatibilité** | Visual C++ (2005 à 2022), .NET Desktop Runtime, .NET Framework 3.5, WebView2, DirectX, XNA, OpenAL |
 | **Optimisation** | Trois profils (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
@@ -174,6 +178,19 @@ Chaque réparation affiche sa durée estimée et indique si un redémarrage sera
 
 Le bouton **TOUT FAIRE** enchaîne, dans l'ordre : point de restauration → structure de dossiers → compatibilité → applications → optimisations → raccourcis. Une fenêtre récapitulative permet de choisir les étapes avant de lancer, et un résumé s'affiche à la fin.
 
+### Rapport PC
+
+Le bouton **Rapport PC** (barre d'actions) ou **Rapport HTML** (page Infos PC) crée le rapport d'intervention à remettre au client :
+
+- l'en-tête **Click by Chris** avec le logo, la date et une référence d'intervention ;
+- des zones à compléter directement dans la page : client, contact, motif, remarques et conseils ;
+- **le PC en résumé** : système, processeur, mémoire, carte graphique, fabricant, stockage ;
+- un **bilan de santé** avec des conseils : espace disque, SSD ou disque dur, activation, antivirus, mises à jour Windows, redémarrage en attente, mémoire, usure de la batterie, âge du pilote graphique ;
+- les **opérations réalisées** pendant la session (applications, optimisations, réparations…), avec leur résultat ;
+- une zone de signature et vos coordonnées.
+
+Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `Documents\Click by Chris\Rapports`. Il s'ouvre dans le navigateur, où le bouton **Imprimer ou enregistrer en PDF** le transforme en PDF. Il est créé sur le PC : rien n'est envoyé sur Internet.
+
 ### Affichage
 
 - L'outil s'ouvre **en plein écran**. Le bouton en haut à droite, ou la touche **F11**, bascule entre plein écran et fenêtre.
@@ -202,6 +219,15 @@ Le bouton **TOUT FAIRE** enchaîne, dans l'ordre : point de restauration → str
 
 > Ne prenez la main que sur le PC de personnes qui vous l'ont demandé, et ne laissez jamais un inconnu prendre la main sur le vôtre.
 
+### Remettre un rapport à un client
+
+1. Faites votre intervention avec l'outil : applications, optimisations, réparations… Chaque opération est notée pour le rapport.
+2. À la fin, cliquez sur **Rapport PC** : le rapport s'ouvre dans le navigateur.
+3. Cliquez dans les zones en pointillés pour écrire le nom du client, le motif de l'intervention et vos remarques.
+4. Cliquez sur **Imprimer ou enregistrer en PDF** : imprimez-le, ou choisissez « Enregistrer au format PDF » pour l'envoyer par e-mail.
+
+> Le rapport reste aussi sur le PC du client, dans `Documents\Click by Chris\Rapports`.
+
 ### Annuler des optimisations
 
 - Page **Optimisation → Annuler les modifications** : les valeurs d'origine sauvegardées sont remises en place.
@@ -218,7 +244,7 @@ Page **Applications → Tout mettre à jour**. Toutes les applications que winge
 - **Code source ouvert** : tout ce que fait l'outil est lisible dans ce dépôt.
 - **Mode démo** : toutes les actions sont simulées, aucun droit administrateur n'est demandé.
 - **Réglages annulables** : sauvegarde automatique avant chaque modification, point de restauration proposé, réglages risqués signalés.
-- **Aucune télémétrie** : l'outil n'envoie aucune donnée. Les journaux restent sur le PC, dans le dossier `Logs`.
+- **Aucune télémétrie** : l'outil n'envoie aucune donnée. Les journaux restent sur le PC, dans le dossier `Logs`, et les rapports PC dans `Documents\Click by Chris\Rapports`.
 - **Sources officielles** : les applications sont installées avec winget depuis les sites des éditeurs. Quand une version est publiée dans les Releases, la commande en une ligne vérifie l'empreinte SHA-256 de son zip. Autologon est téléchargé chez Microsoft et sa signature numérique est vérifiée avant lancement.
 - **Pas de piratage** : l'outil n'active pas Windows ni Office illégalement. Il affiche seulement l'état d'activation.
 - Téléchargez toujours l'outil depuis ce dépôt (ou avec la commande ci-dessus).
@@ -313,6 +339,7 @@ Click by Chris Tools est l'outil que j'ai créé pour mes propres dépannages. *
 
 - **Secteur** : Oise (60) et Seine-et-Marne (77)
 - **Réponse rapide garantie**
+- **Rapport d'intervention** remis à la fin du dépannage : l'état du PC et tout ce qui a été fait
 - [Instagram](https://www.instagram.com/clickbychris60/) · [Snapchat](https://www.snapchat.com/add/clickbychris60) · [TikTok](https://www.tiktok.com/@clickbychris60) : **@ClickByChris60**
 - E-mail : [chris.clickby@gmail.com](mailto:chris.clickby@gmail.com)
 
@@ -344,7 +371,7 @@ ClickByChris-Tools/
 │                             dépannage, structure, raccourcis, drivers, réglages
 ├── src/
 │   ├── Core/                 Outils communs, journal
-│   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration…
+│   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration, rapport PC…
 │   └── UI/                   Interface WPF : fenêtre, thème, pages XAML, actions
 ├── assets/                   Logo, icône et images de cette page
 └── tools/                    Vérifications automatiques et construction de la version (Python)
@@ -389,9 +416,10 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Page Dépannage : assistance à distance, réparations rapides, fonctionnalités Windows
 - [x] Installation en une ligne, avec vérification SHA-256 des versions publiées
 - [x] Nouveau nom, nouveau logo en haute définition et nouvelle page
+- [x] Rapport PC en HTML à remettre au client : bilan de santé, opérations réalisées, impression en PDF
+- [ ] Demande d'aide (ticket) envoyée au serveur Discord Click by Chris, et statistiques d'utilisation anonymes et facultatives
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance
-- [ ] Rapport complet du PC en HTML
 - [ ] Profils exportables (« PC gamer », « PC bureautique »…)
 - [ ] Lecteur de musique pendant les opérations (en attente)
 
