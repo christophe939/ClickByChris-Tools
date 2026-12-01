@@ -2,6 +2,8 @@
 
 Ce dossier contient le **relais** entre Click by Chris Tools et le serveur Discord Click by Chris. C'est un petit programme gratuit hébergé chez Cloudflare (un « Worker »).
 
+**Relais officiel :** `https://relais.clickbychris.workers.dev` (en ligne depuis le 2 décembre 2026, déjà réglé dans `config/settings.json`). Le guide ci-dessous sert à recréer le relais ou à en installer un pour une copie de l'outil.
+
 ```
 Click by Chris Tools  ──►  Relais Cloudflare  ──►  Discord
  (formulaire, stats)       (vérifie et trie)       (#demandes-aide, #stats-outil)
