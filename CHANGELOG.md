@@ -1,6 +1,6 @@
 # Journal des versions
 
-## [2.0.0-alpha.10] — 2026-11-28
+## [2.0.0-alpha.10] — 2026-12-02
 
 ### Nouveau
 - **Demande d'aide** dans la page Contact / Aide :
@@ -9,7 +9,7 @@
   - la demande arrive sur le serveur Discord Click by Chris, avec un numéro (`T-XXXXX`) ;
   - sans connexion, la demande est copiée et l'outil propose Discord ou l'e-mail.
 - **Statistiques anonymes et facultatives** : accord demandé au premier lancement, interrupteur dans la page Contact / Aide. Une ligne par lancement (version, Windows, type de PC, processeur, mémoire, carte graphique) et par opération (nom, résultat, durée). Jamais de nom, de nom du PC, de fichier ni d'adresse IP.
-- **Relais Cloudflare** (dossier `relais`) entre l'outil et Discord : les liens Discord restent secrets, les messages sont vérifiés (mentions bloquées, limites anti-spam), rien n'est enregistré. Guide d'installation pas à pas inclus.
+- **Relais Cloudflare** (dossier `relais`) entre l'outil et Discord : les liens Discord restent secrets, les messages sont vérifiés (mentions bloquées, limites anti-spam), rien n'est enregistré. Guide d'installation pas à pas inclus. Le relais officiel est en ligne (`https://relais.clickbychris.workers.dev`) et déjà réglé dans l'outil.
 
 ### Modifié
 - Les réglages personnels (`config/settings.user.json`) gardent désormais plusieurs sections : enregistrer les chemins de la page Outils n'efface plus le choix des statistiques.

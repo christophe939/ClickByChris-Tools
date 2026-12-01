@@ -23,7 +23,7 @@
     "tiktok": { "label": "@ClickByChris60", "url": "https://www.tiktok.com/@clickbychris60" }
   },
   "support": {
-    "relayUrl": "",
+    "relayUrl": "https://relais.clickbychris.workers.dev",
     "ticketCategories": ["PC lent", "Virus ou publicités", "Windows ou mises à jour", "Logiciels", "Matériel (écran, clavier, batterie…)", "Internet ou Wi-Fi", "Autre"]
   },
   "resources": [
