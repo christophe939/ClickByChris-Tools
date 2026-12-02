@@ -19,7 +19,47 @@
                 </Button>
             </Grid>
 
-            <UniformGrid x:Name="OptTabs" Columns="3" Margin="0,28,-16,0"/>
+            <!-- Optimisation intelligente : config conseillée selon le type de PC (fixe ou portable) -->
+            <Border x:Name="OptPcCard" Style="{StaticResource Card}" Margin="0,24,0,0">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="OptPcTile" Width="46" Height="46" CornerRadius="13" Background="{StaticResource GradSlate}" VerticalAlignment="Top">
+                            <ContentControl x:Name="OptPcIcon" Style="{StaticResource Icon}" Tag="{StaticResource IcoBulb}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="OptPcTitle" Text="Optimisation intelligente" FontSize="17" FontWeight="Bold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="OptPcSubtitle" FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,3,0,0"
+                                       Text="Analyse du PC en cours : le type de PC (fixe ou portable) va être détecté pour vous conseiller les bons réglages."/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="OptPcWhy" FontSize="12.5" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,14,0,0" Visibility="Collapsed"/>
+                    <WrapPanel x:Name="OptPcChips" Margin="0,12,0,0"/>
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="OptPcStatus" FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="OptPcSwitch" Style="{StaticResource GhostButton}" Content="Voir l'autre config" Margin="0,0,10,0" IsEnabled="False"
+                                    ToolTip="Affiche la config de l'autre type de PC, si la détection s'est trompée"/>
+                            <Button x:Name="OptPcApply" Style="{StaticResource PrimaryButton}" IsEnabled="False"
+                                    ToolTip="Coche exactement les optimisations de cette config dans les trois catégories ci-dessous">
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoCheck}" Width="16" Height="16"/>
+                                    <TextBlock x:Name="OptPcApplyText" Text="Cocher cette config" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <UniformGrid x:Name="OptTabs" Columns="3" Margin="0,24,-16,0"/>
 
             <Border Style="{StaticResource Card}" Margin="0,24,0,0">
                 <StackPanel>
@@ -50,7 +90,7 @@
                     <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                         <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoInfo}" Width="16" Height="16" Foreground="#60A5FA"/>
                         <TextBlock Margin="10,0,0,0" FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" VerticalAlignment="Center"
-                                   Text="« Appliquer » exécute toutes les options cochées des trois catégories. Un point de restauration est proposé avant, et chaque réglage peut être annulé ensuite."/>
+                                   Text="« Appliquer » exécute toutes les options cochées des trois catégories, sauf celles marquées « Déjà activé ». Un point de restauration est proposé avant, et chaque réglage peut être annulé ensuite."/>
                     </StackPanel>
                 </StackPanel>
             </Border>

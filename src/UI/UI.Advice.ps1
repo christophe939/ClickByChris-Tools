@@ -15,7 +15,9 @@ function Initialize-CbcAdvicePage {
 
 # Recalcule les conseils après une analyse du PC
 function Update-CbcAdvice {
-    $Global:Cbc.Advice = @(Get-CbcAdvice -Info $Global:Cbc.SystemInfo -Health $Global:Cbc.Health -Catalog $Global:Cbc.Catalogs.Advice)
+    $optim = $null
+    try { $optim = Get-CbcCurrentOptim } catch { $optim = $null }
+    $Global:Cbc.Advice = @(Get-CbcAdvice -Info $Global:Cbc.SystemInfo -Health $Global:Cbc.Health -Catalog $Global:Cbc.Catalogs.Advice -Optim $optim)
     $Global:Cbc.AdviceTime = Get-Date
     $counts = Get-CbcAdviceCounts -Advice $Global:Cbc.Advice
     Write-CbcLog ('Bilan de santé : {0} à faire vite, {1} conseillé(s), {2} bon(s) à savoir, {3} point(s) OK' -f $counts.urgent, $counts.conseil, $counts.info, $counts.ok) 'OK'

@@ -282,6 +282,46 @@ for t in tweaks.get("tweaks", []):
             if a["kind"] not in {"DWord", "String", "QWord", "ExpandString", "MultiString", "Binary"}: errors.append(f"tweaks.json/{t['id']} : type {a['kind']}")
         if a["type"] == "service" and a["startup"] not in {"Automatic", "Manual", "Disabled", "AutomaticDelayed"}:
             errors.append(f"tweaks.json/{t['id']} : démarrage {a['startup']}")
+        if a["type"] == "powerplan" and not re.match(r"^(SCHEME_(MIN|MAX|BALANCED)|[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})$", a["scheme"]):
+            errors.append(f"tweaks.json/{t['id']} : plan d'alimentation inconnu {a['scheme']}")
+        if "ifMissing" in a and a["type"] != "registry":
+            errors.append(f"tweaks.json/{t['id']} : « ifMissing » réservé aux actions registre")
+        # « check » : ce qui est lu pour savoir si le réglage est déjà en place (« Déjà activé »)
+        chk = a.get("check")
+        if chk is not None:
+            creq = {"registry": {"path", "name", "kind", "value"}, "service": {"name", "startup"}}.get(chk.get("type"))
+            if creq is None: errors.append(f"tweaks.json/{t['id']} : « check » de type inconnu {chk.get('type')}")
+            elif creq - set(chk): errors.append(f"tweaks.json/{t['id']} : « check » incomplet {creq - set(chk)}")
+            elif chk["type"] == "registry" and not re.match(r"^HK(LM|CU):\\", chk["path"]):
+                errors.append(f"tweaks.json/{t['id']} : chemin registre invalide dans « check »")
+    if "group" in t and not re.match(r"^[a-z]+$", str(t["group"])):
+        errors.append(f"tweaks.json/{t['id']} : groupe invalide {t['group']}")
+# Configs conseillées PC fixe / PC portable (carte « Optimisation intelligente »)
+tweak_by_id = {t["id"]: t for t in tweaks.get("tweaks", [])}
+cfg_keys = [c.get("key") for c in tweaks.get("pcConfigs", [])]
+if sorted(cfg_keys) != ["desktop", "laptop"]:
+    errors.append(f"tweaks.json : « pcConfigs » doit contenir exactement desktop et laptop (trouvé {cfg_keys})")
+for c in tweaks.get("pcConfigs", []):
+    where = f"tweaks.json/pcConfigs/{c.get('key')}"
+    for field in ("name", "description", "why", "icon", "gradient"):
+        if not c.get(field): errors.append(f"{where} : « {field} » manquant")
+    need_key(c.get("icon"), where); need_key(c.get("gradient"), where)
+    base = c.get("tweaks", [])
+    if not base: errors.append(f"{where} : aucune optimisation")
+    if len(base) != len(set(base)): errors.append(f"{where} : doublon dans tweaks")
+    extras = c.get("extras", [])
+    for e in extras:
+        if e.get("id") not in tweak_by_id: errors.append(f"{where} : extra inconnu « {e.get('id')} »")
+        if not isinstance(e.get("ramBelowGb"), (int, float)) or e["ramBelowGb"] <= 0: errors.append(f"{where} : « ramBelowGb » invalide pour {e.get('id')}")
+        if not e.get("reason"): errors.append(f"{where} : raison manquante pour {e.get('id')}")
+    groups = {}
+    for tid in list(base) + [e.get("id") for e in extras]:
+        tw = tweak_by_id.get(tid)
+        if tw is None: errors.append(f"{where} : optimisation inconnue « {tid} »"); continue
+        g = tw.get("group")
+        if g and groups.setdefault(g, tid) != tid: errors.append(f"{where} : « {groups[g]} » et « {tid} » sont du même groupe {g}")
+        if c.get("key") == "laptop" and tw.get("laptopWarning"): errors.append(f"{where} : « {tid} » est déconseillé sur portable")
+        if tw.get("risk", "low") != "low" or tw.get("reversible", True) is False: errors.append(f"{where} : « {tid} » n'est pas un réglage sûr (risque faible et annulable)")
 # Profils PC : chaque élément doit exister dans les catalogues (sinon il serait ignoré sans bruit)
 profiles = load("profiles.json")
 pids = set()
@@ -303,7 +343,8 @@ for p in profiles.get("profiles", []):
 # Conseils : niveaux, textes, actions, et lien avec src/Engine/Advice.ps1
 conseils = load("conseils.json")
 levels = {"urgent", "conseil", "info", "unknown", "ok"}
-placeholders = {"letter", "free", "size", "pct", "name", "names", "profiles", "date", "days", "os", "version", "state", "count", "ram", "gpu"}
+placeholders = {"letter", "free", "size", "pct", "name", "names", "profiles", "date", "days", "os", "version", "state", "count", "ram", "gpu",
+                "plan", "config", "total", "done", "todo"}
 advice_fix_ids = {f.get("id") for f in trouble.get("fixes", [])}
 main_src = (root / "ClickByChris.ps1").read_text(encoding="utf-8-sig") if (root / "ClickByChris.ps1").exists() else ""
 m_pages = re.search(r"PageNames\s*=\s*@\(([^)]*)\)", main_src)
