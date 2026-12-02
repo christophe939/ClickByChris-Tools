@@ -10,7 +10,7 @@
 function Initialize-CbcHomePage {
     $ui = $Global:Cbc.UI
     $steps = @(
-        'Scanner le PC pour détecter les informations système',
+        'Scanner le PC et lire son résumé et ses conseils (bilan de santé)',
         'Choisir un profil PC (gamer, bureautique, famille…) ou cocher soi-même les éléments',
         'Installer les composants de compatibilité nécessaires',
         'Installer les applications essentielles',

@@ -1,0 +1,71 @@
+<Grid x:Name="PageAdvice" Visibility="Collapsed" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,34,40,32">
+            <!-- Titre + actions -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Conseils pour ce PC" Style="{StaticResource PageTitle}"/>
+                    <TextBlock x:Name="AdviceSubtitle" Text="Bilan de santé et recommandations, avec le pourquoi" Style="{StaticResource PageSubtitle}"/>
+                </StackPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="16,0,0,4">
+                    <Button x:Name="AdviceRefresh" Style="{StaticResource GhostButton}" Margin="0,0,10,0" ToolTip="Analyser le PC à nouveau (par exemple après un nettoyage)">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoRefresh}" Width="15" Height="15"/>
+                            <TextBlock Text="Réanalyser" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="AdviceCopy" Style="{StaticResource GhostButton}" Margin="0,0,10,0" ToolTip="Copier le résumé du PC et ses conseils (sans le nom du PC ni le nom d'utilisateur)">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoCopy}" Width="15" Height="15"/>
+                            <TextBlock Text="Copier le résumé" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="AdviceReport" Style="{StaticResource PrimaryButton}" ToolTip="Créer le rapport PC complet à remettre au client">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoFile}" Width="16" Height="16"/>
+                            <TextBlock Text="Rapport PC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+            </Grid>
+
+            <!-- Compteurs par niveau -->
+            <UniformGrid x:Name="AdviceStats" Columns="4" Margin="0,24,-14,0"/>
+
+            <!-- En attente de l'analyse -->
+            <Border x:Name="AdviceWaiting" Margin="0,24,0,0" Background="#08FFFFFF" BorderBrush="#12FFFFFF" BorderThickness="1" CornerRadius="14" Padding="18,16">
+                <TextBlock x:Name="AdviceWaitingText" TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource TextSecondary}"
+                           Text="Analyse du PC en cours… Les conseils s'afficheront ici dans quelques secondes."/>
+            </Border>
+
+            <!-- Conseils -->
+            <TextBlock x:Name="AdviceListTitle" Text="À faire et conseils" Style="{StaticResource SectionTitle}" Margin="0,28,0,14" HorizontalAlignment="Left"/>
+            <StackPanel x:Name="AdviceList"/>
+
+            <!-- Ce qui va bien -->
+            <TextBlock x:Name="AdviceOkTitle" Text="Ce qui va bien" Style="{StaticResource SectionTitle}" Margin="0,22,0,14" HorizontalAlignment="Left"/>
+            <UniformGrid x:Name="AdviceOk" Columns="2" Margin="0,0,-12,0"/>
+
+            <!-- Non vérifié -->
+            <TextBlock x:Name="AdviceUnknownTitle" Text="Non vérifié" Style="{StaticResource SectionTitle}" Margin="0,22,0,10" HorizontalAlignment="Left"/>
+            <StackPanel x:Name="AdviceUnknown"/>
+
+            <!-- Rappel -->
+            <Border Margin="0,26,0,0" Background="#148B5CF6" BorderBrush="#408B5CF6" BorderThickness="1" CornerRadius="12" Padding="16,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoInfo}" Width="18" Height="18" Foreground="#A78BFA" VerticalAlignment="Top"/>
+                    <TextBlock Grid.Column="1" Margin="12,0,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#E4E4E7" LineHeight="19"
+                               Text="Rien n'est fait automatiquement : chaque bouton explique ce qu'il va faire avant de le lancer. Les conseils sont aussi dans le rapport PC, et joints aux demandes d'aide si la case « Joindre les infos du PC » est cochée."/>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

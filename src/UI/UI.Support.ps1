@@ -155,6 +155,10 @@ function Get-CbcTicketPcInfo {
         $pc.gpu = [string]$i.Gpu
         $pc.storage = Join-CbcParts -Parts @($i.Storage, $i.StorageDetail)
     }
+    # Bilan de santé et conseils (problèmes seulement, sans nom)
+    $checks = @()
+    try { $checks = @(Get-CbcAdviceTicketLines) } catch { $checks = @() }
+    if ($checks.Count -gt 0) { $pc.checks = [string[]]$checks }
     $errors = New-Object System.Collections.Generic.List[string]
     foreach ($r in @($Global:Cbc.SessionResults.ToArray())) {
         if (@('ERROR', 'WARN') -notcontains [string]$r.Status) { continue }
@@ -186,6 +190,11 @@ function Format-CbcTicketText {
         foreach ($pair in @(@('Windows', $pc.windows), @('Appareil', $pc.device), @('Type', $pc.type), @('Processeur', $pc.cpu),
                 @('Mémoire', $pc.ram), @('Carte graphique', $pc.gpu), @('Stockage', $pc.storage))) {
             if ($pair[1]) { [void]$lines.Add(('{0} : {1}' -f $pair[0], $pair[1])) }
+        }
+        $checkLines = @(@($pc.checks) | Where-Object { $_ })
+        if ($checkLines.Count -gt 0) {
+            [void]$lines.Add('Bilan de santé :')
+            foreach ($check in $checkLines) { [void]$lines.Add([string]$check) }
         }
         foreach ($err in @($pc.errors)) { if ($err) { [void]$lines.Add(('Erreur : {0}' -f $err)) } }
     }

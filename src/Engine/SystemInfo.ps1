@@ -21,6 +21,26 @@ function Get-CbcActivationStatus {
     catch { return 'Inconnu' }
 }
 
+# PC portable ou fixe : d'abord le type de boîtier déclaré par le fabricant,
+# puis la présence d'une batterie si le boîtier n'est pas reconnu
+# (une batterie d'onduleur ne fait donc pas passer un PC fixe pour un portable).
+function Test-CbcLaptop {
+    $laptopTypes = @(8, 9, 10, 11, 12, 14, 18, 21, 30, 31, 32)
+    $desktopTypes = @(3, 4, 5, 6, 7, 13, 15, 16, 17, 23, 24, 34, 35, 36)
+    try {
+        foreach ($enclosure in @(Get-CimInstance -ClassName Win32_SystemEnclosure -ErrorAction Stop)) {
+            foreach ($type in @($enclosure.ChassisTypes)) {
+                if ($laptopTypes -contains [int]$type) { return $true }
+                if ($desktopTypes -contains [int]$type) { return $false }
+            }
+        }
+    }
+    catch { }
+    $battery = @()
+    try { $battery = @(Get-CimInstance -ClassName Win32_Battery -ErrorAction Stop) } catch { }
+    return ($battery.Count -gt 0)
+}
+
 function Get-CbcSystemInfo {
     $cs = $null; $os = $null; $cpu = $null; $bios = $null; $cv = $null
     try { $cs = Get-CimInstance -ClassName Win32_ComputerSystem -ErrorAction Stop } catch { }
@@ -95,6 +115,8 @@ function Get-CbcSystemInfo {
     elseif ($os) { $build = [string]$os.BuildNumber }
     if ($display) { $info.OsVersion = '{0} (Build {1})' -f $display, $build }
     else { $info.OsVersion = 'Build {0}' -f $build }
+    $info.OsDisplayVersion = $display
+    $info.OsBuild = $build
 
     $arch = $env:PROCESSOR_ARCHITEW6432
     if (-not $arch) { $arch = $env:PROCESSOR_ARCHITECTURE }
@@ -149,9 +171,8 @@ function Get-CbcSystemInfo {
         $info.Uptime = '{0} j {1} h {2} min' -f $span.Days, $span.Hours, $span.Minutes
     }
     $info.Activation = Get-CbcActivationStatus
-    $battery = @()
-    try { $battery = @(Get-CimInstance -ClassName Win32_Battery -ErrorAction Stop) } catch { }
-    $info.IsLaptop = ($battery.Count -gt 0)
+    $info.IsLaptop = Test-CbcLaptop
+    if ($info.IsLaptop) { $info.PcType = 'PC portable' } else { $info.PcType = 'PC fixe' }
 
     return [pscustomobject]$info
 }
@@ -165,6 +186,7 @@ function Format-CbcSystemReport {
         ('Date          : {0}' -f (Get-Date -Format 'dd/MM/yyyy HH:mm'))
         ('Nom du PC     : {0}' -f $Info.ComputerName)
         ('Fabricant     : {0} {1}' -f $Info.Manufacturer, $Info.Model)
+        ('Type de PC    : {0}' -f $Info.PcType)
         ('Processeur    : {0} ({1})' -f $Info.Cpu, $Info.CpuDetail)
         ('Carte graph.  : {0} {1}' -f $Info.Gpu, $Info.GpuDetail)
         ('Mémoire       : {0} {1}' -f $Info.Ram, $Info.RamDetail)

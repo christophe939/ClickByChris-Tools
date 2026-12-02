@@ -14,7 +14,7 @@
  * Guide d'installation : relais/README.md
  */
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const MAX_BODY = 32 * 1024;
 const LIMITS = {
   ticket: { max: 5, windowMs: 60 * 60 * 1000 },   // 5 demandes par heure et par connexion
@@ -150,9 +150,11 @@ function buildTicket(body, ref) {
     add('Mémoire', pc.ram);
     add('Carte graphique', pc.gpu);
     add('Stockage', pc.storage);
+    const checks = (Array.isArray(pc.checks) ? pc.checks : []).slice(0, 12).map((c) => oneLine(c, 220)).filter(Boolean);
+    if (checks.length) lines.push('', '**Bilan de santé et conseils**', ...checks);
     const errors = (Array.isArray(pc.errors) ? pc.errors : []).slice(0, 8).map((e) => oneLine(e, 180)).filter(Boolean);
     if (errors.length) lines.push('', '**Erreurs pendant la session**', ...errors.map((e) => `• ${e}`));
-    if (lines.length) embeds.push({ title: 'Infos du PC', description: lines.join('\n').slice(0, 2000), color: 0x339be4 });
+    if (lines.length) embeds.push({ title: 'Infos du PC', description: lines.join('\n').slice(0, 3500), color: 0x339be4 });
   }
 
   return {

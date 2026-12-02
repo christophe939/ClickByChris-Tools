@@ -1,5 +1,22 @@
 # Journal des versions
 
+## [2.0.0-alpha.12] — 2026-12-02
+
+### Nouveau
+- **Résumé de mon PC** sur l'accueil : PC fixe ou portable, système, processeur, mémoire, carte graphique et stockage, avec le bilan et les 3 conseils les plus importants. Boutons « Voir tous les conseils », « Copier le résumé », « Rapport PC complet » et « Envoyer à Click by Chris ».
+- **Page Conseils** (après Infos PC) : bilan de santé et conseils pour ce PC, classés « À faire vite », « Conseillé » et « Bon à savoir ».
+  - chaque conseil explique pourquoi en deux lignes simples, et propose un bouton quand l'outil peut agir (nettoyer, Windows Update, point de restauration, pilotes, démarrage…) ; rien n'est lancé sans accord ;
+  - « Ce qui va bien » et « Non vérifié » sont listés à part ;
+  - « Réanalyser » relance l'analyse, par exemple après un nettoyage.
+- Nouvelles vérifications : pare-feu (en tenant compte des pare-feu d'autres éditeurs), état des disques (panne signalée), périphériques en erreur, dernier point de restauration, programmes au démarrage, version de Windows (Windows 10, versions de Windows 11 qui ne sont plus mises à jour), pilote d'affichage de base.
+- Le **rapport PC** présente le bilan de santé et les conseils du plus important au moins important, avec un résumé en haut.
+- La **demande d'aide** joint le bilan de santé en version courte (sans nom), et le relais Cloudflare 1.1.0 l'affiche dans Discord.
+- Textes, seuils et actions des conseils dans `config/conseils.json` ; `tools/check_ps.py` vérifie le catalogue et son lien avec le moteur.
+
+### Modifié
+- Détection PC fixe ou portable plus sûre : type de boîtier déclaré par le fabricant d'abord, puis présence d'une batterie (une batterie d'onduleur ne trompe plus l'outil). Le type de PC apparaît aussi dans « Copier le rapport ».
+- Le bilan de santé est fait au lancement (pendant l'analyse du PC) ; il ne cherche plus de batterie sur un PC fixe.
+
 ## [2.0.0-alpha.11] — 2026-12-02
 
 ### Nouveau

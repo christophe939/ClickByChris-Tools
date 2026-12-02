@@ -300,6 +300,44 @@ for p in profiles.get("profiles", []):
         for v in values:
             if v not in known: errors.append(f"{where} : {field} inconnu « {v} »")
     if not (p.get("apps") or p.get("runtimes") or p.get("tweaks")): errors.append(f"{where} : profil vide")
+# Conseils : niveaux, textes, actions, et lien avec src/Engine/Advice.ps1
+conseils = load("conseils.json")
+levels = {"urgent", "conseil", "info", "unknown", "ok"}
+placeholders = {"letter", "free", "size", "pct", "name", "names", "profiles", "date", "days", "os", "version", "state", "count", "ram", "gpu"}
+advice_fix_ids = {f.get("id") for f in trouble.get("fixes", [])}
+main_src = (root / "ClickByChris.ps1").read_text(encoding="utf-8-sig") if (root / "ClickByChris.ps1").exists() else ""
+m_pages = re.search(r"PageNames\s*=\s*@\(([^)]*)\)", main_src)
+page_names = set(re.findall(r"'([^']+)'", m_pages.group(1))) if m_pages else set()
+cids = set()
+for c in conseils.get("checks", []):
+    where = f"conseils.json/{c.get('id')}"
+    if not re.match(r"^[a-z0-9-]+$", c.get("id", "")): errors.append(f"{where} : id invalide")
+    if c.get("id") in cids: errors.append(f"{where} : id en double")
+    cids.add(c.get("id"))
+    if c.get("level") not in levels: errors.append(f"{where} : niveau inconnu « {c.get('level')} »")
+    for field in ("title", "why", "tag"):
+        if not c.get(field): errors.append(f"{where} : « {field} » manquant")
+    if c.get("level") in ("urgent", "conseil", "info") and not c.get("fact"):
+        errors.append(f"{where} : « fact » manquant (version courte pour les demandes d'aide)")
+    for field in ("title", "why", "fact"):
+        for ph in re.findall(r"\{(\w+)\}", c.get(field, "")):
+            if ph not in placeholders: errors.append(f"{where} : valeur inconnue {{{ph}}} dans {field}")
+    a = c.get("action")
+    if a:
+        kind, target = a.get("type"), a.get("target", "")
+        if not a.get("label"): errors.append(f"{where} : action sans libellé")
+        if kind == "fix" and target not in advice_fix_ids: errors.append(f"{where} : réparation inconnue « {target} »")
+        elif kind == "page" and page_names and target not in page_names: errors.append(f"{where} : page inconnue « {target} »")
+        elif kind == "settings" and not target.startswith("ms-settings:"): errors.append(f"{where} : page des Paramètres invalide « {target} »")
+        elif kind == "run" and not re.match(r"^[a-z0-9]+\.(msc|cpl|exe)$", target): errors.append(f"{where} : outil Windows invalide « {target} »")
+        elif kind not in ("fix", "page", "settings", "run", "restore"): errors.append(f"{where} : type d'action inconnu « {kind} »")
+for k, v in conseils.get("thresholds", {}).items():
+    if not isinstance(v, (int, float)): errors.append(f"conseils.json : seuil {k} non numérique")
+advice_src = root / "src" / "Engine" / "Advice.ps1"
+if advice_src.exists():
+    used = set(re.findall(r"Add-CbcAdviceItem \$list \$Catalog '([a-z0-9-]+)'", advice_src.read_text(encoding="utf-8-sig")))
+    for u in sorted(used - cids): errors.append(f"Advice.ps1 : conseil « {u} » absent de conseils.json")
+    for u in sorted(cids - used): errors.append(f"conseils.json : conseil « {u} » jamais utilisé par Advice.ps1")
 roots = {r["key"] for r in structure.get("roots", [])}
 for l in structure.get("links", []):
     if l["root"] not in roots: errors.append(f"structure.json : racine inconnue {l['root']}")
