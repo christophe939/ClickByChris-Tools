@@ -236,6 +236,7 @@ function Start-CbcApplication {
     Initialize-CbcShortcutsPage
     Initialize-CbcProfilesPage
     Initialize-CbcAdvicePage
+    Initialize-CbcCarnetPage
     Initialize-CbcContactPage
     Register-CbcEvents
     Initialize-CbcRunspace

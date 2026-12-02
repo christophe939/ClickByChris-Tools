@@ -13,6 +13,10 @@ Write-CbcLog 'Bilan de santé du PC…'
 $CbcSync.Data.Health = Get-CbcHealthInfo -HasBattery ([bool]$info.IsLaptop)
 Write-CbcLog 'Réglages déjà en place sur ce PC…'
 Save-CbcTweakStatesForUi -Tweaks $Tweaks
+Write-CbcLog "Carnet d'entretien : dates notées par Windows…"
+$CbcSync.Data.WinCarnet = $null
+try { $CbcSync.Data.WinCarnet = @(Get-CbcWindowsCarnet -Health $CbcSync.Data.Health) }
+catch { Write-CbcLog ("Carnet d'entretien : {0}" -f $_.Exception.Message) 'WARN' }
 $w = Get-CbcWingetVersion
 if ($w) { Write-CbcLog ('winget détecté : {0}' -f $w) 'OK' }
 else { Write-CbcLog "winget introuvable : l'installation d'applications ne fonctionnera pas (installez « App Installer » depuis le Microsoft Store)" 'WARN' }
@@ -159,6 +163,9 @@ function Invoke-CbcScan {
         Update-CbcDriversDetection
         # Réglages déjà en place + config conseillée PC fixe / portable (page Optimisation)
         try { Receive-CbcTweakStates } catch { Write-CbcLog ('Optimisation intelligente : {0}' -f $_.Exception.Message) 'WARN' }
+        # Carnet d'entretien : dates notées par Windows
+        $Global:Cbc.WinCarnet = $Global:CbcSync.Data.WinCarnet
+        try { Update-CbcCarnetViews } catch { Write-CbcLog ("Carnet d'entretien : {0}" -f $_.Exception.Message) 'WARN' }
         if (-not $Global:Cbc.LaptopDefaultsApplied) {
             Set-CbcPcTypeDefaults
             $Global:Cbc.LaptopDefaultsApplied = $true
@@ -178,7 +185,7 @@ function Invoke-CbcInstallApps {
     $msg = "{0} application(s) vont être installées (ou mises à jour) avec winget. Comptez quelques minutes selon la connexion." -f $apps.Count
     Show-CbcDialog -Title 'Installer les applications' -Message $msg -Icon 'IcoPackage' -Gradient 'GradBlue' -Content @($list) `
         -PrimaryText 'Installer' -OnPrimary {
-        Start-CbcTask -Title 'Installation des applications' -Script $Global:CbcScripts.Apps -Arguments @{ Apps = @(Get-CbcSelectedApps) } -ShowLogs `
+        Start-CbcTask -Title 'Installation des applications' -CarnetKey 'apps' -Script $Global:CbcScripts.Apps -Arguments @{ Apps = @(Get-CbcSelectedApps) } -ShowLogs `
             -OnComplete { Update-CbcShortcutsDetection }
     }
 }
@@ -190,7 +197,7 @@ function Invoke-CbcUninstallApps {
     $msg = "{0} application(s) vont être désinstallées avec winget. Celles qui ne sont pas installées seront simplement ignorées." -f $apps.Count
     Show-CbcDialog -Title 'Désinstaller les applications' -Message $msg -Icon 'IcoTrash' -Gradient 'GradRed' -Content @($list) `
         -PrimaryText 'Désinstaller' -OnPrimary {
-        Start-CbcTask -Title 'Désinstallation des applications' -Script $Global:CbcScripts.Uninstall -Arguments @{ Apps = @(Get-CbcSelectedApps) } -ShowLogs `
+        Start-CbcTask -Title 'Désinstallation des applications' -CarnetKey 'apps-remove' -Script $Global:CbcScripts.Uninstall -Arguments @{ Apps = @(Get-CbcSelectedApps) } -ShowLogs `
             -OnComplete { Update-CbcShortcutsDetection }
     }
 }
@@ -199,7 +206,7 @@ function Invoke-CbcUpgradeAllApps {
     $msg = "Toutes les applications installées que winget sait mettre à jour vont l'être, y compris celles installées sans ClickByChris. Cela peut prendre plusieurs minutes."
     Show-CbcDialog -Title 'Tout mettre à jour' -Message $msg -Icon 'IcoRefresh' -Gradient 'GradBlue' `
         -PrimaryText 'Mettre à jour' -OnPrimary {
-        Start-CbcTask -Title 'Mise à jour des applications' -Script $Global:CbcScripts.UpgradeAll -ShowLogs
+        Start-CbcTask -Title 'Mise à jour des applications' -CarnetKey 'updates' -Script $Global:CbcScripts.UpgradeAll -ShowLogs
     }
 }
 
@@ -214,7 +221,7 @@ function Invoke-CbcRunFix {
     Show-CbcDialog -Title ([string]$Fix.name) -Message $msg -Icon ([string]$Fix.icon) -Gradient ([string]$Fix.gradient) `
         -PrimaryText 'Lancer' -OnPrimary {
         $pending = $Global:Cbc.PendingFix
-        Start-CbcTask -Title ([string]$pending.name) -Script $Global:CbcScripts.Fix -Arguments @{ Id = [string]$pending.id; Name = [string]$pending.name } -ShowLogs
+        Start-CbcTask -Title ([string]$pending.name) -CarnetKey ('fix:{0}' -f [string]$pending.id) -Script $Global:CbcScripts.Fix -Arguments @{ Id = [string]$pending.id; Name = [string]$pending.name } -ShowLogs
     }
 }
 
@@ -225,14 +232,14 @@ function Invoke-CbcInstallFeatures {
     $msg = "{0} fonctionnalité(s) vont être activées. Certaines demandent une connexion Internet ou un redémarrage." -f $items.Count
     Show-CbcDialog -Title 'Fonctionnalités Windows' -Message $msg -Icon 'IcoSparkle' -Gradient 'GradViolet' -Content @($list) `
         -PrimaryText 'Activer' -OnPrimary {
-        Start-CbcTask -Title 'Fonctionnalités Windows' -Script $Global:CbcScripts.Features -Arguments @{ Items = @(Get-CbcSelectedFeatures) } -ShowLogs
+        Start-CbcTask -Title 'Fonctionnalités Windows' -CarnetKey 'features' -Script $Global:CbcScripts.Features -Arguments @{ Items = @(Get-CbcSelectedFeatures) } -ShowLogs
     }
 }
 
 function Install-CbcRemoteTool {
     param($Tool)
     $app = @{ name = [string]$Tool.name; id = [string]$Tool.package }
-    Start-CbcTask -Title ('Installation de {0}' -f $Tool.name) -Script $Global:CbcScripts.Apps -Arguments @{ Apps = @($app) } -ShowLogs
+    Start-CbcTask -Title ('Installation de {0}' -f $Tool.name) -CarnetKey 'apps' -Script $Global:CbcScripts.Apps -Arguments @{ Apps = @($app) } -ShowLogs
 }
 
 # Ouvre l'outil s'il est installé (appli du Store, chemins connus, puis menu Démarrer)
@@ -285,7 +292,7 @@ function Invoke-CbcInstallRuntimes {
     $msg = '{0} composant(s) de compatibilité vont être installés.' -f $items.Count
     Show-CbcDialog -Title 'Installer la compatibilité' -Message $msg -Icon 'IcoShield' -Gradient 'GradRed' -Content @($list) `
         -PrimaryText 'Installer' -OnPrimary {
-        Start-CbcTask -Title 'Installation de la compatibilité' -Script $Global:CbcScripts.Runtimes -Arguments @{ Items = @(Get-CbcSelectedRuntimes) } -ShowLogs
+        Start-CbcTask -Title 'Installation de la compatibilité' -CarnetKey 'runtimes' -Script $Global:CbcScripts.Runtimes -Arguments @{ Items = @(Get-CbcSelectedRuntimes) } -ShowLogs
     }
 }
 
@@ -308,7 +315,7 @@ function Invoke-CbcApplyTweaks {
     Show-CbcDialog -Title 'Appliquer les optimisations' -Message $msg -Icon 'IcoZap' -Gradient 'GradOrange' -Content $content `
         -PrimaryText 'Appliquer' -OnPrimary {
         $withRp = ($Global:Cbc.TweakRestoreSwitch.IsChecked -eq $true)
-        Start-CbcTask -Title 'Optimisation Windows' -Script $Global:CbcScripts.Tweaks `
+        Start-CbcTask -Title 'Optimisation Windows' -CarnetKey 'tweaks' -Script $Global:CbcScripts.Tweaks `
             -Arguments @{ Tweaks = @(Get-CbcSelectedTweaks); WithRestorePoint = $withRp; AllTweaks = @($Global:Cbc.Catalogs.Tweaks.tweaks) } -ShowLogs `
             -OnComplete { Update-CbcUndoButton; Update-CbcAfterTweaks }
     }
@@ -325,7 +332,7 @@ function Invoke-CbcUndoTweaks {
     $list = New-CbcBulletList -Items $names -Max 16
     Show-CbcDialog -Title 'Annuler les optimisations' -Message "Ces réglages vont être remis dans l'état où ils étaient avant le passage de l'outil :" `
         -Icon 'IcoUndo' -Gradient 'GradSlate' -Content @($list) -PrimaryText 'Tout annuler' -OnPrimary {
-        Start-CbcTask -Title 'Annulation des optimisations' -Script $Global:CbcScripts.Undo -Arguments @{ AllTweaks = @($Global:Cbc.Catalogs.Tweaks.tweaks) } -ShowLogs `
+        Start-CbcTask -Title 'Annulation des optimisations' -CarnetKey 'tweaks-undo' -Script $Global:CbcScripts.Undo -Arguments @{ AllTweaks = @($Global:Cbc.Catalogs.Tweaks.tweaks) } -ShowLogs `
             -OnComplete { Update-CbcUndoButton; Update-CbcAfterTweaks }
     }
 }
@@ -343,7 +350,7 @@ function Invoke-CbcCreateStructure {
     $items += ('{0} raccourci(s) web utiles dans le dossier AdminRoot' -f @($Global:Cbc.Catalogs.Structure.links).Count)
     Show-CbcDialog -Title 'Créer la structure de dossiers' -Message 'Les dossiers suivants vont être créés (ceux qui existent déjà sont conservés) :' `
         -Icon 'IcoTree' -Gradient 'GradGreen' -Content @((New-CbcBulletList -Items $items)) -PrimaryText 'Créer' -OnPrimary {
-        Start-CbcTask -Title 'Création de la structure' -Script $Global:CbcScripts.Structure `
+        Start-CbcTask -Title 'Création de la structure' -CarnetKey 'structure' -Script $Global:CbcScripts.Structure `
             -Arguments @{ Roots = @(Get-CbcStructureRoots); Links = @($Global:Cbc.Catalogs.Structure.links) } -ShowLogs
     }
 }
@@ -355,19 +362,19 @@ function Invoke-CbcCreateShortcuts {
     $list = New-CbcBulletList -Items @($apps | ForEach-Object { [string]$_.name })
     Show-CbcDialog -Title 'Créer les raccourcis' -Message ('{0} raccourci(s) vont être créés dans : {1}' -f $apps.Count, $dest) `
         -Icon 'IcoLink' -Gradient 'GradViolet' -Content @($list) -PrimaryText 'Créer' -OnPrimary {
-        Start-CbcTask -Title 'Création des raccourcis' -Script $Global:CbcScripts.Shortcuts `
+        Start-CbcTask -Title 'Création des raccourcis' -CarnetKey 'shortcuts' -Script $Global:CbcScripts.Shortcuts `
             -Arguments @{ Apps = @(Get-CbcSelectedShortcuts); Destination = (Get-CbcShortcutDestination) } -ShowLogs
     }
 }
 
 # Rapport PC en HTML (bilan de santé + opérations de la session)
 $Global:CbcScripts.Report = @'
-param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile, $AdviceCatalog, $Optim)
+param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile, $AdviceCatalog, $Optim, $Carnet)
 Write-CbcLog 'Création du rapport PC…'
 Set-CbcProgress 15 'Bilan de santé du PC…'
 $health = Get-CbcHealthInfo
 Set-CbcProgress 75 'Écriture du rapport…'
-$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo -PcProfile $PcProfile -AdviceCatalog $AdviceCatalog -Optim $Optim
+$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo -PcProfile $PcProfile -AdviceCatalog $AdviceCatalog -Optim $Optim -Carnet $Carnet
 $CbcSync.Data.ReportPath = $path
 Write-CbcLog ('Rapport PC créé : {0}' -f $path) 'OK'
 Add-CbcResult 'Rapport PC' 'OK' 'Rapport créé'
@@ -394,8 +401,9 @@ function Invoke-CbcHtmlReport {
         PcProfile = [string]$Global:Cbc.ReportProfile
         AdviceCatalog = $Global:Cbc.Catalogs.Advice
         Optim     = (Get-CbcCurrentOptim)
+        Carnet    = (Get-CbcCarnetReportData)
     }
-    Start-CbcTask -Title 'Rapport PC' -Script $Global:CbcScripts.Report -Arguments $taskArgs -Silent -OnComplete {
+    Start-CbcTask -Title 'Rapport PC' -CarnetKey 'report' -Script $Global:CbcScripts.Report -Arguments $taskArgs -Silent -OnComplete {
         $path = [string]$Global:CbcSync.Data.ReportPath
         if ($path -and (Test-Path -LiteralPath $path)) {
             $Global:Cbc.LastHtmlReport = $path
@@ -409,7 +417,7 @@ function Invoke-CbcHtmlReport {
 function Invoke-CbcRestorePoint {
     Show-CbcDialog -Title 'Point de restauration' -Message "Un point de restauration Windows va être créé. Il permet de remettre le système dans son état actuel en cas de problème (Panneau de configuration > Récupération)." `
         -Icon 'IcoRestore' -Gradient 'GradPink' -PrimaryText 'Créer' -OnPrimary {
-        Start-CbcTask -Title 'Point de restauration' -Script $Global:CbcScripts.Restore -ShowLogs
+        Start-CbcTask -Title 'Point de restauration' -CarnetKey 'restore' -Script $Global:CbcScripts.Restore -ShowLogs
     }
 }
 
@@ -499,7 +507,11 @@ function Start-CbcRunAll {
         Shortcuts           = @(Get-CbcRunAllShortcuts)
         ShortcutDestination = (Get-CbcShortcutDestination)
     }
-    Start-CbcTask -Title 'TOUT FAIRE' -Script $Global:CbcScripts.RunAll -Arguments @{ Plan = $plan; Payload = $payload } -ShowLogs `
+    # Carnet d'entretien : une ligne TOUT FAIRE + une par étape faite
+    $stepKeys = @{ RestorePoint = 'restore'; Structure = 'structure'; Apps = 'apps'; Runtimes = 'runtimes'; Tweaks = 'tweaks'; Shortcuts = 'shortcuts' }
+    $also = New-Object System.Collections.Generic.List[string]
+    foreach ($k in @($plan.Keys)) { if ($plan[$k] -and $stepKeys.ContainsKey($k)) { [void]$also.Add($stepKeys[$k]) } }
+    Start-CbcTask -Title 'TOUT FAIRE' -CarnetKey 'runall' -CarnetAlso $also.ToArray() -Script $Global:CbcScripts.RunAll -Arguments @{ Plan = $plan; Payload = $payload } -ShowLogs `
         -OnComplete { Update-CbcUndoButton; Update-CbcShortcutsDetection; Update-CbcAfterTweaks }
 }
 
@@ -602,6 +614,10 @@ function Register-CbcEvents {
     $ui.OptUndo.Add_Click({ Invoke-CbcUndoTweaks })
     $ui.OptPcApply.Add_Click({ Select-CbcOptPcConfig })
     $ui.OptPcSwitch.Add_Click({ Switch-CbcOptPcConfig })
+
+    # Carnet d'entretien
+    $ui.CarnetCopy.Add_Click({ Copy-CbcCarnet })
+    $ui.CarnetClear.Add_Click({ Clear-CbcCarnetUi })
 
     # Drivers
     $ui.DriversWindowsUpdate.Add_Click({ Open-CbcUrl 'ms-settings:windowsupdate-optionalupdates' })

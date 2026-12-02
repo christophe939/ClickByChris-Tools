@@ -1,5 +1,21 @@
 # Journal des versions
 
+## [2.0.0-alpha.14] — 2026-12-02
+
+### Nouveau
+- **Carnet d'entretien** (nouvelle page, après Conseils) : « la dernière fois, c'était quand ? ».
+  - **Noté par Windows**, lu pendant l'analyse du PC : dernière installation et dernière recherche de mises à jour Windows, dernière analyse antivirus et définitions de Microsoft Defender, dernière optimisation des disques (défragmentation ou TRIM), dernier point de restauration, dernier redémarrage et date d'installation de Windows. En vert : récent ; en orange : à surveiller ; en bleu : simple repère.
+  - **Fait avec Click by Chris Tools** : chaque réparation, optimisation (et annulation), installation, désinstallation, mise à jour des applications, fonctionnalité Windows, raccourcis, rapport PC, point de restauration et TOUT FAIRE (avec chacune de ses étapes) est noté avec la date, le résultat et le détail.
+  - **Copier le carnet** et **Effacer** (après confirmation ; les dates de Windows ne sont pas touchées).
+- Page **Dépannage** : chaque réparation rapide affiche **la dernière fois qu'elle a été faite** (ex. « Vider le cache DNS — Dernière fois : 02/12/2026 · il y a 3 jours »).
+- **Dernier entretien** sur l'accueil (carte « Résumé de mon PC ») et dans « Copier le résumé ».
+- Le **rapport PC** a une section « Carnet d'entretien » (dates de Windows + 15 dernières actions de l'outil).
+- Les demandes d'aide avec « Joindre les infos du PC » indiquent le dernier entretien fait avec l'outil.
+
+### Technique
+- Carnet gardé sur le PC dans `%ProgramData%\ClickByChris\carnet.json` (300 dernières actions, rien n'est envoyé) ; un fichier abîmé est mis de côté au lieu d'être écrasé. En mode démo, rien n'est écrit : les actions simulées sont notées pour la session seulement.
+- Chaque tâche indique ce qu'elle note dans le carnet (`Start-CbcTask -CarnetKey`) ; nouveaux fichiers `src/Engine/Carnet.ps1`, `src/UI/UI.Carnet.ps1` et `src/UI/Pages/Carnet.xaml`.
+
 ## [2.0.0-alpha.13] — 2026-12-02
 
 ### Nouveau

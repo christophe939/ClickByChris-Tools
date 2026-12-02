@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.13-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.14-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -142,6 +142,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | **Accueil** | Carte **Résumé de mon PC** (type de PC, infos principales, bilan et 3 conseils les plus importants), accès rapide à chaque page et bouton **TOUT FAIRE** |
 | **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec les boutons « Copier le rapport » et « Rapport HTML » |
 | **Conseils** | Bilan de santé et conseils pour ce PC, du plus important au moins important, avec le pourquoi et un bouton pour agir |
+| **Carnet d'entretien** | Ce que Windows a noté (mises à jour, antivirus, disques, point de restauration…) et tout ce qui a été fait avec l'outil sur ce PC, avec la date et le résultat |
 | **Profils PC** | 7 profils prêts à l'emploi qui cochent d'un coup applications, compatibilité et optimisations ; vos propres profils à enregistrer, exporter et importer |
 | **Applications** | 240 applications en 12 catégories ; filtres, recherche, installation, désinstallation, mise à jour globale |
 | **Compatibilité** | Visual C++ (2005 à 2022), .NET Desktop Runtime, .NET Framework 3.5, WebView2, DirectX, XNA, OpenAL |
@@ -229,6 +230,22 @@ La page **Conseils** donne la liste complète, classée du plus important au moi
 - La détection PC fixe ou portable lit le type de boîtier déclaré par le fabricant, puis la présence d'une batterie.
 
 Les textes, les seuils (par exemple « disque presque plein sous 10 % ») et les actions sont dans `config/conseils.json`.
+
+### Carnet d'entretien
+
+La page **Carnet d'entretien** répond à « la dernière fois, c'était quand ? ».
+
+- **Noté par Windows** (lu pendant l'analyse, même si l'outil n'a jamais servi sur ce PC) :
+  - dernière installation et dernière recherche de mises à jour Windows ;
+  - dernière analyse antivirus et dernières définitions de Microsoft Defender ;
+  - dernière optimisation des disques (défragmentation ou TRIM faits par Windows) ;
+  - dernier point de restauration (en administrateur), dernier redémarrage, date d'installation de Windows.
+
+  En vert ce qui est récent, en orange ce qui est à surveiller (par exemple pas de mise à jour depuis 45 jours), en bleu les simples repères. Ce que Windows ne fournit pas sur un PC (autre antivirus, droits administrateur manquants) est indiqué au lieu d'être deviné.
+- **Fait avec Click by Chris Tools** : chaque réparation, optimisation, installation, mise à jour, rapport ou TOUT FAIRE est noté avec la date, le résultat et le détail (survolez une ligne).
+- Sur la page **Dépannage**, chaque réparation rapide indique **la dernière fois qu'elle a été faite** (« Dernière fois : 02/12/2026 · il y a 3 jours » ou « Jamais faite avec l'outil sur ce PC »).
+- L'accueil affiche le **dernier entretien**, et le carnet est repris dans le **rapport PC** et dans les demandes d'aide (si « Joindre les infos du PC » est coché).
+- Le carnet reste **sur le PC** (`%ProgramData%\ClickByChris\carnet.json`, 300 dernières actions) : rien n'est envoyé, il est gardé quand l'outil est mis à jour, et **Effacer** le vide après confirmation. En mode démo, les actions simulées ne sont notées que pour la session.
 
 ### Rapport PC
 
@@ -506,7 +523,7 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Profils PC prêts à l'emploi (« PC gamer », « PC bureautique »…), enregistrables, exportables et importables
 - [x] Résumé du PC sur l'accueil et conseils pour ce PC (avec le pourquoi), joints au rapport PC et aux demandes d'aide
 - [x] Optimisation intelligente : configs PC fixe et PC portable conseillées, et « Déjà activé » sur chaque réglage
-- [ ] Carnet d'entretien : la dernière fois que chaque action a été faite sur le PC
+- [x] Carnet d'entretien : la dernière fois que chaque action a été faite sur le PC
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance
 - [ ] Lecteur de musique pendant les opérations (en attente)

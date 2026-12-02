@@ -334,6 +334,7 @@ td small{display:block;color:var(--muted)}
 .profile{margin:0 0 10px;font-size:13px}
 .empty{color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
 .kv td:first-child{color:var(--muted);width:32%}
+h3{font-size:14px;margin:18px 0 8px}
 footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;break-inside:avoid}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
 .sign span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:3px}
@@ -367,7 +368,7 @@ function Get-CbcHealthRows {
 }
 
 function New-CbcHtmlReport {
-    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile = '', $AdviceCatalog = $null, $Optim = $null)
+    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile = '', $AdviceCatalog = $null, $Optim = $null, $Carnet = $null)
     $now = Get-Date
     $version = [string]$App.version
     $toolName = [string]$App.name
@@ -526,6 +527,44 @@ function New-CbcHtmlReport {
     $avNames = @($Health.Antivirus | ForEach-Object { $_.Name }) -join ', '
     if ($avNames) { [void]$kv.Add(@('Antivirus détecté(s)', $avNames)) }
     [void]$kv.Add(@('Activation de Windows', $Info.Activation))
+    # ---------- Carnet d'entretien (dates notées par Windows + actions faites avec l'outil)
+    if ($Carnet) {
+        [void]$sb.Append('<section><h2>Carnet d&#39;entretien</h2>')
+        $winItems = @(@(Get-CbcProp $Carnet 'Windows' @()) | Where-Object { $_ })
+        if ($winItems.Count -gt 0) {
+            [void]$sb.Append('<h3>Noté par Windows</h3><table class="kv"><tbody>')
+            foreach ($item in $winItems) {
+                $when = ConvertTo-CbcHtmlText ([string]$item.Missing)
+                if ($item.Date -is [datetime]) {
+                    $cls = 'b-tip'
+                    if ($item.State -eq 'ok') { $cls = 'b-ok' }
+                    elseif ($item.State -eq 'old') { $cls = 'b-warn' }
+                    $when = ('<span class="badge {0}">{1}</span> {2}' -f $cls, (ConvertTo-CbcHtmlText (Format-CbcAgo $item.Date)), $item.Date.ToString('dd/MM/yyyy'))
+                }
+                [void]$sb.Append(('<tr><td>{0}</td><td>{1}</td></tr>' -f (ConvertTo-CbcHtmlText ([string]$item.Title)), $when))
+            }
+            [void]$sb.Append('</tbody></table>')
+        }
+        [void]$sb.Append('<h3>Fait avec Click by Chris Tools</h3>')
+        $carnetEntries = @(@(Get-CbcProp $Carnet 'Entries' @()) | Where-Object { $_ })
+        if ($carnetEntries.Count -eq 0) { [void]$sb.Append('<p class="empty">Aucune action notée avec l&#39;outil sur ce PC.</p>') }
+        else {
+            $carnetLabels = @{ OK = @('Fait', 'b-ok'); WARN = @('À vérifier', 'b-warn'); ERROR = @('Erreur', 'b-err'); SKIP = @('Rien à faire', 'b-skip') }
+            [void]$sb.Append('<table><thead><tr><th>Date</th><th>Action</th><th>Résultat</th></tr></thead><tbody>')
+            foreach ($e in $carnetEntries) {
+                $lab = $carnetLabels[[string]$e.Status]
+                if (-not $lab) { $lab = @([string]$e.Status, 'b-skip') }
+                $detail = ''
+                if ([string]$e.Detail) { $detail = '<small>{0}</small>' -f (ConvertTo-CbcHtmlText ([string]$e.Detail)) }
+                $dateText = $e.Date.ToString('dd/MM/yyyy HH:mm')
+                $titleText = ConvertTo-CbcHtmlText ([string]$e.Title)
+                [void]$sb.Append(('<tr><td>{0}</td><td>{1}{2}</td><td><span class="badge {3}">{4}</span></td></tr>' -f $dateText, $titleText, $detail, $lab[1], (ConvertTo-CbcHtmlText $lab[0])))
+            }
+            [void]$sb.Append('</tbody></table>')
+        }
+        [void]$sb.Append('</section>')
+    }
+
     [void]$sb.Append('<section><h2>Détails techniques</h2><table class="kv"><tbody>')
     foreach ($pair in $kv) {
         [void]$sb.Append(('<tr><td>{0}</td><td>{1}</td></tr>' -f (ConvertTo-CbcHtmlText $pair[0]), (ConvertTo-CbcHtmlText $pair[1])))

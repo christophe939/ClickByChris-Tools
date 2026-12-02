@@ -1,0 +1,70 @@
+<Grid x:Name="PageCarnet" Visibility="Collapsed" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,34,40,32">
+            <!-- Titre + actions -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Carnet d'entretien" Style="{StaticResource PageTitle}"/>
+                    <TextBlock x:Name="CarnetSubtitle" Text="Ce que Windows a noté, et tout ce qui a été fait avec l'outil sur ce PC" Style="{StaticResource PageSubtitle}"/>
+                </StackPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="16,0,0,4">
+                    <Button x:Name="CarnetCopy" Style="{StaticResource GhostButton}" Margin="0,0,10,0" ToolTip="Copier le carnet : dates notées par Windows et actions faites avec l'outil">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoCopy}" Width="15" Height="15"/>
+                            <TextBlock Text="Copier le carnet" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="CarnetClear" Style="{StaticResource GhostButton}" ToolTip="Effacer les actions notées pour ce PC (les dates de Windows ne sont pas touchées)">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoTrash}" Width="15" Height="15"/>
+                            <TextBlock Text="Effacer" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+            </Grid>
+
+            <!-- Noté par Windows -->
+            <TextBlock Text="Noté par Windows" Style="{StaticResource SectionTitle}" Margin="0,28,0,6" HorizontalAlignment="Left"/>
+            <TextBlock FontSize="12.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,14"
+                       Text="Lu pendant l'analyse du PC, même si l'outil n'a jamais servi ici. En vert : récent ; en orange : à surveiller ; en bleu : simple repère."/>
+            <Border x:Name="CarnetWinWaiting" Margin="0,0,0,12" Background="#08FFFFFF" BorderBrush="#12FFFFFF" BorderThickness="1" CornerRadius="14" Padding="18,16">
+                <TextBlock x:Name="CarnetWinWaitingText" TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource TextSecondary}"
+                           Text="Analyse du PC en cours… Les dates notées par Windows s'afficheront ici dans quelques secondes."/>
+            </Border>
+            <UniformGrid x:Name="CarnetWin" Columns="2" Margin="0,0,-12,0"/>
+
+            <!-- Fait avec l'outil -->
+            <Grid Margin="0,22,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Fait avec Click by Chris Tools" Style="{StaticResource SectionTitle}" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="CarnetCount" Grid.Column="1" FontSize="12.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+            </Grid>
+            <Border x:Name="CarnetEmpty" Background="#08FFFFFF" BorderBrush="#12FFFFFF" BorderThickness="1" CornerRadius="14" Padding="18,16">
+                <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource TextSecondary}"
+                           Text="Rien n'a encore été fait avec l'outil sur ce PC. Chaque réparation, optimisation, installation, mise à jour ou TOUT FAIRE sera noté ici, avec la date et le résultat."/>
+            </Border>
+            <StackPanel x:Name="CarnetList"/>
+            <TextBlock x:Name="CarnetMore" Visibility="Collapsed" FontSize="12.5" Foreground="{StaticResource TextMuted}" Margin="2,4,0,0" TextWrapping="Wrap"/>
+
+            <!-- Rappel -->
+            <Border Margin="0,26,0,0" Background="#148B5CF6" BorderBrush="#408B5CF6" BorderThickness="1" CornerRadius="12" Padding="16,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoInfo}" Width="18" Height="18" Foreground="#A78BFA" VerticalAlignment="Top"/>
+                    <TextBlock Grid.Column="1" Margin="12,0,0,0" TextWrapping="Wrap" FontSize="13" Foreground="#E4E4E7" LineHeight="19"
+                               Text="Le carnet reste sur ce PC (dossier ProgramData\ClickByChris) : rien n'est envoyé. Il est gardé quand l'outil est mis à jour, repris dans le rapport PC, et chaque réparation rapide de la page Dépannage indique la dernière fois qu'elle a été faite. Survolez une ligne pour voir le détail."/>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

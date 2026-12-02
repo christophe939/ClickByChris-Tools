@@ -158,6 +158,8 @@ function Get-CbcTicketPcInfo {
     # Bilan de santé et conseils (problèmes seulement, sans nom)
     $checks = @()
     try { $checks = @(Get-CbcAdviceTicketLines) } catch { $checks = @() }
+    # Carnet d'entretien : dernier passage de l'outil sur ce PC
+    try { $checks += (Get-CbcCarnetTicketLine) } catch { }
     if ($checks.Count -gt 0) { $pc.checks = [string[]]$checks }
     $errors = New-Object System.Collections.Generic.List[string]
     foreach ($r in @($Global:Cbc.SessionResults.ToArray())) {
