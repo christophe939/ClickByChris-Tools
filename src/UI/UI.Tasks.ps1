@@ -39,7 +39,10 @@ function Start-CbcTask {
         [hashtable]$Arguments = @{},
         [scriptblock]$OnComplete = $null,
         [switch]$Silent,
-        [switch]$ShowLogs
+        [switch]$ShowLogs,
+        # Carnet d'entretien : action notée à la fin de la tâche (+ étapes de TOUT FAIRE)
+        [string]$CarnetKey = '',
+        [string[]]$CarnetAlso = @()
     )
     if ($Global:CbcSync.Busy) {
         Show-CbcToast 'Une opération est déjà en cours, patientez…' 'warn'
@@ -61,7 +64,8 @@ function Start-CbcTask {
     [void]$ps.AddArgument($Arguments)
     $handle = $ps.BeginInvoke()
 
-    $Global:Cbc.Task = @{ PS = $ps; Handle = $handle; Title = $Title; OnComplete = $OnComplete; Silent = [bool]$Silent; Started = (Get-Date) }
+    $Global:Cbc.Task = @{ PS = $ps; Handle = $handle; Title = $Title; OnComplete = $OnComplete; Silent = [bool]$Silent; Started = (Get-Date)
+        CarnetKey = $CarnetKey; CarnetAlso = @($CarnetAlso) }
     Set-CbcBusyUi $true
     if (-not $Silent) { Write-CbcLog ('▶ {0}' -f $Title) }
     if ($ShowLogs) { Show-CbcPage 'Logs' }
@@ -134,6 +138,9 @@ function Complete-CbcTask {
         }
     }
     catch { }
+    # Carnet d'entretien (« la dernière fois que ça a été fait »)
+    try { Add-CbcCarnetFromTask -Task $task -Results @($Global:CbcSync.Results.ToArray()) }
+    catch { Write-CbcLog ("Carnet d'entretien : {0}" -f $_.Exception.Message) 'WARN' }
     # Statistiques anonymes (seulement avec l'accord de l'utilisateur)
     try { Send-CbcUsageTask -Title ([string]$task.Title) -Results @($Global:CbcSync.Results.ToArray()) -Started $task.Started } catch { }
     if ($task.OnComplete) {

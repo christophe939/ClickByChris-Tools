@@ -321,7 +321,8 @@ function Update-CbcHomeSummary {
         @('Processeur', [string]$i.Cpu),
         @('Mémoire', (Join-CbcParts -Parts @([string]$i.Ram, [string]$i.RamDetail))),
         @('Carte graphique', [string]$i.Gpu),
-        @(('Stockage ({0})' -f $env:SystemDrive), (Join-CbcParts -Parts @([string]$i.Storage, $storageKind)))
+        @(('Stockage ({0})' -f $env:SystemDrive), (Join-CbcParts -Parts @([string]$i.Storage, $storageKind))),
+        @('Dernier entretien', (Get-CbcCarnetHomeText))
     )
     foreach ($s in $specs) { [void]$ui.HomeSummarySpecs.Children.Add((New-CbcSpecLine -Label $s[0] -Value $s[1])) }
 
@@ -389,6 +390,7 @@ function Format-CbcPcSummaryText {
     [void]$lines.Add(('Mémoire : {0}' -f (Join-CbcParts -Parts @($i.Ram, $i.RamDetail))))
     [void]$lines.Add(('Carte graphique : {0}' -f (Join-CbcParts -Parts @($i.Gpu, $i.GpuDetail))))
     [void]$lines.Add(('Stockage : {0}' -f (Join-CbcParts -Parts @($i.Storage, $i.StorageDetail))))
+    try { [void]$lines.Add(('Dernier entretien : {0}' -f (Get-CbcCarnetHomeText))) } catch { }
     $items = @($Global:Cbc.Advice)
     if ($items.Count -gt 0) {
         $counts = Get-CbcAdviceCounts -Advice $items

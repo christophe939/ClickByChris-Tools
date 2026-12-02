@@ -79,6 +79,7 @@
                         <RadioButton x:Name="NavHome" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHome}" Content="Accueil" IsChecked="True"/>
                         <RadioButton x:Name="NavInfo" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoMonitor}" Content="Infos PC"/>
                         <RadioButton x:Name="NavAdvice" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBulb}" Content="Conseils"/>
+                        <RadioButton x:Name="NavCarnet" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBook}" Content="Carnet d'entretien"/>
                         <RadioButton x:Name="NavProfiles" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLayers}" Content="Profils PC"/>
                         <RadioButton x:Name="NavApps" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoPackage}" Content="Applications"/>
                         <RadioButton x:Name="NavRuntimes" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoShield}" Content="Compatibilité"/>
@@ -105,6 +106,7 @@
                 <!--PAGE:Home-->
                 <!--PAGE:Info-->
                 <!--PAGE:Advice-->
+                <!--PAGE:Carnet-->
                 <!--PAGE:Profiles-->
                 <!--PAGE:Apps-->
                 <!--PAGE:Runtimes-->

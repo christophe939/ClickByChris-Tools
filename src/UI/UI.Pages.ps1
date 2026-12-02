@@ -993,7 +993,8 @@ function Initialize-CbcTroubleshootPage {
     $card = New-CbcCategoryCard -Title 'Assistance à distance' -Icon 'IcoChat' -Gradient 'GradBlue' -Body $remote
     [void]$ui.TroubleSections.Children.Add($card.Card)
 
-    # Réparations rapides
+    # Réparations rapides (avec « Dernière fois », tiré du carnet d'entretien)
+    $Global:Cbc.FixLastTexts = @{}
     $fixes = New-Object System.Windows.Controls.WrapPanel
     $fixes.ItemWidth = 340
     foreach ($fix in @($cfg.fixes)) {
@@ -1003,7 +1004,10 @@ function Initialize-CbcTroubleshootPage {
         [void]$Global:Cbc.DynamicButtons['Troubleshoot'].Add($run)
         $meta = [string](Get-CbcProp $fix 'duration' '')
         if (Get-CbcProp $fix 'reboot' $false) { $meta = ('{0} · redémarrage' -f $meta) }
-        [void]$fixes.Children.Add((New-CbcActionCard -Icon ([string]$fix.icon) -Gradient ([string]$fix.gradient) -Title ([string]$fix.name) -Description ([string]$fix.desc) -Buttons @($run) -Meta $meta))
+        $last = New-CbcText -Text '' -Size 11.5 -Foreground 'TextMuted' -Wrap
+        $last.Margin = New-CbcThickness 0 6 0 0
+        $Global:Cbc.FixLastTexts[[string]$fix.id] = $last
+        [void]$fixes.Children.Add((New-CbcActionCard -Icon ([string]$fix.icon) -Gradient ([string]$fix.gradient) -Title ([string]$fix.name) -Description ([string]$fix.desc) -Buttons @($run) -Meta $meta -Extra $last))
     }
     $card = New-CbcCategoryCard -Title 'Réparations rapides' -Icon 'IcoLifebuoy' -Gradient 'GradRed' -Body $fixes
     [void]$ui.TroubleSections.Children.Add($card.Card)
@@ -1043,7 +1047,7 @@ function Initialize-CbcTroubleshootPage {
 
 # Petite carte : icône, titre, description, boutons et mention (durée…)
 function New-CbcActionCard {
-    param([string]$Icon, [string]$Gradient, [string]$Title, [string]$Description, [object[]]$Buttons = @(), [string]$Meta = '')
+    param([string]$Icon, [string]$Gradient, [string]$Title, [string]$Description, [object[]]$Buttons = @(), [string]$Meta = '', [object]$Extra = $null)
     $border = New-Object System.Windows.Controls.Border
     $border.CornerRadius = New-Object System.Windows.CornerRadius(14)
     $border.Background = Get-CbcResource 'RowBg'
@@ -1067,6 +1071,7 @@ function New-CbcActionCard {
     $desc = New-CbcText -Text $Description -Size 12.5 -Foreground '#A1A1AA' -Wrap
     $desc.Margin = New-CbcThickness 0 4 0 0
     [void]$info.Children.Add($desc)
+    if ($Extra) { [void]$info.Children.Add($Extra) }
     $row = New-Object System.Windows.Controls.WrapPanel
     $row.Margin = New-CbcThickness 0 12 0 0
     foreach ($button in @($Buttons)) {
