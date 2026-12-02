@@ -2,7 +2,9 @@
  * Click by Chris Tools : relais vers Discord
  *
  * Reçoit les demandes d'aide (tickets) et les statistiques anonymes envoyées
- * par l'outil, les vérifie, puis les transmet aux webhooks Discord.
+ * par l'outil, ainsi que les demandes du formulaire du site
+ * (https://christophe939.github.io), les vérifie, puis les transmet aux
+ * webhooks Discord.
  * Les liens des webhooks restent secrets : ils sont enregistrés dans
  * Cloudflare (Settings > Variables and Secrets), jamais dans le code public.
  *
@@ -14,7 +16,7 @@
  * Guide d'installation : relais/README.md
  */
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const MAX_BODY = 32 * 1024;
 const LIMITS = {
   ticket: { max: 5, windowMs: 60 * 60 * 1000 },   // 5 demandes par heure et par connexion
@@ -22,17 +24,35 @@ const LIMITS = {
 };
 const AVATAR = 'https://raw.githubusercontent.com/christophe939/ClickByChris-Tools/main/assets/icon.png';
 const NAME = 'Click by Chris Tools';
+// Site des clients : seule cette adresse peut envoyer une demande depuis un navigateur
+const SITE_ORIGIN = 'https://christophe939.github.io';
+const SITE_CORS = {
+  'access-control-allow-origin': SITE_ORIGIN,
+  'access-control-allow-methods': 'POST, OPTIONS',
+  'access-control-allow-headers': 'content-type',
+  'access-control-max-age': '86400',
+  vary: 'Origin',
+};
 const hits = new Map();
 
 export default {
   async fetch(request, env) {
+    const site = request.headers.get('origin') === SITE_ORIGIN;
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: site ? SITE_CORS : {} });
+    const res = await handle(request, env, site);
+    if (site) for (const [k, v] of Object.entries(SITE_CORS)) res.headers.set(k, v);
+    return res;
+  },
+};
+
+async function handle(request, env, site) {
     if (request.method === 'GET') {
       return new Response(`Relais Click by Chris Tools ${VERSION} : en ligne.\n`, {
         headers: { 'content-type': 'text/plain; charset=utf-8' },
       });
     }
     if (request.method !== 'POST') return reply(405, 'methode');
-    if (!String(request.headers.get('x-cbc-client') || '').startsWith('ClickByChris-Tools/')) return reply(403, 'client');
+    if (!site && !String(request.headers.get('x-cbc-client') || '').startsWith('ClickByChris-Tools/')) return reply(403, 'client');
 
     const raw = await request.text();
     if (raw.length > MAX_BODY) return reply(413, 'trop_long');
@@ -42,6 +62,10 @@ export default {
 
     const type = body.type;
     if (!Object.prototype.hasOwnProperty.call(LIMITS, type)) return reply(400, 'type');
+    // Le site n'envoie que des demandes d'aide ; le champ caché « website » piège les robots
+    if (site && type !== 'ticket') return reply(400, 'type');
+    if (site && body.ticket && typeof body.ticket === 'object' && body.ticket.website) return reply(200, '', { ref: newRef() });
+    if (site) body.app = { version: 'site' };
     const ip = request.headers.get('cf-connecting-ip') || 'inconnue';
     if (isLimited(`${type}:${ip}`, LIMITS[type])) return reply(429, 'trop_de_demandes');
 
@@ -57,8 +81,7 @@ export default {
     if (res.status === 429) return reply(503, 'discord_occupe');
     if (!res.ok) return reply(502, 'discord', { status: res.status });
     return reply(200, '', type === 'ticket' ? { ref } : {});
-  },
-};
+}
 
 // ---------- Réponses et limites ----------
 
@@ -135,7 +158,7 @@ function buildTicket(body, ref) {
       { name: 'Répondre à', value: contact, inline: true },
       { name: 'Problème', value: category, inline: true },
     ],
-    footer: { text: `${NAME} ${app.version}${app.demo ? ' · mode démo' : ''}` },
+    footer: { text: app.version === 'site' ? 'Site Click by Chris' : `${NAME} ${app.version}${app.demo ? ' · mode démo' : ''}` },
     timestamp: new Date().toISOString(),
   }];
 
