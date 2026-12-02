@@ -6,7 +6,10 @@
 $Global:CbcScripts = @{
     Scan = @'
 Write-CbcLog 'Analyse du PC en cours…'
-$CbcSync.Data.SystemInfo = Get-CbcSystemInfo
+$info = Get-CbcSystemInfo
+$CbcSync.Data.SystemInfo = $info
+Write-CbcLog 'Bilan de santé du PC…'
+$CbcSync.Data.Health = Get-CbcHealthInfo -HasBattery ([bool]$info.IsLaptop)
 $w = Get-CbcWingetVersion
 if ($w) { Write-CbcLog ('winget détecté : {0}' -f $w) 'OK' }
 else { Write-CbcLog "winget introuvable : l'installation d'applications ne fonctionnera pas (installez « App Installer » depuis le Microsoft Store)" 'WARN' }
@@ -143,6 +146,7 @@ function New-CbcNote {
 function Invoke-CbcScan {
     Start-CbcTask -Title 'Analyse du PC' -Script $Global:CbcScripts.Scan -Silent -OnComplete {
         $Global:Cbc.SystemInfo = $Global:CbcSync.Data.SystemInfo
+        $Global:Cbc.Health = $Global:CbcSync.Data.Health
         if ($Global:Cbc.SystemInfo) { $Global:Cbc.IsLaptop = [bool]$Global:Cbc.SystemInfo.IsLaptop }
         Update-CbcInfoCards
         Update-CbcDriversDetection
@@ -150,6 +154,8 @@ function Invoke-CbcScan {
             Update-CbcLaptopDefaults
             $Global:Cbc.LaptopDefaultsApplied = $true
         }
+        # Résumé du PC et conseils (accueil et page Conseils)
+        try { Update-CbcAdvice } catch { Write-CbcLog ('Conseils : {0}' -f $_.Exception.Message) 'WARN' }
         Show-CbcToast 'Informations PC récupérées'
         # Premier lancement : accord pour les statistiques anonymes (si le relais est configuré)
         try { Invoke-CbcSupportStartup } catch { Write-CbcLog ('Statistiques : {0}' -f $_.Exception.Message) 'WARN' }
@@ -340,12 +346,12 @@ function Invoke-CbcCreateShortcuts {
 
 # Rapport PC en HTML (bilan de santé + opérations de la session)
 $Global:CbcScripts.Report = @'
-param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile)
+param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile, $AdviceCatalog)
 Write-CbcLog 'Création du rapport PC…'
 Set-CbcProgress 15 'Bilan de santé du PC…'
 $health = Get-CbcHealthInfo
 Set-CbcProgress 75 'Écriture du rapport…'
-$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo -PcProfile $PcProfile
+$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo -PcProfile $PcProfile -AdviceCatalog $AdviceCatalog
 $CbcSync.Data.ReportPath = $path
 Write-CbcLog ('Rapport PC créé : {0}' -f $path) 'OK'
 Add-CbcResult 'Rapport PC' 'OK' 'Rapport créé'
@@ -370,6 +376,7 @@ function Invoke-CbcHtmlReport {
         OutDir    = $outDir
         Demo      = [bool]$Global:Cbc.Demo
         PcProfile = [string]$Global:Cbc.ReportProfile
+        AdviceCatalog = $Global:Cbc.Catalogs.Advice
     }
     Start-CbcTask -Title 'Rapport PC' -Script $Global:CbcScripts.Report -Arguments $taskArgs -Silent -OnComplete {
         $path = [string]$Global:CbcSync.Data.ReportPath
@@ -515,6 +522,15 @@ function Register-CbcEvents {
         if (-not $Global:Cbc.SystemInfo) { Show-CbcToast "L'analyse n'est pas encore terminée" 'warn'; return }
         Copy-CbcText -Text (Format-CbcSystemReport $Global:Cbc.SystemInfo) -Done 'Rapport PC copié dans le presse-papiers'
     })
+
+    # Conseils et résumé du PC
+    $ui.AdviceRefresh.Add_Click({ Invoke-CbcScan })
+    $ui.AdviceCopy.Add_Click({ Copy-CbcPcSummary })
+    $ui.AdviceReport.Add_Click({ Invoke-CbcHtmlReport })
+    $ui.HomeSummaryAll.Add_Click({ Show-CbcPage 'Advice' })
+    $ui.HomeSummaryCopy.Add_Click({ Copy-CbcPcSummary })
+    $ui.HomeSummaryReport.Add_Click({ Invoke-CbcHtmlReport })
+    $ui.HomeSummarySend.Add_Click({ Open-CbcSupportWithSummary })
 
     # Profils PC
     $ui.ProfilesSave.Add_Click({ Show-CbcSaveProfileDialog })

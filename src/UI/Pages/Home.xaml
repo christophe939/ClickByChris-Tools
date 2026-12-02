@@ -13,8 +13,77 @@
             <TextBlock Text="Bienvenue sur Click by Chris Tools" Style="{StaticResource PageTitle}"/>
             <TextBlock Text="Votre assistant tout-en-un pour préparer, optimiser et dépanner un PC Windows" Style="{StaticResource PageSubtitle}"/>
 
+            <!-- Résumé de mon PC : infos principales + bilan et conseils -->
+            <Border Margin="0,26,0,0" Background="{StaticResource CardBg}" BorderBrush="#408B5CF6" BorderThickness="1" CornerRadius="18" Padding="24,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="5*"/>
+                        <ColumnDefinition Width="28"/>
+                        <ColumnDefinition Width="6*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="46" Height="46" CornerRadius="13" Background="{StaticResource AccentGradient}" VerticalAlignment="Top">
+                                <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoActivity}" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <WrapPanel>
+                                    <TextBlock Text="Résumé de mon PC" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <Border x:Name="HomeSummaryTypeBadge" Visibility="Collapsed" Margin="10,0,0,0" CornerRadius="7" Padding="9,2,9,3" VerticalAlignment="Center"
+                                            Background="#2460A5FA" BorderBrush="#7360A5FA" BorderThickness="1">
+                                        <TextBlock x:Name="HomeSummaryType" Text="PC fixe" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD"/>
+                                    </Border>
+                                </WrapPanel>
+                                <TextBlock x:Name="HomeSummarySubtitle" Text="Analyse du PC en cours…" FontSize="12.5" Margin="0,3,0,0"
+                                           Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel x:Name="HomeSummarySpecs" Margin="0,16,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Bilan et conseils" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                        <WrapPanel x:Name="HomeSummaryCounts" Margin="0,8,0,0"/>
+                        <StackPanel x:Name="HomeSummaryAdvice" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <WrapPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,16,0,0">
+                        <Button x:Name="HomeSummaryAll" Style="{StaticResource PrimaryButton}" Margin="0,0,10,6" ToolTip="Tous les conseils, avec le pourquoi et un bouton pour agir">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoBulb}" Width="16" Height="16"/>
+                                <TextBlock Text="Voir tous les conseils" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="HomeSummaryCopy" Style="{StaticResource GhostButton}" Margin="0,0,10,6" ToolTip="Copier le résumé (sans le nom du PC ni le nom d'utilisateur)">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoCopy}" Width="15" Height="15"/>
+                                <TextBlock Text="Copier le résumé" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="HomeSummaryReport" Style="{StaticResource GhostButton}" Margin="0,0,10,6" ToolTip="Créer le rapport PC complet à remettre au client">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoFile}" Width="15" Height="15"/>
+                                <TextBlock Text="Rapport PC complet" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="HomeSummarySend" Style="{StaticResource GhostButton}" Margin="0,0,10,6" ToolTip="Ouvrir une demande d'aide avec ce résumé joint">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoChat}" Width="15" Height="15"/>
+                                <TextBlock Text="Envoyer à Click by Chris" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+
             <!-- Cartes modules -->
-            <UniformGrid Columns="5" Margin="0,28,-14,0">
+            <UniformGrid Columns="5" Margin="0,22,-14,0">
                 <Button Style="{StaticResource CardButton}" Margin="0,0,14,0" Tag="Info" x:Name="HomeCardInfo">
                     <StackPanel>
                         <Border Width="48" Height="48" CornerRadius="12" Background="{StaticResource GradViolet}" HorizontalAlignment="Left">

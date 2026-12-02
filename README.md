@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.11-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.12-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -42,11 +42,12 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 **Les points forts**
 
 - **240 applications** installables en un clic (navigateurs, jeux, bureautique, outils de dépannage…), avec désinstallation et mise à jour de toutes les applications.
+- **Résumé et conseils pour ce PC** dès l'accueil : le PC en un coup d'œil (PC fixe ou portable), un bilan de santé et des conseils classés par importance, avec le pourquoi et un bouton pour agir.
 - **Profils PC** prêts à l'emploi (gamer, bureautique, familial, étudiant…) : les applications, la compatibilité et les optimisations adaptées sont cochées d'un coup. Vous pouvez aussi enregistrer, exporter et partager vos propres profils.
 - **Optimisations annulables** : chaque réglage est sauvegardé avant d'être modifié, et un point de restauration est proposé.
 - **Page Dépannage** : prise en main à distance, 14 réparations rapides (fichiers système, réseau, Windows Update…), panneaux et fonctionnalités Windows.
 - **Rapport PC** à remettre au client : bilan de santé du PC et opérations réalisées, prêt à imprimer ou à enregistrer en PDF.
-- **Demande d'aide intégrée** : on décrit son problème dans l'outil, et la demande arrive directement sur le Discord Click by Chris.
+- **Demande d'aide intégrée** : on décrit son problème dans l'outil, et la demande arrive directement sur le Discord Click by Chris, avec le résumé du PC et son bilan de santé.
 - **Mode démo** pour tout découvrir sans rien modifier.
 - **Journal détaillé** de chaque opération et rapport CSV.
 - Interface en français, plein écran, thème sombre.
@@ -138,8 +139,9 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 
 | Page | Ce qu'elle fait |
 |---|---|
-| **Accueil** | Vue d'ensemble, accès rapide à chaque page et bouton **TOUT FAIRE** |
+| **Accueil** | Carte **Résumé de mon PC** (type de PC, infos principales, bilan et 3 conseils les plus importants), accès rapide à chaque page et bouton **TOUT FAIRE** |
 | **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec les boutons « Copier le rapport » et « Rapport HTML » |
+| **Conseils** | Bilan de santé et conseils pour ce PC, du plus important au moins important, avec le pourquoi et un bouton pour agir |
 | **Profils PC** | 7 profils prêts à l'emploi qui cochent d'un coup applications, compatibilité et optimisations ; vos propres profils à enregistrer, exporter et importer |
 | **Applications** | 240 applications en 12 catégories ; filtres, recherche, installation, désinstallation, mise à jour globale |
 | **Compatibilité** | Visual C++ (2005 à 2022), .NET Desktop Runtime, .NET Framework 3.5, WebView2, DirectX, XNA, OpenAL |
@@ -201,6 +203,26 @@ Chaque réparation affiche sa durée estimée et indique si un redémarrage sera
 
 Le bouton **TOUT FAIRE** enchaîne, dans l'ordre : point de restauration → structure de dossiers → compatibilité → applications → optimisations → raccourcis. Une fenêtre récapitulative permet de choisir les étapes avant de lancer, et un résumé s'affiche à la fin. Si un profil PC a été choisi, son nom est rappelé dans cette fenêtre, dans le journal et dans le rapport PC (« personnalisé » si la sélection a été modifiée depuis).
 
+### Résumé et conseils pour ce PC
+
+Au lancement, l'outil analyse le PC (en lecture seule). L'accueil affiche aussitôt la carte **Résumé de mon PC** : PC fixe ou portable, système, processeur, mémoire, carte graphique, stockage, puis le bilan et les 3 conseils les plus importants.
+
+La page **Conseils** donne la liste complète, classée du plus important au moins important :
+
+| Niveau | Exemples |
+|---|---|
+| 🔴 **À faire vite** | Disque système presque plein, aucun antivirus actif, pare-feu coupé, disque qui signale une panne, Windows Update très en retard |
+| 🟠 **Conseillé** | Passer à un SSD, mettre à jour le pilote graphique, alléger le démarrage, créer un point de restauration, passer de Windows 10 à Windows 11, redémarrage en attente, batterie usée, périphérique en erreur |
+| 🔵 **Bon à savoir** | Mémoire un peu juste, redémarrer de temps en temps, autre disque presque plein, Windows pas activé |
+
+- Chaque conseil explique **pourquoi** en deux lignes simples, que l'on peut montrer au client.
+- Quand l'outil peut agir, un **bouton** le propose : nettoyer, ouvrir Windows Update, créer un point de restauration, voir les pilotes… Rien n'est lancé sans votre accord.
+- **Ce qui va bien** est listé à part, et ce qui n'a pas pu être vérifié est signalé au lieu d'être deviné.
+- **Copier le résumé** met le résumé et les conseils dans le presse-papiers (sans le nom du PC ni le nom d'utilisateur), et **Envoyer à Click by Chris** ouvre une demande d'aide avec le résumé joint.
+- La détection PC fixe ou portable lit le type de boîtier déclaré par le fabricant, puis la présence d'une batterie.
+
+Les textes, les seuils (par exemple « disque presque plein sous 10 % ») et les actions sont dans `config/conseils.json`.
+
 ### Rapport PC
 
 Le bouton **Rapport PC** (barre d'actions) ou **Rapport HTML** (page Infos PC) crée le rapport d'intervention à remettre au client :
@@ -208,7 +230,7 @@ Le bouton **Rapport PC** (barre d'actions) ou **Rapport HTML** (page Infos PC) c
 - l'en-tête **Click by Chris** avec le logo, la date et une référence d'intervention ;
 - des zones à compléter directement dans la page : client, contact, motif, remarques et conseils ;
 - **le PC en résumé** : système, processeur, mémoire, carte graphique, fabricant, stockage ;
-- un **bilan de santé** avec des conseils : espace disque (et autres disques presque pleins), SSD ou disque dur, activation, antivirus, mises à jour Windows, redémarrage en attente, mémoire, usure de la batterie, âge du pilote graphique ;
+- le **bilan de santé et les conseils**, du plus important au moins important : espace et état des disques, SSD ou disque dur, antivirus, pare-feu, mises à jour et version de Windows, activation, redémarrage, point de restauration, programmes au démarrage, mémoire, batterie, pilote graphique, périphériques en erreur ;
 - les **opérations réalisées** pendant la session (applications, optimisations, réparations…), avec leur résultat et le profil PC utilisé ;
 - une zone de signature et vos coordonnées.
 
@@ -216,7 +238,7 @@ Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `
 
 ### Demande d'aide et statistiques anonymes
 
-- **Demande d'aide** (page Contact / Aide) : prénom, moyen de vous répondre (e-mail, pseudo Discord ou téléphone), type de problème et description. Les infos du PC peuvent être jointes : Windows, processeur, mémoire, carte graphique, stockage et erreurs rencontrées dans l'outil, jamais le nom du PC ni le nom d'utilisateur. La demande arrive sur le serveur Discord privé de Click by Chris, avec un numéro (`T-XXXXX`). Sans connexion, elle est copiée et l'outil propose de l'envoyer par Discord ou par e-mail.
+- **Demande d'aide** (page Contact / Aide) : prénom, moyen de vous répondre (e-mail, pseudo Discord ou téléphone), type de problème et description. Les infos du PC peuvent être jointes : Windows, processeur, mémoire, carte graphique, stockage, le bilan de santé et ses conseils (en version courte) et les erreurs rencontrées dans l'outil, jamais le nom du PC ni le nom d'utilisateur. La demande arrive sur le serveur Discord privé de Click by Chris, avec un numéro (`T-XXXXX`). Sans connexion, elle est copiée et l'outil propose de l'envoyer par Discord ou par e-mail.
 - **Statistiques anonymes, facultatives** : au premier lancement, l'outil demande votre accord. Si vous acceptez, il envoie à chaque lancement et à chaque opération : la version de l'outil, la version de Windows, le type de PC, le processeur, la mémoire, la carte graphique, le nom de l'opération, son résultat et sa durée. Vous pouvez changer d'avis à tout moment dans la page Contact / Aide.
 - Les deux passent par un petit relais hébergé chez Cloudflare, dont le code est dans le dossier [`relais`](relais). Il protège les liens Discord, bloque les abus et n'enregistre rien.
 
@@ -231,7 +253,7 @@ Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `
 
 ### Préparer un PC neuf
 
-1. Lancez l'outil (méthode 1 ou 2). L'analyse du PC démarre toute seule.
+1. Lancez l'outil (méthode 1 ou 2). L'analyse du PC démarre toute seule : regardez le **Résumé de mon PC** sur l'accueil, et la page **Conseils** si quelque chose est signalé.
 2. Page **Profils PC** : cliquez sur **Choisir** sous le profil qui correspond (PC gamer, bureautique, familial…). Les applications, la compatibilité et les optimisations sont cochées d'un coup.
 3. Si besoin, ajustez dans les pages **Applications**, **Compatibilité** et **Optimisation**. Sans profil, Chrome, Discord, VLC, 7-Zip et Notepad++ sont cochées par défaut.
 4. Cliquez sur **TOUT FAIRE** (ou sur **Lancer TOUT FAIRE** juste après avoir choisi le profil), vérifiez les étapes, puis lancez. La progression s'affiche en bas de la fenêtre et un résumé apparaît à la fin.
@@ -253,6 +275,13 @@ Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `
 4. Une fois connecté, lancez les réparations utiles : réseau, Windows Update, fichiers système…
 
 > Ne prenez la main que sur le PC de personnes qui vous l'ont demandé, et ne laissez jamais un inconnu prendre la main sur le vôtre.
+
+### Diagnostiquer un PC en arrivant chez un client
+
+1. Lancez l'outil : en quelques secondes, l'accueil affiche le **Résumé de mon PC** et les conseils les plus importants.
+2. Ouvrez la page **Conseils** : chaque point dit pourquoi il compte. Montrez-les au client pour expliquer ce que vous allez faire.
+3. Utilisez les boutons des conseils (nettoyer, Windows Update, point de restauration…), puis cliquez sur **Réanalyser** pour vérifier.
+4. Terminez par le **Rapport PC** : le bilan et les conseils y sont, avec les opérations réalisées.
 
 ### Remettre un rapport à un client
 
@@ -281,7 +310,7 @@ Page **Applications → Tout mettre à jour**. Toutes les applications que winge
 - **Réglages annulables** : sauvegarde automatique avant chaque modification, point de restauration proposé, réglages risqués signalés.
 - **Profils PC sans risque caché** : un profil importé ne fait que cocher des cases de l'outil. Il ne peut rien installer ni exécuter d'autre, et vous voyez tout ce qu'il coche avant de lancer quoi que ce soit.
 - **Statistiques anonymes, et seulement avec votre accord** : rien n'est envoyé sans votre réponse à la question posée au premier lancement, et ce choix se change dans la page Contact / Aide. Elles ne contiennent jamais de nom, de nom du PC, de fichier ni d'adresse IP (voir [Demande d'aide et statistiques anonymes](#demande-daide-et-statistiques-anonymes)). Les journaux restent sur le PC, dans le dossier `Logs`, et les rapports PC dans `Documents\Click by Chris\Rapports`.
-- **Demande d'aide** : elle n'est envoyée que lorsque vous cliquez sur « Envoyer la demande », avec ce que vous avez écrit et, si vous le cochez, les infos du PC (sans nom du PC ni nom d'utilisateur).
+- **Demande d'aide** : elle n'est envoyée que lorsque vous cliquez sur « Envoyer la demande », avec ce que vous avez écrit et, si vous le cochez, les infos du PC et son bilan de santé (sans nom du PC ni nom d'utilisateur).
 - **Sources officielles** : les applications sont installées avec winget depuis les sites des éditeurs. Quand une version est publiée dans les Releases, la commande en une ligne vérifie l'empreinte SHA-256 de son zip. Autologon est téléchargé chez Microsoft et sa signature numérique est vérifiée avant lancement.
 - **Pas de piratage** : l'outil n'active pas Windows ni Office illégalement. Il affiche seulement l'état d'activation.
 - Téléchargez toujours l'outil depuis ce dépôt (ou avec la commande ci-dessus).
@@ -405,7 +434,7 @@ ClickByChris-Tools/
 ├── Launch_*.cmd              Lanceurs : normal, démo, diagnostic
 ├── install.ps1               Installation en une ligne (irm … | iex)
 ├── config/                   Catalogues JSON : applications, compatibilité, optimisations,
-│                             dépannage, structure, raccourcis, drivers, profils PC, réglages
+│                             dépannage, structure, raccourcis, drivers, profils PC, conseils, réglages
 ├── src/
 │   ├── Core/                 Outils communs, journal
 │   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration, rapport PC…
@@ -426,6 +455,10 @@ Dans `config/apps.json`, ajoutez une ligne dans la catégorie voulue :
 ```
 
 L'identifiant se trouve avec `winget search libreoffice`. Pour une application du Microsoft Store : `"id": "msstore:9XXXXXXXXXXX"`. Ajoutez `"default": true` pour qu'elle soit cochée par défaut.
+
+### Ajouter ou modifier un conseil
+
+Les textes des conseils sont dans `config/conseils.json` : niveau (`urgent`, `conseil`, `info`, `unknown` ou `ok`), titre, pourquoi, version courte pour les demandes d'aide (`fact`) et action éventuelle. Les valeurs entre accolades (`{free}`, `{days}`…) sont remplacées par ce qui a été mesuré. La logique qui décide quel conseil afficher est dans `src/Engine/Advice.ps1`. `python3 tools/build.py` vérifie que chaque conseil utilisé existe dans le catalogue, et que chaque action pointe vers une réparation, une page ou des Paramètres valides.
 
 ### Ajouter ou modifier un profil PC
 
@@ -461,6 +494,9 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Rapport PC en HTML à remettre au client : bilan de santé, opérations réalisées, impression en PDF
 - [x] Demande d'aide (ticket) envoyée au serveur Discord Click by Chris, et statistiques d'utilisation anonymes et facultatives
 - [x] Profils PC prêts à l'emploi (« PC gamer », « PC bureautique »…), enregistrables, exportables et importables
+- [x] Résumé du PC sur l'accueil et conseils pour ce PC (avec le pourquoi), joints au rapport PC et aux demandes d'aide
+- [ ] Optimisation intelligente : configs PC fixe et PC portable recommandées, et « Déjà activé » sur chaque réglage
+- [ ] Carnet d'entretien : la dernière fois que chaque action a été faite sur le PC
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance
 - [ ] Lecteur de musique pendant les opérations (en attente)

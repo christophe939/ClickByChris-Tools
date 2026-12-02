@@ -5,8 +5,58 @@
 #  envoyé sur Internet. Le rapport s'imprime ou s'enregistre en PDF.
 # =====================================================================
 
-# Contrôles de santé complémentaires (lecture seule)
+# Programme du démarrage désactivé dans le Gestionnaire des tâches ?
+# (valeur StartupApproved : premier octet impair = désactivé)
+function Test-CbcStartupDisabled {
+    param($Approved, [string]$Name)
+    if (-not $Approved) { return $false }
+    $prop = $Approved.PSObject.Properties[$Name]
+    if (-not $prop) { return $false }
+    $bytes = $prop.Value -as [byte[]]
+    if (-not $bytes -or $bytes.Count -eq 0) { return $false }
+    return (($bytes[0] -band 1) -eq 1)
+}
+
+# Programmes lancés avec Windows (clés Run et dossiers Démarrage, sans ceux désactivés)
+function Get-CbcStartupEntries {
+    $names = New-Object System.Collections.Generic.List[string]
+    $skip = @('PSPath', 'PSParentPath', 'PSChildName', 'PSDrive', 'PSProvider', '(default)')
+    $approvedRoot = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved'
+    $sources = @(
+        @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Run', ('HKCU:\{0}\Run' -f $approvedRoot)),
+        @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run', ('HKLM:\{0}\Run' -f $approvedRoot)),
+        @('HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run', ('HKLM:\{0}\Run32' -f $approvedRoot))
+    )
+    foreach ($s in $sources) {
+        $props = Get-ItemProperty -LiteralPath $s[0] -ErrorAction SilentlyContinue
+        if (-not $props) { continue }
+        $approved = Get-ItemProperty -LiteralPath $s[1] -ErrorAction SilentlyContinue
+        foreach ($p in $props.PSObject.Properties) {
+            if ($skip -contains $p.Name -or -not $p.Value) { continue }
+            if (Test-CbcStartupDisabled $approved $p.Name) { continue }
+            if (-not $names.Contains($p.Name)) { [void]$names.Add($p.Name) }
+        }
+    }
+    $folders = @(
+        @([Environment]::GetFolderPath('Startup'), ('HKCU:\{0}\StartupFolder' -f $approvedRoot)),
+        @([Environment]::GetFolderPath('CommonStartup'), ('HKLM:\{0}\StartupFolder' -f $approvedRoot))
+    )
+    foreach ($f in $folders) {
+        if (-not $f[0] -or -not (Test-Path -LiteralPath $f[0])) { continue }
+        $approved = Get-ItemProperty -LiteralPath $f[1] -ErrorAction SilentlyContinue
+        foreach ($file in @(Get-ChildItem -LiteralPath $f[0] -File -ErrorAction SilentlyContinue)) {
+            if ($file.Name -eq 'desktop.ini') { continue }
+            if (Test-CbcStartupDisabled $approved $file.Name) { continue }
+            if (-not $names.Contains($file.BaseName)) { [void]$names.Add($file.BaseName) }
+        }
+    }
+    return $names.ToArray()
+}
+
+# Contrôles de santé complémentaires (lecture seule).
+# HasBattery : $false sur un PC fixe, pour ne pas chercher de batterie.
 function Get-CbcHealthInfo {
+    param([bool]$HasBattery = $true)
     $h = [ordered]@{}
 
     # Disques locaux
@@ -73,8 +123,96 @@ function Get-CbcHealthInfo {
     }
     catch { }
 
+    # Pare-feu Windows (réglages en vigueur) et pare-feu d'un autre éditeur
+    $h.FirewallChecked = $false
+    $h.FirewallOff = @()
+    $h.FirewallThirdParty = @()
+    try {
+        $profileNames = @{ Domain = 'Domaine'; Private = 'Privé'; Public = 'Public' }
+        $off = @()
+        foreach ($fw in @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop)) {
+            if (@('False', '0') -contains [string]$fw.Enabled) {
+                $label = $profileNames[[string]$fw.Name]
+                if (-not $label) { $label = [string]$fw.Name }
+                $off += $label
+            }
+        }
+        $h.FirewallOff = $off
+        $h.FirewallChecked = $true
+    }
+    catch { }
+    try {
+        $third = @()
+        foreach ($p in @(Get-CimInstance -Namespace 'root/SecurityCenter2' -ClassName FirewallProduct -ErrorAction Stop)) {
+            $hex = '{0:X6}' -f [int]$p.productState
+            if (@('10', '11') -contains $hex.Substring(2, 2)) { $third += [string]$p.displayName }
+        }
+        $h.FirewallThirdParty = $third
+    }
+    catch { }
+
+    # État des disques physiques (santé signalée par le disque)
+    $physical = @()
+    try {
+        foreach ($pd in @(Get-PhysicalDisk -ErrorAction Stop)) {
+            $state = 'Unknown'
+            switch -Regex ([string]$pd.HealthStatus) {
+                '^(Healthy|0)$' { $state = 'Healthy' }
+                '^(Warning|1)$' { $state = 'Warning' }
+                '^(Unhealthy|2)$' { $state = 'Unhealthy' }
+            }
+            $physical += [pscustomobject]@{ Name = ([string]$pd.FriendlyName).Trim(); Media = [string]$pd.MediaType; Health = $state }
+        }
+    }
+    catch { }
+    $h.PhysicalDisks = $physical
+
+    # Périphériques en erreur (pilote manquant…), sans ceux désactivés volontairement (22)
+    # ni ceux qui ne sont plus branchés (24, 45)
+    $h.DevicesChecked = $false
+    $h.DeviceErrors = @()
+    try {
+        $all = @(Get-CimInstance -ClassName Win32_PnPEntity -Filter 'ConfigManagerErrorCode <> 0' -ErrorAction Stop)
+        $bad = @($all | Where-Object { @(22, 24, 45) -notcontains [int]$_.ConfigManagerErrorCode })
+        $names = @()
+        foreach ($dev in $bad) {
+            $devName = [string]$dev.Name
+            if (-not $devName) { $devName = 'Périphérique inconnu' }
+            if ($names -notcontains $devName) { $names += $devName }
+        }
+        $h.DeviceErrors = $names
+        $h.DevicesChecked = $true
+    }
+    catch { }
+
+    # Dernier point de restauration (lisible seulement en administrateur)
+    $h.RestorePointChecked = $false
+    $h.LastRestorePoint = $null
+    if (Test-CbcAdmin) {
+        try {
+            $points = @(Get-ComputerRestorePoint -ErrorAction Stop)
+            $h.RestorePointChecked = $true
+            $lastPoint = $points | Sort-Object { [int64]$_.SequenceNumber } | Select-Object -Last 1
+            if ($lastPoint) { $h.LastRestorePoint = [System.Management.ManagementDateTimeConverter]::ToDateTime([string]$lastPoint.CreationTime) }
+        }
+        catch { $h.RestorePointChecked = $false }
+    }
+
+    # Programmes lancés avec Windows
+    $h.StartupChecked = $false
+    $h.StartupCount = 0
+    $h.StartupNames = @()
+    try {
+        $entries = @(Get-CbcStartupEntries)
+        $h.StartupNames = $entries
+        $h.StartupCount = $entries.Count
+        $h.StartupChecked = $true
+    }
+    catch { }
+
     # Usure de la batterie (PC portables)
     $h.BatteryHealth = $null
+    if (-not $HasBattery) { return [pscustomobject]$h }
     try {
         $static = Get-CimInstance -Namespace 'root/wmi' -ClassName BatteryStaticData -ErrorAction Stop | Select-Object -First 1
         $full = Get-CimInstance -Namespace 'root/wmi' -ClassName BatteryFullChargedCapacity -ErrorAction Stop | Select-Object -First 1
@@ -167,6 +305,7 @@ h2:before{content:"";width:6px;height:16px;border-radius:3px;background:var(--bl
 .warn .dot{background:var(--warn)}
 .bad .dot{background:var(--bad)}
 .info .dot{background:#8a93a3}
+.tip .dot{background:var(--blu)}
 .checks div{flex:1;min-width:0}
 .checks b{display:block}
 .checks p{margin:1px 0 0;color:var(--muted);font-size:12.5px}
@@ -175,6 +314,7 @@ h2:before{content:"";width:6px;height:16px;border-radius:3px;background:var(--bl
 .warn .tag{background:#fdf1dc;color:#b45309}
 .bad .tag{background:#fde8e8;color:#b91c1c}
 .info .tag{background:#eef0f3;color:#5d6472}
+.tip .tag{background:#e6f2fc;color:#1d6fb0}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;border-bottom:1.5px solid var(--line)}
 td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -185,6 +325,7 @@ td small{display:block;color:var(--muted)}
 .b-warn{background:#fdf1dc;color:#b45309}
 .b-err{background:#fde8e8;color:#b91c1c}
 .b-skip{background:#eef0f3;color:#5d6472}
+.b-tip{background:#e6f2fc;color:#1d6fb0}
 .summary{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .profile{margin:0 0 10px;font-size:13px}
 .empty{color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
@@ -204,126 +345,25 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;break-i
 # Une ligne du bilan de santé
 function New-CbcCheckRow {
     param($Level, $Title, $Text, $Tag)
-    $symbols = @{ ok = '&#10003;'; warn = '!'; bad = '&#10005;'; info = 'i' }
+    $symbols = @{ ok = '&#10003;'; warn = '!'; bad = '&#10005;'; info = '?'; tip = 'i' }
     return ('<li class="{0}"><span class="dot">{1}</span><div><b>{2}</b><p>{3}</p></div><span class="tag">{4}</span></li>' -f
         $Level, $symbols[$Level], (ConvertTo-CbcHtmlText $Title), (ConvertTo-CbcHtmlText $Text), (ConvertTo-CbcHtmlText $Tag))
 }
 
 function Get-CbcHealthRows {
-    param($Info, $Health)
+    param([object[]]$Advice)
     $rows = New-Object System.Collections.Generic.List[string]
-    $now = Get-Date
-
-    # Espace disque du lecteur système
-    $sys = $null
-    foreach ($d in @($Health.Disks)) { if ($d.Letter -eq $env:SystemDrive) { $sys = $d } }
-    if ($sys) {
-        $txt = '{0} Go libres sur {1} Go ({2} % libres) sur le lecteur {3}' -f $sys.FreeGB, $sys.SizeGB, $sys.FreePct, $sys.Letter
-        if ($sys.FreePct -lt 10) { [void]$rows.Add((New-CbcCheckRow 'bad' 'Espace disque' ($txt + '. Il faut libérer de la place : Windows ralentit fortement.') 'Critique')) }
-        elseif ($sys.FreePct -lt 20) { [void]$rows.Add((New-CbcCheckRow 'warn' 'Espace disque' ($txt + '. Pensez à faire un peu de ménage.') 'À surveiller')) }
-        else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Espace disque' $txt 'Bon')) }
-    }
-
-    # Autres disques presque pleins (disque de données, de sauvegarde…)
-    foreach ($d in @($Health.Disks)) {
-        if ($d.Letter -eq $env:SystemDrive -or $d.FreePct -ge 10) { continue }
-        $name = 'Disque {0}' -f $d.Letter
-        if ($d.Label) { $name += ' « {0} »' -f $d.Label }
-        $pct = '{0} %' -f $d.FreePct
-        if ($d.FreePct -lt 1) { $pct = 'moins de 1 %' }
-        [void]$rows.Add((New-CbcCheckRow 'warn' $name ('{0} Go libres sur {1} Go ({2} libre) : ce disque est presque plein.' -f $d.FreeGB, $d.SizeGB, $pct) 'Presque plein'))
-    }
-
-    # Type de disque
-    if ($Info -and $Info.SystemDiskIsSsd) {
-        [void]$rows.Add((New-CbcCheckRow 'ok' 'Disque système' 'Windows est installé sur un SSD : démarrage et ouverture des logiciels rapides.' 'Rapide'))
-    }
-    elseif ($Info -and [string]$Info.StorageDetail -match 'HDD') {
-        [void]$rows.Add((New-CbcCheckRow 'info' 'Disque système' 'Windows est installé sur un disque dur classique : passer à un SSD rendrait le PC beaucoup plus rapide.' 'Conseil'))
-    }
-
-    # Activation
-    $act = [string]$Info.Activation
-    if ($act -eq 'Activé') { [void]$rows.Add((New-CbcCheckRow 'ok' 'Activation de Windows' 'Windows est activé.' 'Activé')) }
-    elseif ($act -and $act -ne 'Inconnu') { [void]$rows.Add((New-CbcCheckRow 'warn' 'Activation de Windows' ('État : {0}.' -f $act) 'À régulariser')) }
-    else { [void]$rows.Add((New-CbcCheckRow 'info' 'Activation de Windows' "L'état d'activation n'a pas pu être lu." 'Non vérifié')) }
-
-    # Antivirus
-    if (-not $Health.AntivirusChecked) {
-        [void]$rows.Add((New-CbcCheckRow 'info' 'Protection antivirus' "L'état de l'antivirus n'a pas pu être lu." 'Non vérifié'))
-    }
-    else {
-        $on = @($Health.Antivirus | Where-Object { $_.Enabled })
-        $names = (@($on | ForEach-Object { $_.Name }) -join ', ')
-        if ($on.Count -eq 0) {
-            [void]$rows.Add((New-CbcCheckRow 'bad' 'Protection antivirus' 'Aucun antivirus actif : le PC n''est pas protégé.' 'Désactivé'))
-        }
-        elseif (@($on | Where-Object { -not $_.UpToDate }).Count -gt 0) {
-            [void]$rows.Add((New-CbcCheckRow 'warn' 'Protection antivirus' ('{0} : actif, mais pas à jour.' -f $names) 'À mettre à jour'))
-        }
-        else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Protection antivirus' ('{0} : actif et à jour.' -f $names) 'Protégé')) }
-    }
-
-    # Mises à jour Windows
-    if ($Health.LastUpdate) {
-        $days = [int]($now - $Health.LastUpdate).TotalDays
-        $txt = 'Dernière mise à jour installée le {0} (il y a {1} jour(s)).' -f $Health.LastUpdate.ToString('dd/MM/yyyy'), $days
-        if ($days -gt 90) { [void]$rows.Add((New-CbcCheckRow 'bad' 'Mises à jour Windows' ($txt + ' Lancez Windows Update.') 'Très en retard')) }
-        elseif ($days -gt 45) { [void]$rows.Add((New-CbcCheckRow 'warn' 'Mises à jour Windows' ($txt + ' Lancez Windows Update.') 'En retard')) }
-        else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Mises à jour Windows' $txt 'À jour')) }
-    }
-    else { [void]$rows.Add((New-CbcCheckRow 'info' 'Mises à jour Windows' "La date de la dernière mise à jour n'a pas pu être lue." 'Non vérifié')) }
-
-    # Redémarrage en attente
-    if ($Health.RebootPending) { [void]$rows.Add((New-CbcCheckRow 'warn' 'Redémarrage en attente' 'Des mises à jour attendent un redémarrage pour se terminer.' 'À faire')) }
-    else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Redémarrage en attente' 'Aucun redémarrage en attente.' 'Non')) }
-
-    # Temps depuis le dernier démarrage
-    if ($Health.LastBoot) {
-        $up = $now - $Health.LastBoot
-        if ($up.TotalDays -ge 7) {
-            [void]$rows.Add((New-CbcCheckRow 'warn' 'Dernier redémarrage' ('Le PC est allumé depuis {0} jours sans redémarrage : un redémarrage régulier garde Windows en forme.' -f [int]$up.TotalDays) 'Conseillé'))
-        }
-        else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Dernier redémarrage' ('Dernier démarrage le {0}.' -f $Health.LastBoot.ToString('dd/MM/yyyy à HH:mm')) 'Récent')) }
-    }
-
-    # Mémoire vive
-    $ramGb = 0
-    $m = [regex]::Match([string]$Info.Ram, '^\d+')
-    if ($m.Success) { $ramGb = [int]$m.Value }
-    if ($ramGb -gt 0) {
-        if ($ramGb -lt 8) { [void]$rows.Add((New-CbcCheckRow 'warn' 'Mémoire vive' ('{0} : un peu juste, 8 Go sont conseillés pour Windows 11.' -f $Info.Ram) 'Limite')) }
-        else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Mémoire vive' ('{0} : suffisant pour un usage courant.' -f $Info.Ram) 'Suffisante')) }
-    }
-
-    # Batterie
-    if ($null -ne $Health.BatteryHealth) {
-        $b = [int]$Health.BatteryHealth
-        $txt = 'La batterie garde {0} % de sa capacité d''origine.' -f $b
-        if ($b -lt 60) { [void]$rows.Add((New-CbcCheckRow 'bad' 'Batterie' ($txt + ' Un remplacement est à prévoir.') 'Usée')) }
-        elseif ($b -lt 80) { [void]$rows.Add((New-CbcCheckRow 'warn' 'Batterie' ($txt + ' L''autonomie a baissé.') 'À surveiller')) }
-        else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Batterie' $txt 'Bonne')) }
-    }
-
-    # Pilote graphique
-    $gpu = $null
-    if ($Info) { $gpu = @($Info.Gpus) | Select-Object -First 1 }
-    if ($gpu -and $gpu.DriverDate) {
-        try {
-            $dd = [datetime]::ParseExact([string]$gpu.DriverDate, 'dd/MM/yyyy', [Globalization.CultureInfo]::InvariantCulture)
-            $age = ($now - $dd).TotalDays
-            if ($age -gt 365) {
-                [void]$rows.Add((New-CbcCheckRow 'info' 'Pilote graphique' ('Pilote du {0} : une mise à jour peut améliorer les performances et la stabilité.' -f $gpu.DriverDate) 'Conseil'))
-            }
-            else { [void]$rows.Add((New-CbcCheckRow 'ok' 'Pilote graphique' ('Pilote du {0} pour {1}.' -f $gpu.DriverDate, $gpu.Name) 'Récent')) }
-        }
-        catch { }
+    foreach ($a in @($Advice)) {
+        $level = Get-CbcAdviceLevelInfo ([string]$a.Level)
+        $text = [string]$a.Why
+        if ($a.Detail) { $text = '{0} {1}' -f $text, $a.Detail }
+        [void]$rows.Add((New-CbcCheckRow $level.Css $a.Title $text $a.Tag))
     }
     return $rows
 }
 
 function New-CbcHtmlReport {
-    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile = '')
+    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile = '', $AdviceCatalog = $null)
     $now = Get-Date
     $version = [string]$App.version
     $toolName = [string]$App.name
@@ -403,10 +443,28 @@ function New-CbcHtmlReport {
     }
     [void]$sb.Append('</div></section>')
 
-    # ---------- Santé
-    [void]$sb.Append('<section><h2>Bilan de santé</h2><ul class="checks">')
-    foreach ($row in (Get-CbcHealthRows -Info $Info -Health $Health)) { [void]$sb.Append($row) }
-    [void]$sb.Append('</ul></section>')
+    # ---------- Santé et conseils (du plus important au moins important)
+    $advice = @(Get-CbcAdvice -Info $Info -Health $Health -Catalog $AdviceCatalog)
+    [void]$sb.Append('<section><h2>Bilan de santé et conseils</h2>')
+    if ($advice.Count -gt 0) {
+        $counts = Get-CbcAdviceCounts -Advice $advice
+        [void]$sb.Append('<div class="summary">')
+        foreach ($pair in @(@('urgent', 'b-err'), @('conseil', 'b-warn'), @('info', 'b-tip'), @('ok', 'b-ok'))) {
+            $n = [int]$counts[$pair[0]]
+            if ($n -eq 0 -and $pair[0] -ne 'ok') { continue }
+            $level = Get-CbcAdviceLevelInfo $pair[0]
+            $word = $level.Plural
+            if ($n -le 1 -and $pair[0] -eq 'conseil') { $word = 'conseillé' }
+            if ($n -le 1 -and $pair[0] -eq 'info') { $word = 'bon à savoir' }
+            if ($n -le 1 -and $pair[0] -eq 'ok') { $word = 'point OK' }
+            [void]$sb.Append(('<span class="badge {0}">{1} {2}</span>' -f $pair[1], $n, (ConvertTo-CbcHtmlText $word)))
+        }
+        [void]$sb.Append('</div><ul class="checks">')
+        foreach ($row in (Get-CbcHealthRows -Advice $advice)) { [void]$sb.Append($row) }
+        [void]$sb.Append('</ul>')
+    }
+    else { [void]$sb.Append('<p class="empty">Le bilan de santé n&#39;a pas pu être établi.</p>') }
+    [void]$sb.Append('</section>')
 
     # ---------- Opérations
     [void]$sb.Append('<section><h2>Opérations réalisées</h2>')

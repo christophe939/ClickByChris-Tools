@@ -70,7 +70,7 @@
                     <CheckBox x:Name="TicketAttach" Style="{StaticResource CheckRow}" IsChecked="True" Margin="0,14,0,0">
                         <StackPanel>
                             <TextBlock Text="Joindre les infos du PC" FontWeight="SemiBold"/>
-                            <TextBlock Text="Windows, processeur, mémoire, carte graphique, stockage et erreurs rencontrées dans l'outil. Jamais le nom du PC ni votre nom d'utilisateur."
+                            <TextBlock Text="Windows, processeur, mémoire, carte graphique, stockage, bilan de santé et conseils, et erreurs rencontrées dans l'outil. Jamais le nom du PC ni votre nom d'utilisateur."
                                        Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
                         </StackPanel>
                     </CheckBox>

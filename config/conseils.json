@@ -1,0 +1,282 @@
+{
+  "info": "Conseils du bilan de santé : page Conseils, accueil, rapport PC et demandes d'aide. level : urgent (à faire vite), conseil (conseillé), info (bon à savoir), unknown (non vérifié) ou ok. Le texte entre accolades est remplacé par la valeur mesurée. fact : version courte envoyée avec les demandes d'aide (jamais de nom). action.type : fix (réparation de la page Dépannage), restore (point de restauration), page (page de l'outil), settings (page des Paramètres de Windows) ou run (outil de Windows).",
+  "thresholds": {
+    "diskCriticalPct": 10,
+    "diskLowPct": 20,
+    "otherDiskPct": 10,
+    "updatesLateDays": 45,
+    "updatesVeryLateDays": 90,
+    "uptimeDays": 7,
+    "ramMinGb": 8,
+    "batteryWornPct": 60,
+    "batteryLowPct": 80,
+    "gpuDriverOldDays": 365,
+    "restorePointDays": 30,
+    "startupMax": 10
+  },
+  "win11EndedVersions": ["21H2", "22H2", "23H2", "24H2"],
+  "checks": [
+    {
+      "id": "disk-critical", "level": "urgent", "tag": "Critique",
+      "title": "Libérer de la place sur le disque {letter}",
+      "why": "Il ne reste que {free} Go libres sur {size} Go ({pct} %). Windows a besoin de place pour fonctionner et se mettre à jour : un disque plein ralentit tout et peut bloquer les mises à jour.",
+      "fact": "{free} Go libres sur {size} Go ({pct} %)",
+      "action": { "type": "fix", "target": "temp", "label": "Nettoyer" }
+    },
+    {
+      "id": "disk-low", "level": "conseil", "tag": "À surveiller",
+      "title": "Faire un peu de place sur le disque {letter}",
+      "why": "{free} Go libres sur {size} Go ({pct} %). Sous 20 % d'espace libre, Windows commence à ralentir : un petit ménage est conseillé.",
+      "fact": "{free} Go libres sur {size} Go ({pct} %)",
+      "action": { "type": "fix", "target": "temp", "label": "Nettoyer" }
+    },
+    {
+      "id": "disk-ok", "level": "ok", "tag": "Bon",
+      "title": "Espace disque",
+      "why": "{free} Go libres sur {size} Go ({pct} %) sur le lecteur {letter}."
+    },
+    {
+      "id": "disk-other-full", "level": "info", "tag": "Presque plein",
+      "title": "Le disque {letter} est presque plein",
+      "why": "Il reste {free} Go libres sur {size} Go ({pct} %) : pensez à déplacer ou à supprimer des fichiers avant qu'il soit plein.",
+      "fact": "{free} Go libres sur {size} Go ({pct} %)"
+    },
+    {
+      "id": "hdd", "level": "conseil", "tag": "Conseil",
+      "title": "Passer à un SSD",
+      "why": "Windows est installé sur un disque dur classique. Le remplacer par un SSD rend le démarrage et l'ouverture des logiciels beaucoup plus rapides : c'est l'amélioration la plus visible sur un PC un peu ancien.",
+      "fact": "Windows sur un disque dur classique (HDD)"
+    },
+    {
+      "id": "ssd-ok", "level": "ok", "tag": "Rapide",
+      "title": "Disque système",
+      "why": "Windows est installé sur un SSD : démarrage et ouverture des logiciels rapides."
+    },
+    {
+      "id": "disk-failing", "level": "urgent", "tag": "Défaillant",
+      "title": "Sauvegarder vos fichiers : un disque est en mauvais état",
+      "why": "Le disque « {name} » signale une panne possible. Copiez vos fichiers importants (photos, documents) sur une clé ou un disque externe au plus vite, puis prévoyez son remplacement.",
+      "fact": "Disque signalé en mauvais état ({name})"
+    },
+    {
+      "id": "disk-warning", "level": "conseil", "tag": "À surveiller",
+      "title": "Surveiller l'état d'un disque",
+      "why": "Le disque « {name} » signale un avertissement. Sauvegardez vos fichiers importants et faites vérifier le disque.",
+      "fact": "Avertissement sur un disque ({name})",
+      "action": { "type": "fix", "target": "disk", "label": "Vérifier le disque" }
+    },
+    {
+      "id": "disk-health-ok", "level": "ok", "tag": "Bon",
+      "title": "État des disques",
+      "why": "Aucun disque ne signale de problème."
+    },
+    {
+      "id": "antivirus-off", "level": "urgent", "tag": "Désactivé",
+      "title": "Réactiver la protection antivirus",
+      "why": "Aucun antivirus n'est actif : le PC n'est pas protégé contre les virus. Réactivez Microsoft Defender (gratuit et intégré à Windows) ou votre antivirus.",
+      "fact": "Aucun antivirus actif",
+      "action": { "type": "settings", "target": "ms-settings:windowsdefender", "label": "Ouvrir la sécurité" }
+    },
+    {
+      "id": "antivirus-outdated", "level": "conseil", "tag": "À mettre à jour",
+      "title": "Mettre à jour l'antivirus",
+      "why": "{names} est actif, mais sa base de virus n'est pas à jour : il risque de laisser passer les menaces récentes.",
+      "fact": "Antivirus pas à jour ({names})",
+      "action": { "type": "settings", "target": "ms-settings:windowsdefender", "label": "Ouvrir la sécurité" }
+    },
+    {
+      "id": "antivirus-ok", "level": "ok", "tag": "Protégé",
+      "title": "Protection antivirus",
+      "why": "{names} : actif et à jour."
+    },
+    {
+      "id": "antivirus-unknown", "level": "unknown", "tag": "Non vérifié",
+      "title": "Protection antivirus",
+      "why": "L'état de l'antivirus n'a pas pu être lu."
+    },
+    {
+      "id": "firewall-off", "level": "urgent", "tag": "Désactivé",
+      "title": "Réactiver le pare-feu",
+      "why": "Le pare-feu Windows est désactivé (réseau {profiles}) et aucun autre pare-feu n'est actif : le PC est plus exposé aux attaques venant du réseau.",
+      "fact": "Pare-feu désactivé ({profiles})",
+      "action": { "type": "settings", "target": "ms-settings:windowsdefender", "label": "Ouvrir la sécurité" }
+    },
+    {
+      "id": "firewall-ok", "level": "ok", "tag": "Actif",
+      "title": "Pare-feu",
+      "why": "{names} : actif."
+    },
+    {
+      "id": "updates-very-late", "level": "urgent", "tag": "Très en retard",
+      "title": "Lancer Windows Update",
+      "why": "La dernière mise à jour date du {date}, il y a {days} jours. Les mises à jour corrigent des failles de sécurité : le PC est exposé.",
+      "fact": "Dernière mise à jour il y a {days} jours",
+      "action": { "type": "settings", "target": "ms-settings:windowsupdate", "label": "Ouvrir Windows Update" }
+    },
+    {
+      "id": "updates-late", "level": "conseil", "tag": "En retard",
+      "title": "Lancer Windows Update",
+      "why": "La dernière mise à jour date du {date}, il y a {days} jours. Les mises à jour corrigent des failles de sécurité et des bugs.",
+      "fact": "Dernière mise à jour il y a {days} jours",
+      "action": { "type": "settings", "target": "ms-settings:windowsupdate", "label": "Ouvrir Windows Update" }
+    },
+    {
+      "id": "updates-ok", "level": "ok", "tag": "À jour",
+      "title": "Mises à jour Windows",
+      "why": "Dernière mise à jour installée le {date} (il y a {days} jour(s))."
+    },
+    {
+      "id": "updates-unknown", "level": "unknown", "tag": "Non vérifié",
+      "title": "Mises à jour Windows",
+      "why": "La date de la dernière mise à jour n'a pas pu être lue."
+    },
+    {
+      "id": "windows10", "level": "conseil", "tag": "Fin de support",
+      "title": "Passer à Windows 11 si le PC est compatible",
+      "why": "Microsoft ne suit plus Windows 10 depuis octobre 2025 : plus de nouveautés ni de correctifs, sauf les correctifs de sécurité pour les PC inscrits au programme ESU (jusqu'en octobre 2027). Si le PC est compatible, le passage à Windows 11 est gratuit.",
+      "fact": "{os}, plus suivi par Microsoft",
+      "action": { "type": "settings", "target": "ms-settings:windowsupdate", "label": "Ouvrir Windows Update" }
+    },
+    {
+      "id": "win11-old", "level": "conseil", "tag": "Version dépassée",
+      "title": "Mettre Windows 11 à jour vers la dernière version",
+      "why": "La version {version} de Windows 11 ne reçoit plus de mises à jour de sécurité. Windows Update propose gratuitement la version la plus récente.",
+      "fact": "Windows 11 {version}, plus mise à jour",
+      "action": { "type": "settings", "target": "ms-settings:windowsupdate", "label": "Ouvrir Windows Update" }
+    },
+    {
+      "id": "windows-ok", "level": "ok", "tag": "Suivi",
+      "title": "Version de Windows",
+      "why": "{os} {version} : version encore suivie par Microsoft."
+    },
+    {
+      "id": "activation", "level": "info", "tag": "À régulariser",
+      "title": "Activer Windows",
+      "why": "Windows indique : « {state} ». Sans activation, certaines options de personnalisation sont bloquées. Activez-le avec une licence valide.",
+      "fact": "Activation : {state}",
+      "action": { "type": "settings", "target": "ms-settings:activation", "label": "Ouvrir l'activation" }
+    },
+    {
+      "id": "activation-ok", "level": "ok", "tag": "Activé",
+      "title": "Activation de Windows",
+      "why": "Windows est activé."
+    },
+    {
+      "id": "activation-unknown", "level": "unknown", "tag": "Non vérifié",
+      "title": "Activation de Windows",
+      "why": "L'état d'activation n'a pas pu être lu."
+    },
+    {
+      "id": "reboot-pending", "level": "conseil", "tag": "À faire",
+      "title": "Redémarrer le PC",
+      "why": "Des mises à jour attendent un redémarrage pour se terminer. Enregistrez votre travail, puis redémarrez.",
+      "fact": "Redémarrage en attente"
+    },
+    {
+      "id": "reboot-ok", "level": "ok", "tag": "Non",
+      "title": "Redémarrage en attente",
+      "why": "Aucun redémarrage en attente."
+    },
+    {
+      "id": "uptime-long", "level": "info", "tag": "Conseillé",
+      "title": "Redémarrer de temps en temps",
+      "why": "Windows n'a pas redémarré depuis {days} jours. Avec le démarrage rapide, « Arrêter » ne remet pas Windows à zéro : choisissez « Redémarrer » de temps en temps.",
+      "fact": "Pas de redémarrage depuis {days} jours"
+    },
+    {
+      "id": "uptime-ok", "level": "ok", "tag": "Récent",
+      "title": "Dernier redémarrage",
+      "why": "Dernier démarrage le {date}."
+    },
+    {
+      "id": "restore-none", "level": "conseil", "tag": "Aucun",
+      "title": "Créer un point de restauration",
+      "why": "Aucun point de restauration n'existe : en cas de problème après une mise à jour ou une installation, il serait impossible de revenir en arrière.",
+      "fact": "Aucun point de restauration",
+      "action": { "type": "restore", "target": "", "label": "Créer" }
+    },
+    {
+      "id": "restore-old", "level": "info", "tag": "Ancien",
+      "title": "Créer un point de restauration récent",
+      "why": "Le dernier point de restauration date du {date}, il y a {days} jours. Un point récent permet de revenir en arrière en cas de souci.",
+      "fact": "Dernier point de restauration il y a {days} jours",
+      "action": { "type": "restore", "target": "", "label": "Créer" }
+    },
+    {
+      "id": "restore-ok", "level": "ok", "tag": "Récent",
+      "title": "Point de restauration",
+      "why": "Dernier point de restauration le {date}."
+    },
+    {
+      "id": "startup-many", "level": "conseil", "tag": "Chargé",
+      "title": "Alléger le démarrage",
+      "why": "{count} programmes se lancent avec Windows : ils ralentissent l'allumage et occupent la mémoire. Désactivez ceux dont vous n'avez pas besoin tout de suite.",
+      "fact": "{count} programmes au démarrage",
+      "action": { "type": "settings", "target": "ms-settings:startupapps", "label": "Ouvrir le démarrage" }
+    },
+    {
+      "id": "startup-ok", "level": "ok", "tag": "Léger",
+      "title": "Programmes au démarrage",
+      "why": "{count} programme(s) se lancent avec Windows."
+    },
+    {
+      "id": "ram-low", "level": "info", "tag": "Limite",
+      "title": "Ajouter de la mémoire vive",
+      "why": "{ram} de mémoire : c'est un peu juste. Windows 11 et les navigateurs en demandent beaucoup ; 8 Go ou plus sont conseillés.",
+      "fact": "{ram} de mémoire"
+    },
+    {
+      "id": "ram-ok", "level": "ok", "tag": "Suffisante",
+      "title": "Mémoire vive",
+      "why": "{ram} : suffisant pour un usage courant."
+    },
+    {
+      "id": "battery-worn", "level": "conseil", "tag": "Usée",
+      "title": "Prévoir une batterie neuve",
+      "why": "La batterie ne garde plus que {pct} % de sa capacité d'origine : l'autonomie a fortement baissé.",
+      "fact": "Batterie à {pct} % de sa capacité"
+    },
+    {
+      "id": "battery-low", "level": "info", "tag": "À surveiller",
+      "title": "La batterie s'use",
+      "why": "La batterie garde {pct} % de sa capacité d'origine : l'autonomie a un peu baissé.",
+      "fact": "Batterie à {pct} % de sa capacité"
+    },
+    {
+      "id": "battery-ok", "level": "ok", "tag": "Bonne",
+      "title": "Batterie",
+      "why": "La batterie garde {pct} % de sa capacité d'origine."
+    },
+    {
+      "id": "gpu-no-driver", "level": "conseil", "tag": "Sans pilote",
+      "title": "Installer le pilote de la carte graphique",
+      "why": "Windows utilise un pilote d'affichage de base : l'image, la vidéo et les jeux sont limités. Installez le pilote du fabricant.",
+      "fact": "Pilote graphique de base",
+      "action": { "type": "page", "target": "Drivers", "label": "Voir les pilotes" }
+    },
+    {
+      "id": "gpu-driver-old", "level": "conseil", "tag": "Ancien",
+      "title": "Mettre à jour le pilote graphique",
+      "why": "Le pilote de {gpu} date du {date}. Les nouveaux pilotes corrigent des bugs et améliorent la stabilité et les jeux.",
+      "fact": "Pilote graphique du {date}",
+      "action": { "type": "page", "target": "Drivers", "label": "Voir les pilotes" }
+    },
+    {
+      "id": "gpu-driver-ok", "level": "ok", "tag": "Récent",
+      "title": "Pilote graphique",
+      "why": "Pilote du {date} pour {gpu}."
+    },
+    {
+      "id": "devices-error", "level": "conseil", "tag": "Erreur",
+      "title": "Régler un problème de périphérique",
+      "why": "{count} périphérique(s) signalent une erreur dans le Gestionnaire de périphériques, souvent un pilote manquant : le matériel concerné peut mal fonctionner.",
+      "fact": "{count} périphérique(s) en erreur",
+      "action": { "type": "run", "target": "devmgmt.msc", "label": "Ouvrir le gestionnaire" }
+    },
+    {
+      "id": "devices-ok", "level": "ok", "tag": "Bon",
+      "title": "Périphériques",
+      "why": "Aucun périphérique en erreur."
+    }
+  ]
+}

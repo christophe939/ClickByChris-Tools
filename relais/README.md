@@ -44,7 +44,7 @@ Le relais n'enregistre rien et ne transmet jamais l'adresse IP à Discord.
    | `WEBHOOK_STATS` | le lien du webhook du salon `stats-outil` |
 
    Cliquez sur **Deploy** pour enregistrer.
-5. Ouvrez l'adresse du Worker dans le navigateur, du type `https://clickbychris-relais.<votre-nom>.workers.dev`. La page doit afficher : `Relais Click by Chris Tools 1.0.0 : en ligne.`
+5. Ouvrez l'adresse du Worker dans le navigateur, du type `https://clickbychris-relais.<votre-nom>.workers.dev`. La page doit afficher : `Relais Click by Chris Tools 1.1.0 : en ligne.` (la version 1.1.0 affiche aussi le bilan de santé joint aux demandes d'aide).
 
 ## 3. Brancher l'outil
 
