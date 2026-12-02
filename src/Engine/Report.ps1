@@ -186,6 +186,7 @@ td small{display:block;color:var(--muted)}
 .b-err{background:#fde8e8;color:#b91c1c}
 .b-skip{background:#eef0f3;color:#5d6472}
 .summary{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.profile{margin:0 0 10px;font-size:13px}
 .empty{color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
 .kv td:first-child{color:var(--muted);width:32%}
 footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;break-inside:avoid}
@@ -322,7 +323,7 @@ function Get-CbcHealthRows {
 }
 
 function New-CbcHtmlReport {
-    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo)
+    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile = '')
     $now = Get-Date
     $version = [string]$App.version
     $toolName = [string]$App.name
@@ -409,6 +410,7 @@ function New-CbcHtmlReport {
 
     # ---------- Opérations
     [void]$sb.Append('<section><h2>Opérations réalisées</h2>')
+    if ($PcProfile) { [void]$sb.Append(('<p class="profile">Préparation avec le profil PC <b>{0}</b></p>' -f (ConvertTo-CbcHtmlText $PcProfile))) }
     $res = @($Results)
     if ($res.Count -eq 0) {
         [void]$sb.Append('<p class="empty">Aucune opération n&#39;a été lancée avec l&#39;outil pendant cette session : ce rapport présente l&#39;état du PC.</p>')

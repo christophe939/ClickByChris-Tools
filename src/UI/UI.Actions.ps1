@@ -75,6 +75,8 @@ function Show-CbcPage {
     $Global:Cbc.CurrentPage = $Name
     $nav = $ui[('Nav{0}' -f $Name)]
     if ($nav -and $nav.IsChecked -ne $true) { $nav.IsChecked = $true }
+    # Profil choisi : indique s'il a été modifié depuis dans les pages
+    if ($Name -eq 'Profiles') { Update-CbcProfilesActive }
     if ($Name -eq 'Logs' -and $Global:Cbc.Logs.Count -gt 0) {
         try { $ui.LogList.ScrollIntoView($Global:Cbc.Logs[$Global:Cbc.Logs.Count - 1]) } catch { }
     }
@@ -338,12 +340,12 @@ function Invoke-CbcCreateShortcuts {
 
 # Rapport PC en HTML (bilan de santé + opérations de la session)
 $Global:CbcScripts.Report = @'
-param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo)
+param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile)
 Write-CbcLog 'Création du rapport PC…'
 Set-CbcProgress 15 'Bilan de santé du PC…'
 $health = Get-CbcHealthInfo
 Set-CbcProgress 75 'Écriture du rapport…'
-$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo
+$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo -PcProfile $PcProfile
 $CbcSync.Data.ReportPath = $path
 Write-CbcLog ('Rapport PC créé : {0}' -f $path) 'OK'
 Add-CbcResult 'Rapport PC' 'OK' 'Rapport créé'
@@ -360,13 +362,14 @@ function Invoke-CbcHtmlReport {
     }
     $Global:CbcSync.Data.ReportPath = ''
     $taskArgs = @{
-        Info     = $Global:Cbc.SystemInfo
-        Results  = @($Global:Cbc.SessionResults.ToArray())
-        Contact  = $Global:Cbc.Settings.contact
-        App      = $Global:Cbc.Settings.app
-        LogoPath = (Join-Path $Global:Cbc.Root 'assets\logo-noir.png')
-        OutDir   = $outDir
-        Demo     = [bool]$Global:Cbc.Demo
+        Info      = $Global:Cbc.SystemInfo
+        Results   = @($Global:Cbc.SessionResults.ToArray())
+        Contact   = $Global:Cbc.Settings.contact
+        App       = $Global:Cbc.Settings.app
+        LogoPath  = (Join-Path $Global:Cbc.Root 'assets\logo-noir.png')
+        OutDir    = $outDir
+        Demo      = [bool]$Global:Cbc.Demo
+        PcProfile = [string]$Global:Cbc.ReportProfile
     }
     Start-CbcTask -Title 'Rapport PC' -Script $Global:CbcScripts.Report -Arguments $taskArgs -Silent -OnComplete {
         $path = [string]$Global:CbcSync.Data.ReportPath
@@ -429,16 +432,22 @@ function Show-CbcRunAllDialog {
     }
     $rows += New-CbcNote -Text 'Les drivers ne sont pas installés automatiquement : ils dépendent du matériel exact. Utilisez la page Drivers.' -Color '#F59E0B' -Icon 'IcoAlert'
     if ($Global:Cbc.Demo) { $rows += New-CbcNote -Text 'Mode démo : toutes les étapes seront simulées, rien ne sera modifié.' -Color '#A78BFA' -Icon 'IcoEye' }
+    $intro = "Choisissez les étapes à exécuter. Chaque action est expliquée avant d'être lancée ; vous pourrez suivre la progression dans les logs."
+    $profileLabel = Get-CbcActiveProfileLabel
+    if ($profileLabel) { $intro = ('Profil PC : {0}. {1}' -f $profileLabel, $intro) }
     Show-CbcDialog -Title 'Assistant TOUT FAIRE' -Icon 'IcoSparkle' -Gradient 'AccentGradient' -Content $rows `
-        -Message "Choisissez les étapes à exécuter. Chaque action est expliquée avant d'être lancée ; vous pourrez suivre la progression dans les logs." `
-        -PrimaryText 'Lancer' -OnPrimary { Start-CbcRunAll }
+        -Message $intro -PrimaryText 'Lancer' -OnPrimary { Start-CbcRunAll }
 }
 
 function Start-CbcRunAll {
     $plan = @{}
     foreach ($k in @($Global:Cbc.RunAllSwitches.Keys)) { $plan[$k] = ($Global:Cbc.RunAllSwitches[$k].IsChecked -eq $true) }
     if (@($plan.Values | Where-Object { $_ }).Count -eq 0) { Show-CbcToast 'Aucune étape sélectionnée' 'warn'; return }
+    # Profil PC choisi : noté dans les logs et dans le rapport PC
+    $profileLabel = Get-CbcActiveProfileLabel
+    if ($profileLabel -and ($plan.Apps -or $plan.Runtimes -or $plan.Tweaks)) { $Global:Cbc.ReportProfile = $profileLabel }
     $payload = @{
+        ProfileName         = $profileLabel
         Roots               = @(Get-CbcStructureRoots)
         Links               = @($Global:Cbc.Catalogs.Structure.links)
         Apps                = @(Get-CbcSelectedApps)
@@ -499,12 +508,18 @@ function Register-CbcEvents {
 
     # Accueil / Infos
     $ui.HomeRunAll.Add_Click({ Show-CbcRunAllDialog })
+    $ui.HomeProfiles.Add_Click({ Show-CbcPage 'Profiles' })
     $ui.InfoRefresh.Add_Click({ Invoke-CbcScan })
     $ui.InfoReport.Add_Click({ Invoke-CbcHtmlReport })
     $ui.InfoCopy.Add_Click({
         if (-not $Global:Cbc.SystemInfo) { Show-CbcToast "L'analyse n'est pas encore terminée" 'warn'; return }
         Copy-CbcText -Text (Format-CbcSystemReport $Global:Cbc.SystemInfo) -Done 'Rapport PC copié dans le presse-papiers'
     })
+
+    # Profils PC
+    $ui.ProfilesSave.Add_Click({ Show-CbcSaveProfileDialog })
+    $ui.ProfilesImport.Add_Click({ Import-CbcPcProfile })
+    $ui.ProfilesOpenFolder.Add_Click({ Open-CbcProfilesFolder })
 
     # Applications
     $ui.AppsSearch.Add_TextChanged({

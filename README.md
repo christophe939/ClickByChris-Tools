@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.10-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.11-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -42,6 +42,7 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 **Les points forts**
 
 - **240 applications** installables en un clic (navigateurs, jeux, bureautique, outils de dépannage…), avec désinstallation et mise à jour de toutes les applications.
+- **Profils PC** prêts à l'emploi (gamer, bureautique, familial, étudiant…) : les applications, la compatibilité et les optimisations adaptées sont cochées d'un coup. Vous pouvez aussi enregistrer, exporter et partager vos propres profils.
 - **Optimisations annulables** : chaque réglage est sauvegardé avant d'être modifié, et un point de restauration est proposé.
 - **Page Dépannage** : prise en main à distance, 14 réparations rapides (fichiers système, réseau, Windows Update…), panneaux et fonctionnalités Windows.
 - **Rapport PC** à remettre au client : bilan de santé du PC et opérations réalisées, prêt à imprimer ou à enregistrer en PDF.
@@ -60,7 +61,7 @@ Il est écrit en PowerShell avec une interface moderne (WPF) : rien à installer
 <td align="center" width="50%"><img src="assets/readme/screens/applications.jpg" alt="Page Applications"><br><b>Applications</b> · 240 applis, recherche et filtres</td>
 </tr>
 <tr>
-<td align="center" width="50%"><img src="assets/readme/screens/optimisation.jpg" alt="Page Optimisation"><br><b>Optimisation</b> · 3 profils, tout est annulable</td>
+<td align="center" width="50%"><img src="assets/readme/screens/optimisation.jpg" alt="Page Optimisation"><br><b>Optimisation</b> · 3 catégories, tout est annulable</td>
 <td align="center" width="50%"><img src="assets/readme/screens/depannage.jpg" alt="Page Dépannage"><br><b>Dépannage</b> · assistance à distance et réparations</td>
 </tr>
 <tr>
@@ -139,15 +140,36 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 |---|---|
 | **Accueil** | Vue d'ensemble, accès rapide à chaque page et bouton **TOUT FAIRE** |
 | **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec les boutons « Copier le rapport » et « Rapport HTML » |
+| **Profils PC** | 7 profils prêts à l'emploi qui cochent d'un coup applications, compatibilité et optimisations ; vos propres profils à enregistrer, exporter et importer |
 | **Applications** | 240 applications en 12 catégories ; filtres, recherche, installation, désinstallation, mise à jour globale |
 | **Compatibilité** | Visual C++ (2005 à 2022), .NET Desktop Runtime, .NET Framework 3.5, WebView2, DirectX, XNA, OpenAL |
-| **Optimisation** | Trois profils (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
+| **Optimisation** | Trois catégories (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
 | **Drivers** | Détecte la carte graphique et le fabricant du PC, ouvre les pages officielles des pilotes |
 | **Dépannage** | Assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
 | **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
 | **Raccourcis** | Crée les raccourcis des applications installées (sur le Bureau ou dans le dossier d'administration) |
 | **Contact / Aide** | Demande d'aide envoyée sur le Discord Click by Chris, statistiques anonymes (facultatives), Discord, e-mail, réseaux sociaux, liens utiles et crédits |
 | **Logs** | Journal filtrable de toutes les opérations, copie et ouverture du fichier |
+
+### Profils PC
+
+Un profil coche d'un coup les applications, les composants de compatibilité et les optimisations adaptés à un usage. Il remplace la sélection actuelle : vous pouvez ensuite tout vérifier et ajuster dans les pages, puis lancer **TOUT FAIRE**.
+
+| Profil | Pour qui | Ce qui est coché (exemples) |
+|---|---|---|
+| **PC gamer** | Jouer | Steam, Epic Games, Discord, tous les Visual C++, DirectX, mode Jeu |
+| **PC bureautique** | Travail et télétravail | LibreOffice, Acrobat Reader, PDF24, Thunderbird, Zoom, Teams |
+| **PC familial** | Toute la famille | Chrome, VLC, Spotify, ImageGlass, LibreOffice, WhatsApp, Zoom |
+| **PC étudiant** | Cours et devoirs | ONLYOFFICE, Obsidian, PDF24, Zotero, Teams, Discord |
+| **PC création** | Photo, vidéo, musique, streaming | OBS Studio, GIMP, Paint.NET, Audacity, HandBrake, ShareX |
+| **PC simple** | Parents et grands-parents | Chrome, VLC, Acrobat Reader, LibreOffice, Assistance rapide |
+| **PC développeur** | Coder | Git, Visual Studio Code, Windows Terminal, PowerShell 7, Node.js, Python |
+
+- **Détails** montre tout le contenu d'un profil avant de le choisir.
+- **Enregistrer ma sélection** garde les cases cochées comme un profil personnel, dans `Documents\Click by Chris\Profils`.
+- **Exporter** crée un fichier `.json` à garder ou à envoyer à un ami ; **Importer un profil** l'ajoute à « Mes profils ».
+- Sur un PC portable, les réglages déconseillés sur portable (plan d'alimentation « Performances élevées ») restent décochés.
+- Un profil ne contient que les noms d'éléments de l'outil : il ne peut **rien installer ni exécuter d'autre** que ce que proposent déjà les pages. Un élément inconnu (profil créé avec une autre version) est simplement ignoré, et signalé.
 
 ### Applications
 
@@ -160,7 +182,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 
 ### Optimisation
 
-- Trois profils : **SAFE** (confidentialité et confort, sans risque), **GAMING** (mode jeu, plan d'alimentation, Game DVR…) et **AVANCÉ** (réglages plus profonds, signalés).
+- Trois catégories : **SAFE** (confidentialité et confort, sans risque), **GAMING** (mode jeu, plan d'alimentation, Game DVR…) et **AVANCÉ** (réglages plus profonds, signalés).
 - **Avant chaque modification, la valeur d'origine est sauvegardée** : le bouton **Annuler les modifications** remet tout comme avant.
 - Un **point de restauration** est proposé avant d'appliquer. Les réglages impossibles à annuler ne s'appliquent que si ce point a bien été créé.
 
@@ -177,7 +199,7 @@ Chaque réparation affiche sa durée estimée et indique si un redémarrage sera
 
 ### TOUT FAIRE
 
-Le bouton **TOUT FAIRE** enchaîne, dans l'ordre : point de restauration → structure de dossiers → compatibilité → applications → optimisations → raccourcis. Une fenêtre récapitulative permet de choisir les étapes avant de lancer, et un résumé s'affiche à la fin.
+Le bouton **TOUT FAIRE** enchaîne, dans l'ordre : point de restauration → structure de dossiers → compatibilité → applications → optimisations → raccourcis. Une fenêtre récapitulative permet de choisir les étapes avant de lancer, et un résumé s'affiche à la fin. Si un profil PC a été choisi, son nom est rappelé dans cette fenêtre, dans le journal et dans le rapport PC (« personnalisé » si la sélection a été modifiée depuis).
 
 ### Rapport PC
 
@@ -187,7 +209,7 @@ Le bouton **Rapport PC** (barre d'actions) ou **Rapport HTML** (page Infos PC) c
 - des zones à compléter directement dans la page : client, contact, motif, remarques et conseils ;
 - **le PC en résumé** : système, processeur, mémoire, carte graphique, fabricant, stockage ;
 - un **bilan de santé** avec des conseils : espace disque (et autres disques presque pleins), SSD ou disque dur, activation, antivirus, mises à jour Windows, redémarrage en attente, mémoire, usure de la batterie, âge du pilote graphique ;
-- les **opérations réalisées** pendant la session (applications, optimisations, réparations…), avec leur résultat ;
+- les **opérations réalisées** pendant la session (applications, optimisations, réparations…), avec leur résultat et le profil PC utilisé ;
 - une zone de signature et vos coordonnées.
 
 Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `Documents\Click by Chris\Rapports`. Il s'ouvre dans le navigateur, où le bouton **Imprimer ou enregistrer en PDF** le transforme en PDF. Il est créé sur le PC : rien n'est envoyé sur Internet.
@@ -210,10 +232,16 @@ Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `
 ### Préparer un PC neuf
 
 1. Lancez l'outil (méthode 1 ou 2). L'analyse du PC démarre toute seule.
-2. Page **Applications** : cochez vos applications. Chrome, Discord, VLC, 7-Zip et Notepad++ sont déjà cochées.
-3. Page **Compatibilité** : laissez les composants recommandés cochés.
-4. Page **Optimisation** : choisissez un profil.
-5. Cliquez sur **TOUT FAIRE**, vérifiez les étapes, puis lancez. La progression s'affiche en bas de la fenêtre et un résumé apparaît à la fin.
+2. Page **Profils PC** : cliquez sur **Choisir** sous le profil qui correspond (PC gamer, bureautique, familial…). Les applications, la compatibilité et les optimisations sont cochées d'un coup.
+3. Si besoin, ajustez dans les pages **Applications**, **Compatibilité** et **Optimisation**. Sans profil, Chrome, Discord, VLC, 7-Zip et Notepad++ sont cochées par défaut.
+4. Cliquez sur **TOUT FAIRE** (ou sur **Lancer TOUT FAIRE** juste après avoir choisi le profil), vérifiez les étapes, puis lancez. La progression s'affiche en bas de la fenêtre et un résumé apparaît à la fin.
+
+### Créer et partager son propre profil
+
+1. Cochez ce que vous voulez dans les pages **Applications**, **Compatibilité** et **Optimisation** (vous pouvez partir d'un profil prêt à l'emploi).
+2. Page **Profils PC → Enregistrer ma sélection** : donnez-lui un nom (par exemple « Pack client » ou « PC de Julie »). Il apparaît dans **Mes profils**.
+3. **Exporter** crée un fichier `.json` : envoyez-le à un ami, ou gardez-le sur une clé USB pour vos dépannages.
+4. Sur l'autre PC : **Profils PC → Importer un profil**, choisissez le fichier, puis **Choisir ce profil**.
 
 ### Aider un ami à distance
 
@@ -251,6 +279,7 @@ Page **Applications → Tout mettre à jour**. Toutes les applications que winge
 - **Code source ouvert** : tout ce que fait l'outil est lisible dans ce dépôt.
 - **Mode démo** : toutes les actions sont simulées, aucun droit administrateur n'est demandé.
 - **Réglages annulables** : sauvegarde automatique avant chaque modification, point de restauration proposé, réglages risqués signalés.
+- **Profils PC sans risque caché** : un profil importé ne fait que cocher des cases de l'outil. Il ne peut rien installer ni exécuter d'autre, et vous voyez tout ce qu'il coche avant de lancer quoi que ce soit.
 - **Statistiques anonymes, et seulement avec votre accord** : rien n'est envoyé sans votre réponse à la question posée au premier lancement, et ce choix se change dans la page Contact / Aide. Elles ne contiennent jamais de nom, de nom du PC, de fichier ni d'adresse IP (voir [Demande d'aide et statistiques anonymes](#demande-daide-et-statistiques-anonymes)). Les journaux restent sur le PC, dans le dossier `Logs`, et les rapports PC dans `Documents\Click by Chris\Rapports`.
 - **Demande d'aide** : elle n'est envoyée que lorsque vous cliquez sur « Envoyer la demande », avec ce que vous avez écrit et, si vous le cochez, les infos du PC (sans nom du PC ni nom d'utilisateur).
 - **Sources officielles** : les applications sont installées avec winget depuis les sites des éditeurs. Quand une version est publiée dans les Releases, la commande en une ligne vérifie l'empreinte SHA-256 de son zip. Autologon est téléchargé chez Microsoft et sa signature numérique est vérifiée avant lancement.
@@ -376,7 +405,7 @@ ClickByChris-Tools/
 ├── Launch_*.cmd              Lanceurs : normal, démo, diagnostic
 ├── install.ps1               Installation en une ligne (irm … | iex)
 ├── config/                   Catalogues JSON : applications, compatibilité, optimisations,
-│                             dépannage, structure, raccourcis, drivers, réglages
+│                             dépannage, structure, raccourcis, drivers, profils PC, réglages
 ├── src/
 │   ├── Core/                 Outils communs, journal
 │   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration, rapport PC…
@@ -397,6 +426,10 @@ Dans `config/apps.json`, ajoutez une ligne dans la catégorie voulue :
 ```
 
 L'identifiant se trouve avec `winget search libreoffice`. Pour une application du Microsoft Store : `"id": "msstore:9XXXXXXXXXXX"`. Ajoutez `"default": true` pour qu'elle soit cochée par défaut.
+
+### Ajouter ou modifier un profil PC
+
+Les profils prêts à l'emploi sont dans `config/profiles.json`. Chaque profil liste les identifiants des applications (`apps.json`), les clés des composants de compatibilité (champ `key` de `runtimes.json`) et les identifiants des optimisations (`tweaks.json`). `python3 tools/build.py` vérifie que chaque élément existe.
 
 ### Ajouter une réparation ou une optimisation
 
@@ -427,9 +460,9 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Nouveau nom, nouveau logo en haute définition et nouvelle page
 - [x] Rapport PC en HTML à remettre au client : bilan de santé, opérations réalisées, impression en PDF
 - [x] Demande d'aide (ticket) envoyée au serveur Discord Click by Chris, et statistiques d'utilisation anonymes et facultatives
+- [x] Profils PC prêts à l'emploi (« PC gamer », « PC bureautique »…), enregistrables, exportables et importables
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance
-- [ ] Profils exportables (« PC gamer », « PC bureautique »…)
 - [ ] Lecteur de musique pendant les opérations (en attente)
 
 L'historique détaillé des versions est dans [CHANGELOG.md](CHANGELOG.md).

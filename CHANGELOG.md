@@ -1,5 +1,23 @@
 # Journal des versions
 
+## [2.0.0-alpha.11] — 2026-12-02
+
+### Nouveau
+- **Profils PC** (nouvelle page, après Infos PC) : un profil coche d'un coup les applications, les composants de compatibilité et les optimisations adaptés à un usage.
+  - 7 profils prêts à l'emploi : PC gamer, PC bureautique, PC familial, PC étudiant, PC création, PC simple (parents, grands-parents, avec l'Assistance rapide) et PC développeur ;
+  - « Détails » montre tout le contenu d'un profil avant de le choisir ; après le choix, l'outil propose de lancer TOUT FAIRE ;
+  - « Enregistrer ma sélection » garde les cases cochées comme un profil personnel (dans `Documents\Click by Chris\Profils`) ;
+  - « Exporter » et « Importer un profil » : un fichier `.json` à garder ou à partager ;
+  - sur un PC portable, les réglages déconseillés sur portable restent décochés ;
+  - un profil ne peut que cocher des cases de l'outil : il ne peut rien installer ni exécuter d'autre. Les éléments inconnus sont ignorés et signalés.
+- Le profil PC choisi est rappelé dans l'assistant TOUT FAIRE, dans le journal et dans le rapport PC (« personnalisé » si la sélection a été modifiée depuis).
+- Accueil : bouton « Choisir un profil PC » à côté de TOUT FAIRE, et une étape de plus dans « Étapes à suivre ».
+
+### Modifié
+- Page Optimisation : SAFE, GAMING et AVANCÉ s'appellent maintenant des « catégories », pour ne pas les confondre avec les profils PC.
+- Les composants de la page Compatibilité ont un identifiant fixe (`key` dans `config/runtimes.json`), utilisé par les profils.
+- Mise à jour avec la commande en une ligne : le dossier `Profils` du mode démo est conservé.
+
 ## [2.0.0-alpha.10] — 2026-12-02
 
 ### Nouveau
