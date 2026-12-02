@@ -210,6 +210,10 @@ function Get-CbcHealthInfo {
     }
     catch { }
 
+    # Plan d'alimentation actif (GUID + nom)
+    $h.PowerScheme = $null
+    try { $h.PowerScheme = Get-CbcPowerSchemeInfo } catch { $h.PowerScheme = $null }
+
     # Usure de la batterie (PC portables)
     $h.BatteryHealth = $null
     if (-not $HasBattery) { return [pscustomobject]$h }
@@ -363,7 +367,7 @@ function Get-CbcHealthRows {
 }
 
 function New-CbcHtmlReport {
-    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile = '', $AdviceCatalog = $null)
+    param($Info, $Health, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile = '', $AdviceCatalog = $null, $Optim = $null)
     $now = Get-Date
     $version = [string]$App.version
     $toolName = [string]$App.name
@@ -444,7 +448,7 @@ function New-CbcHtmlReport {
     [void]$sb.Append('</div></section>')
 
     # ---------- Santé et conseils (du plus important au moins important)
-    $advice = @(Get-CbcAdvice -Info $Info -Health $Health -Catalog $AdviceCatalog)
+    $advice = @(Get-CbcAdvice -Info $Info -Health $Health -Catalog $AdviceCatalog -Optim $Optim)
     [void]$sb.Append('<section><h2>Bilan de santé et conseils</h2>')
     if ($advice.Count -gt 0) {
         $counts = Get-CbcAdviceCounts -Advice $advice

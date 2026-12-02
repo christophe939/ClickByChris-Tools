@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.12-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.13-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -145,7 +145,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | **Profils PC** | 7 profils prêts à l'emploi qui cochent d'un coup applications, compatibilité et optimisations ; vos propres profils à enregistrer, exporter et importer |
 | **Applications** | 240 applications en 12 catégories ; filtres, recherche, installation, désinstallation, mise à jour globale |
 | **Compatibilité** | Visual C++ (2005 à 2022), .NET Desktop Runtime, .NET Framework 3.5, WebView2, DirectX, XNA, OpenAL |
-| **Optimisation** | Trois catégories (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
+| **Optimisation** | Config conseillée selon le PC (fixe ou portable), « Déjà activé » sur chaque réglage, trois catégories (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
 | **Drivers** | Détecte la carte graphique et le fabricant du PC, ouvre les pages officielles des pilotes |
 | **Dépannage** | Assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
 | **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
@@ -184,7 +184,14 @@ Un profil coche d'un coup les applications, les composants de compatibilité et 
 
 ### Optimisation
 
-- Trois catégories : **SAFE** (confidentialité et confort, sans risque), **GAMING** (mode jeu, plan d'alimentation, Game DVR…) et **AVANCÉ** (réglages plus profonds, signalés).
+- **Optimisation intelligente** : en haut de la page, la carte « Config conseillée pour ce PC fixe » ou « … pour ce PC portable » propose les réglages adaptés au type de PC détecté, avec le pourquoi.
+  - **PC fixe** : plan « Performances élevées », enregistrement vidéo en arrière-plan coupé, mode Jeu, Windows allégé (télémétrie, publicités, recherche Bing) et extensions de fichiers affichées.
+  - **PC portable** : la même base avec le plan « Utilisation normale », qui ménage la batterie et la chaleur ; l'hibernation n'est pas touchée.
+  - Moins de 8 Go de mémoire : « Désactiver les Widgets » et « Réduire les animations » sont ajoutés.
+  - En vert, ce qui est déjà en place ; en bleu, ce qui reste à faire. **Cocher cette config** coche exactement ces réglages ; **Voir la config PC fixe / portable** permet de choisir l'autre si la détection s'est trompée.
+  - Au premier lancement, si rien n'a été modifié, la config conseillée est cochée d'office : TOUT FAIRE l'applique directement.
+- **« Déjà activé »** : l'état actuel de chaque réglage est lu sur le PC (registre, services, plan d'alimentation, hibernation, applications installées). Les réglages déjà en place sont passés par « Appliquer » et TOUT FAIRE, sans rien changer.
+- Trois catégories : **SAFE** (confidentialité et confort, sans risque), **GAMING** (mode jeu, plan d'alimentation, Game DVR…) et **AVANCÉ** (réglages plus profonds, signalés). Un seul plan d'alimentation peut être coché à la fois.
 - **Avant chaque modification, la valeur d'origine est sauvegardée** : le bouton **Annuler les modifications** remet tout comme avant.
 - Un **point de restauration** est proposé avant d'appliquer. Les réglages impossibles à annuler ne s'appliquent que si ce point a bien été créé.
 
@@ -255,7 +262,7 @@ Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `
 
 1. Lancez l'outil (méthode 1 ou 2). L'analyse du PC démarre toute seule : regardez le **Résumé de mon PC** sur l'accueil, et la page **Conseils** si quelque chose est signalé.
 2. Page **Profils PC** : cliquez sur **Choisir** sous le profil qui correspond (PC gamer, bureautique, familial…). Les applications, la compatibilité et les optimisations sont cochées d'un coup.
-3. Si besoin, ajustez dans les pages **Applications**, **Compatibilité** et **Optimisation**. Sans profil, Chrome, Discord, VLC, 7-Zip et Notepad++ sont cochées par défaut.
+3. Si besoin, ajustez dans les pages **Applications**, **Compatibilité** et **Optimisation**. Sans profil, Chrome, Discord, VLC, 7-Zip et Notepad++ sont cochées par défaut, et la page Optimisation coche la config conseillée pour ce PC fixe ou portable (les réglages marqués « Déjà activé » seront passés).
 4. Cliquez sur **TOUT FAIRE** (ou sur **Lancer TOUT FAIRE** juste après avoir choisi le profil), vérifiez les étapes, puis lancez. La progression s'affiche en bas de la fenêtre et un résumé apparaît à la fin.
 
 ### Créer et partager son propre profil
@@ -468,6 +475,9 @@ Les profils prêts à l'emploi sont dans `config/profiles.json`. Chaque profil l
 
 - **Réparation** : une entrée dans `config/troubleshoot.json` (`fixes`) et le code correspondant dans `Invoke-CbcFix` (`src/Engine/Troubleshoot.ps1`).
 - **Optimisation** : une entrée dans `config/tweaks.json`, composée d'actions `registry`, `service`, `powerplan`, `command`, `process` ou `appx`. La sauvegarde pour l'annulation est automatique.
+  - « Déjà activé » est calculé à partir des actions : `ifMissing` donne la valeur que Windows utilise quand une clé de registre est absente, `check` décrit ce qu'il faut lire quand l'action ne se vérifie pas d'elle-même (ex. `powercfg /hibernate off`).
+  - `group` : deux réglages du même groupe ne peuvent pas être cochés ensemble (ex. les plans d'alimentation).
+  - Configs conseillées : `pcConfigs` (`desktop` et `laptop`), avec `tweaks` et des `extras` ajoutés sous condition (`ramBelowGb`). Seuls des réglages à risque faible et annulables y sont acceptés.
 
 ### Vérifier et construire une version
 
@@ -495,7 +505,7 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Demande d'aide (ticket) envoyée au serveur Discord Click by Chris, et statistiques d'utilisation anonymes et facultatives
 - [x] Profils PC prêts à l'emploi (« PC gamer », « PC bureautique »…), enregistrables, exportables et importables
 - [x] Résumé du PC sur l'accueil et conseils pour ce PC (avec le pourquoi), joints au rapport PC et aux demandes d'aide
-- [ ] Optimisation intelligente : configs PC fixe et PC portable recommandées, et « Déjà activé » sur chaque réglage
+- [x] Optimisation intelligente : configs PC fixe et PC portable conseillées, et « Déjà activé » sur chaque réglage
 - [ ] Carnet d'entretien : la dernière fois que chaque action a été faite sur le PC
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance

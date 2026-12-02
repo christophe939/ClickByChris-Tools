@@ -289,6 +289,8 @@ function Initialize-CbcOptimizePage {
     $Global:Cbc.TweakChecks.Clear()
     $Global:Cbc.TweakByProfile = @{}
     $Global:Cbc.Profiles = @{}
+    $Global:Cbc.TweakStates = @{}
+    $Global:Cbc.OptPcShown = ''
     foreach ($p in @($Global:Cbc.Catalogs.Tweaks.profiles)) {
         $Global:Cbc.Profiles[$p.key] = $p
         $Global:Cbc.TweakByProfile[$p.key] = New-Object System.Collections.ArrayList
@@ -326,7 +328,7 @@ function Initialize-CbcOptimizePage {
         $cb = New-CbcCheckRow -Text $t.name -SubText $t.description -Checked ([bool](Get-CbcProp $t 'default' $false)) -Tag $t -Badges $badges
         $cb.Margin = New-CbcThickness 0 0 12 12
         $cb.VerticalAlignment = 'Stretch'
-        $cb.Add_Checked({ Update-CbcOptCount })
+        $cb.Add_Checked({ Clear-CbcTweakGroup $this; Update-CbcOptCount })
         $cb.Add_Unchecked({ Update-CbcOptCount })
         [void]$Global:Cbc.TweakChecks.Add($cb)
         $key = [string]$t.profile
@@ -334,7 +336,10 @@ function Initialize-CbcOptimizePage {
     }
     $first = $ui.OptTabs.Children[0]
     if ($first) { $first.IsChecked = $true }
+    # Sélection de départ : sert à savoir si elle a été modifiée avant la fin de l'analyse
+    $Global:Cbc.TweakDefaultKey = Get-CbcTweakSelectionKey
     Update-CbcUndoButton
+    Update-CbcOptPcCard
 }
 
 function Show-CbcOptProfile {
@@ -362,6 +367,7 @@ function Update-CbcOptCount {
     $word = 'option sélectionnée'
     if ($n -gt 1) { $word = 'options sélectionnées' }
     $Global:Cbc.UI.OptHeaderCount.Text = ('{0} {1} dans cette catégorie · {2} au total' -f $n, $word, $total)
+    Update-CbcOptPcButton
 }
 
 function Update-CbcUndoButton {
@@ -377,6 +383,235 @@ function Update-CbcLaptopDefaults {
     foreach ($cb in $Global:Cbc.TweakChecks) {
         if (Get-CbcProp $cb.Tag 'laptopWarning' $false) { $cb.IsChecked = $false }
     }
+}
+
+# Identifiants cochés, triés (pour comparer deux sélections)
+function Get-CbcTweakSelectionKey {
+    return ((@(Get-CbcSelectedTweaks | ForEach-Object { [string]$_.id }) | Sort-Object) -join ',')
+}
+
+# Un seul plan d'alimentation à la fois : cocher l'un décoche l'autre (même « group »)
+function Clear-CbcTweakGroup {
+    param($CheckBox)
+    if (-not $CheckBox -or -not $CheckBox.Tag) { return }
+    $group = [string](Get-CbcProp $CheckBox.Tag 'group' '')
+    if (-not $group) { return }
+    foreach ($other in $Global:Cbc.TweakChecks) {
+        if ([object]::ReferenceEquals($other, $CheckBox) -or $other.IsChecked -ne $true) { continue }
+        if ([string](Get-CbcProp $other.Tag 'group' '') -eq $group) { $other.IsChecked = $false }
+    }
+}
+
+# ---------- « Déjà activé » : état lu sur ce PC pendant l'analyse ----------
+function Get-CbcTweakStateOf {
+    param([string]$Id)
+    $states = $Global:Cbc.TweakStates
+    if ($null -eq $states -or -not $states.ContainsKey($Id)) { return '' }
+    return [string]$states[$Id]
+}
+
+# Réglages de la liste déjà en place sur ce PC
+function Get-CbcTweaksAlreadyOn {
+    param([object[]]$Tweaks)
+    $on = New-Object System.Collections.ArrayList
+    foreach ($t in @($Tweaks)) {
+        if ($t -and (Get-CbcTweakStateOf ([string]$t.id)) -eq 'on') { [void]$on.Add($t) }
+    }
+    return $on.ToArray()
+}
+
+# Badge à côté du nom du réglage : « Déjà activé », « Activé en partie » ou « Indisponible sur ce PC »
+function Set-CbcTweakStateBadge {
+    param($CheckBox, [string]$State)
+    $panel = $CheckBox.Content
+    if (-not ($panel -is [System.Windows.Controls.Panel]) -or $panel.Children.Count -eq 0) { return }
+    $line = $panel.Children[0]
+    if (-not ($line -is [System.Windows.Controls.WrapPanel])) { return }
+    $old = @($line.Children | Where-Object { [string]$_.Tag -eq 'cbc-state' })
+    foreach ($o in $old) { [void]$line.Children.Remove($o) }
+    $text = ''
+    $color = '#34D399'
+    $tip = ''
+    switch ($State) {
+        'on' { $text = 'Déjà activé'; $tip = 'Ce réglage est déjà en place sur ce PC : « Appliquer » et TOUT FAIRE le passeront sans rien changer.' }
+        'partial' { $text = 'Activé en partie'; $color = '#FBBF24'; $tip = 'Une partie de ce réglage est déjà en place : le reste sera appliqué.' }
+        'na' { $text = 'Indisponible sur ce PC'; $color = '#A1A1AA'; $tip = "Ce réglage n'existe pas sur ce PC : il sera ignoré." }
+    }
+    if (-not $text) { return }
+    $badge = New-CbcBadge -Text $text -Color $color
+    $badge.Tag = 'cbc-state'
+    $badge.ToolTip = $tip
+    [void]$line.Children.Insert(1, $badge)
+}
+
+# Après l'analyse ou une optimisation : badges et carte « Optimisation intelligente »
+function Update-CbcTweakStates {
+    foreach ($cb in $Global:Cbc.TweakChecks) {
+        Set-CbcTweakStateBadge -CheckBox $cb -State (Get-CbcTweakStateOf ([string]$cb.Tag.id))
+    }
+    Update-CbcOptPcCard
+}
+
+# Reprend l'état lu par une tâche de fond (analyse, optimisation, annulation, TOUT FAIRE)
+function Receive-CbcTweakStates {
+    $states = $Global:CbcSync.Data.TweakStates
+    if ($states -is [hashtable]) { $Global:Cbc.TweakStates = $states }
+    $Global:CbcSync.Data.TweakStates = $null
+    $power = $Global:CbcSync.Data.PowerScheme
+    if ($power -and $Global:Cbc.Health) {
+        try { $Global:Cbc.Health.PowerScheme = $power } catch { }
+    }
+    $Global:CbcSync.Data.PowerScheme = $null
+    Update-CbcTweakStates
+}
+
+# ---------- Optimisation intelligente : config PC fixe / PC portable ----------
+function Get-CbcOptPcConfig {
+    param([string]$Key = '')
+    if (-not $Global:Cbc.SystemInfo) { return $null }
+    return (Get-CbcPcConfig -Catalog $Global:Cbc.Catalogs.Tweaks -Info $Global:Cbc.SystemInfo -Key $Key)
+}
+
+# Bilan de la config conseillée pour ce PC (pour les conseils et le rapport)
+function Get-CbcCurrentOptim {
+    $config = Get-CbcOptPcConfig
+    if (-not $config) { return $null }
+    return (Get-CbcOptimSummary -Config $config -States $Global:Cbc.TweakStates -Tweaks @($Global:Cbc.Catalogs.Tweaks.tweaks))
+}
+
+function New-CbcOptChip {
+    param([string]$Text, [string]$Color, [string]$ToolTip = '')
+    $b = New-Object System.Windows.Controls.Border
+    $b.CornerRadius = New-Object System.Windows.CornerRadius(9)
+    $b.Padding = New-CbcThickness 10 3 10 4
+    $b.Margin = New-CbcThickness 0 0 8 8
+    $b.BorderThickness = New-Object System.Windows.Thickness(1)
+    $b.Background = New-CbcAlphaBrush -Color $Color -Alpha 26
+    $b.BorderBrush = New-CbcAlphaBrush -Color $Color -Alpha 90
+    $b.Child = New-CbcText -Text $Text -Size 12 -Weight 'SemiBold' -Foreground $Color
+    if ($ToolTip) { $b.ToolTip = $ToolTip }
+    return $b
+}
+
+function Update-CbcOptPcCard {
+    $ui = $Global:Cbc.UI
+    if (-not $ui.ContainsKey('OptPcCard')) { return }
+    $ui.OptPcChips.Children.Clear()
+    $config = Get-CbcOptPcConfig -Key ([string]$Global:Cbc.OptPcShown)
+    if (-not $config) {
+        $ui.OptPcTitle.Text = 'Optimisation intelligente'
+        $ui.OptPcSubtitle.Text = 'Analyse du PC en cours : le type de PC (fixe ou portable) va être détecté pour vous conseiller les bons réglages.'
+        $ui.OptPcWhy.Visibility = 'Collapsed'
+        $ui.OptPcStatus.Text = ''
+        $ui.OptPcApply.IsEnabled = $false
+        $ui.OptPcSwitch.IsEnabled = $false
+        return
+    }
+    $ui.OptPcTile.Background = ConvertTo-CbcBrush $config.Gradient
+    $ui.OptPcIcon.Tag = Get-CbcResource $config.Icon
+    $detectedName = 'PC fixe'
+    if ($Global:Cbc.IsLaptop) { $detectedName = 'PC portable' }
+    if ($config.IsDetected) {
+        $ui.OptPcTitle.Text = ('Config conseillée pour ce {0}' -f $config.Name)
+        $ui.OptPcSubtitle.Text = ('Ce PC a été détecté comme un {0}. {1}' -f $detectedName, $config.Description)
+    }
+    else {
+        $ui.OptPcTitle.Text = ('Config {0}' -f $config.Name)
+        $ui.OptPcSubtitle.Text = ("Ce PC a été détecté comme un {0} : ce n'est pas la config conseillée pour lui. {1}" -f $detectedName, $config.Description)
+    }
+    $names = @{}
+    foreach ($t in @($Global:Cbc.Catalogs.Tweaks.tweaks)) { $names[[string]$t.id] = [string]$t.name }
+    $why = $config.Why
+    if (@($config.ExtraIds).Count -gt 0) {
+        $extraNames = New-Object System.Collections.Generic.List[string]
+        foreach ($extraId in @($config.ExtraIds)) { if ($names.ContainsKey($extraId)) { [void]$extraNames.Add($names[$extraId]) } }
+        $why = ('{0} En plus, car {1} : {2}.' -f $why, (@($config.Reasons) -join ' et '), ($extraNames -join ', '))
+    }
+    $ui.OptPcWhy.Text = $why
+    $ui.OptPcWhy.Visibility = 'Visible'
+
+    $known = ($Global:Cbc.TweakStates.Count -gt 0)
+    $total = 0
+    $done = 0
+    foreach ($id in @($config.Ids)) {
+        if (-not $names.ContainsKey($id)) { continue }
+        $state = Get-CbcTweakStateOf $id
+        if ($state -eq 'on') {
+            $chip = New-CbcOptChip -Text ('✓ {0}' -f $names[$id]) -Color '#34D399' -ToolTip 'Déjà activé sur ce PC'
+            $done++
+            $total++
+        }
+        elseif ($state -eq 'na') {
+            $chip = New-CbcOptChip -Text ('{0} (indisponible)' -f $names[$id]) -Color '#A1A1AA' -ToolTip "Ce réglage n'existe pas sur ce PC : il sera ignoré"
+        }
+        else {
+            $chip = New-CbcOptChip -Text $names[$id] -Color '#60A5FA' -ToolTip 'À faire : pas encore en place sur ce PC'
+            $total++
+        }
+        [void]$ui.OptPcChips.Children.Add($chip)
+    }
+    if ($known) {
+        $todo = $total - $done
+        if ($todo -le 0) { $ui.OptPcStatus.Text = ('✓ Les {0} réglages conseillés sont déjà en place sur ce PC.' -f $total) }
+        else { $ui.OptPcStatus.Text = ('{0} · {1} déjà en place · {2} à faire (en bleu)' -f (Format-CbcCount $total 'réglage conseillé' 'réglages conseillés'), $done, $todo) }
+    }
+    else { $ui.OptPcStatus.Text = Format-CbcCount $total 'réglage conseillé' 'réglages conseillés' }
+    if ($config.Key -eq 'laptop') { $ui.OptPcSwitch.Content = 'Voir la config PC fixe' }
+    else { $ui.OptPcSwitch.Content = 'Voir la config PC portable' }
+    $ui.OptPcApply.IsEnabled = $true
+    $ui.OptPcSwitch.IsEnabled = $true
+    Update-CbcOptPcButton
+}
+
+# Bouton « Cocher cette config » : indique si la config affichée est déjà cochée
+function Update-CbcOptPcButton {
+    $ui = $Global:Cbc.UI
+    if (-not $ui.ContainsKey('OptPcApplyText')) { return }
+    $config = Get-CbcOptPcConfig -Key ([string]$Global:Cbc.OptPcShown)
+    if (-not $config) { return }
+    $wanted = (@($config.Ids) | Sort-Object) -join ','
+    if ((Get-CbcTweakSelectionKey) -eq $wanted) { $ui.OptPcApplyText.Text = 'Config cochée' }
+    else { $ui.OptPcApplyText.Text = 'Cocher cette config' }
+}
+
+# « Cocher cette config » : les optimisations cochées deviennent exactement celles de la config
+function Select-CbcOptPcConfig {
+    param([switch]$Quiet)
+    $config = Get-CbcOptPcConfig -Key ([string]$Global:Cbc.OptPcShown)
+    if (-not $config) { Show-CbcToast "L'analyse du PC n'est pas encore terminée" 'warn'; return }
+    $wanted = @{}
+    foreach ($id in @($config.Ids)) { $wanted[$id] = $true }
+    foreach ($cb in $Global:Cbc.TweakChecks) { $cb.IsChecked = $wanted.ContainsKey([string]$cb.Tag.id) }
+    Update-CbcOptCount
+    if ($Quiet) { return }
+    $count = @($config.Ids).Count
+    $already = 0
+    foreach ($id in @($config.Ids)) { if ((Get-CbcTweakStateOf $id) -eq 'on') { $already++ } }
+    $msg = ('Config {0} cochée : {1}' -f $config.Name, (Format-CbcCount $count 'optimisation' 'optimisations'))
+    if ($already -gt 0) { $msg = ('{0}, dont {1} déjà en place' -f $msg, $already) }
+    Show-CbcToast $msg
+}
+
+# Bascule entre la config PC fixe et la config PC portable (si la détection s'est trompée)
+function Switch-CbcOptPcConfig {
+    $current = [string]$Global:Cbc.OptPcShown
+    if (-not $current) {
+        $current = 'desktop'
+        if ($Global:Cbc.IsLaptop) { $current = 'laptop' }
+    }
+    if ($current -eq 'laptop') { $Global:Cbc.OptPcShown = 'desktop' }
+    else { $Global:Cbc.OptPcShown = 'laptop' }
+    Update-CbcOptPcCard
+}
+
+# Première analyse terminée : si personne n'a touché aux optimisations cochées,
+# on coche la config conseillée pour ce type de PC (sinon : ancienne règle portable).
+function Set-CbcPcTypeDefaults {
+    if ((Get-CbcTweakSelectionKey) -eq [string]$Global:Cbc.TweakDefaultKey -and (Get-CbcOptPcConfig)) {
+        Select-CbcOptPcConfig -Quiet
+        return
+    }
+    Update-CbcLaptopDefaults
 }
 
 # ---------------------------------------------------------------------

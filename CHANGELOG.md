@@ -1,5 +1,25 @@
 # Journal des versions
 
+## [2.0.0-alpha.13] — 2026-12-02
+
+### Nouveau
+- **Optimisation intelligente** : la page Optimisation commence par une carte « Config conseillée pour ce PC fixe » ou « … pour ce PC portable », selon le type de PC détecté pendant l'analyse.
+  - **PC fixe** : plan « Performances élevées », enregistrement vidéo en arrière-plan coupé, mode Jeu, et Windows allégé (télémétrie, publicités, recherche Bing, extensions de fichiers affichées) ;
+  - **PC portable** : même base, mais avec le plan « Utilisation normale » qui ménage la batterie et la chaleur, et rien qui touche à l'hibernation ;
+  - sur un PC de moins de 8 Go de mémoire, la config ajoute « Désactiver les Widgets » et « Réduire les animations », et dit pourquoi ;
+  - chaque réglage de la config est affiché en vert s'il est déjà en place, en bleu s'il reste à faire ;
+  - « Cocher cette config » coche exactement ces optimisations ; « Voir la config PC fixe / portable » permet de prendre l'autre si la détection s'est trompée ;
+  - au premier lancement, si rien n'a encore été modifié, la config conseillée est cochée automatiquement : TOUT FAIRE l'applique directement.
+- **« Déjà activé »** sur chaque réglage de la page Optimisation : l'outil lit l'état actuel du PC (registre, services, plan d'alimentation, hibernation, applications installées) pendant l'analyse et après chaque optimisation. « Activé en partie » et « Indisponible sur ce PC » sont aussi signalés.
+- « Appliquer » et TOUT FAIRE **passent les réglages déjà en place** (« Déjà activé sur ce PC : rien à changer ») ; la fenêtre de confirmation les liste avant de lancer.
+- Nouveau réglage dans SAFE : **plan d'alimentation « Utilisation normale »** (équilibré), conseillé sur les portables.
+- Nouveaux conseils : portable en « Performances élevées » (la batterie se vide plus vite), PC fixe en « Économies d'énergie », et « Optimisations conseillées pour ce PC » avec ce qui reste à faire. Ils apparaissent aussi dans le rapport PC et dans le bilan joint aux demandes d'aide.
+
+### Modifié
+- Les deux plans d'alimentation ne peuvent plus être cochés en même temps : cocher l'un décoche l'autre.
+- Si le plan « Performances élevées » n'existe pas sur le PC (fréquent sur les PC récents en veille moderne), il est signalé « Indisponible sur ce PC » et ignoré, au lieu de finir en erreur.
+- `config/tweaks.json` : configs `pcConfigs`, groupes de réglages (`group`), valeur par défaut de Windows quand une clé de registre est absente (`ifMissing`) et vérification d'état (`check`) ; `tools/check_ps.py` vérifie que les configs ne contiennent que des réglages sûrs et annulables, et rien de déconseillé sur portable.
+
 ## [2.0.0-alpha.12] — 2026-12-02
 
 ### Nouveau

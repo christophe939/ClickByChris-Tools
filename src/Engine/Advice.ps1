@@ -75,7 +75,7 @@ function Add-CbcAdviceItem {
 
 # Tous les conseils pour ce PC, du plus important au moins important
 function Get-CbcAdvice {
-    param($Info, $Health, $Catalog)
+    param($Info, $Health, $Catalog, $Optim = $null)
     $list = New-Object System.Collections.ArrayList
     if (-not $Info -or -not $Catalog) { return $list.ToArray() }
     $now = Get-Date
@@ -223,6 +223,26 @@ function Get-CbcAdvice {
             Add-CbcAdviceItem $list $Catalog 'devices-error' @{ count = $bad.Count } $detail
         }
         else { Add-CbcAdviceItem $list $Catalog 'devices-ok' }
+    }
+
+    # ---------- Alimentation et optimisations ----------
+    if ($hasHealth) {
+        $power = Get-CbcProp $Health 'PowerScheme' $null
+        if ($power -and $power.Guid) {
+            $values = @{ plan = [string]$power.Name }
+            $laptop = [bool](Get-CbcProp $Info 'IsLaptop' $false)
+            if ($laptop -and [string]$power.Guid -eq (Get-CbcPowerSchemeGuid 'SCHEME_MIN')) { Add-CbcAdviceItem $list $Catalog 'power-laptop-high' $values }
+            elseif (-not $laptop -and [string]$power.Guid -eq (Get-CbcPowerSchemeGuid 'SCHEME_MAX')) { Add-CbcAdviceItem $list $Catalog 'power-desktop-saver' $values }
+            else { Add-CbcAdviceItem $list $Catalog 'power-ok' $values }
+        }
+    }
+    # Config conseillée PC fixe / PC portable (page Optimisation)
+    if ($Optim -and [int](Get-CbcProp $Optim 'Total' 0) -gt 0) {
+        $total = [int]$Optim.Total
+        $done = [int]$Optim.Done
+        $values = @{ config = [string]$Optim.Name; total = $total; done = $done; todo = ($total - $done); names = (@($Optim.Missing) -join ', ') }
+        if ($done -ge $total) { Add-CbcAdviceItem $list $Catalog 'optim-ok' $values }
+        else { Add-CbcAdviceItem $list $Catalog 'optim-todo' $values }
     }
 
     return @($list | Sort-Object Rank, Order)

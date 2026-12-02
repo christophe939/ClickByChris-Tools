@@ -2,6 +2,9 @@
 #  Click by Chris Tools - Optimisations avec annulation
 #  Avant chaque modification, l'état d'origine est sauvegardé dans
 #  %ProgramData%\ClickByChris\tweaks-backup.json : « Annuler » le remet.
+#  L'état actuel de chaque réglage est lu (« Déjà activé ») : un réglage
+#  déjà en place n'est pas réappliqué. Les configs conseillées PC fixe /
+#  PC portable sont décrites dans config\tweaks.json (« pcConfigs »).
 # =====================================================================
 
 function Get-CbcBackupPath {
@@ -99,6 +102,228 @@ function Get-CbcActivePowerScheme {
     return $null
 }
 
+# GUID d'un plan (alias de powercfg comme SCHEME_MIN, ou GUID direct), en minuscules
+function Get-CbcPowerSchemeGuid {
+    param([string]$Scheme)
+    $key = ([string]$Scheme).Trim().ToUpperInvariant()
+    if ($key -eq 'SCHEME_MIN') { return '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c' }
+    if ($key -eq 'SCHEME_MAX') { return 'a1841308-3541-4fab-bc81-f71556f20b4a' }
+    if ($key -eq 'SCHEME_BALANCED') { return '381b4222-f694-41f0-9685-ff5bb260df2e' }
+    if ($key -match '^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$') { return $key.ToLowerInvariant() }
+    return ''
+}
+
+# Plans d'alimentation présents sur ce PC (certains PC récents n'ont que « Utilisation normale »)
+function Get-CbcPowerSchemeList {
+    $out = (& powercfg.exe /list 2>$null | Out-String)
+    $found = New-Object System.Collections.Generic.List[string]
+    foreach ($m in [regex]::Matches($out, '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}')) {
+        [void]$found.Add($m.Value.ToLowerInvariant())
+    }
+    return $found.ToArray()
+}
+
+# Plan actif : GUID et nom (les plans de Windows sont nommés ici, sans dépendre de la langue)
+function Get-CbcPowerSchemeInfo {
+    $out = (& powercfg.exe /getactivescheme 2>$null | Out-String)
+    $m = [regex]::Match($out, '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(\s*\(([^)]*)\))?')
+    if (-not $m.Success) { return $null }
+    $guid = $m.Groups[1].Value.ToLowerInvariant()
+    $known = @{
+        '381b4222-f694-41f0-9685-ff5bb260df2e' = 'Utilisation normale'
+        '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c' = 'Performances élevées'
+        'a1841308-3541-4fab-bc81-f71556f20b4a' = "Économies d'énergie"
+        'e9a42b02-d5df-448d-aa00-03f14749eb61' = 'Performances optimales'
+    }
+    $name = $m.Groups[3].Value.Trim()
+    if ($known.ContainsKey($guid)) { $name = $known[$guid] }
+    if (-not $name) { $name = 'Plan personnalisé' }
+    return [pscustomobject]@{ Guid = $guid; Name = $name }
+}
+
+# ---------- État actuel : réglage déjà en place ? ----------
+# Chaque action répond 'yes' (déjà comme voulu), 'no', 'skip' (rien à vérifier)
+# ou 'na' (impossible sur ce PC, ex. plan d'alimentation absent).
+# Une action peut porter un « check » : ce qui est lu à la place de l'action
+# (ex. powercfg /hibernate off se vérifie dans le registre).
+function Test-CbcTweakAction {
+    param($Action, [hashtable]$Context)
+    $check = Get-CbcProp $Action 'check' $null
+    if ($check) { $Action = $check }
+    switch ([string]$Action.type) {
+        'registry' {
+            $st = Get-CbcRegistryState -Path $Action.path -Name $Action.name
+            $current = $st.value
+            if (-not $st.existed) {
+                # Valeur absente : Windows applique sa valeur par défaut (si on la connaît)
+                $current = Get-CbcProp $Action 'ifMissing' $null
+                if ($null -eq $current) { return 'no' }
+            }
+            $kind = [string](Get-CbcProp $Action 'kind' 'DWord')
+            if ($kind -eq 'DWord' -or $kind -eq 'QWord') {
+                try { if ([long]$current -eq [long]$Action.value) { return 'yes' } } catch { }
+                return 'no'
+            }
+            if ([string]$current -eq [string]$Action.value) { return 'yes' }
+            return 'no'
+        }
+        'service' {
+            $st = Get-CbcServiceState -Name $Action.name
+            if ($null -eq $st) { return 'skip' }
+            if ([string]$st.startup -eq [string]$Action.startup) { return 'yes' }
+            return 'no'
+        }
+        'powerplan' {
+            $target = Get-CbcPowerSchemeGuid ([string]$Action.scheme)
+            if (-not $target) { return 'skip' }
+            $schemes = $null
+            if ($Context) { $schemes = $Context.Schemes }
+            if ($null -eq $schemes) { $schemes = @(Get-CbcPowerSchemeList) }
+            if (@($schemes).Count -gt 0 -and @($schemes) -notcontains $target) { return 'na' }
+            $active = $null
+            if ($Context) { $active = $Context.Power }
+            if (-not $active) { $active = Get-CbcActivePowerScheme }
+            if ($active -and ([string]$active).ToLowerInvariant() -eq $target) { return 'yes' }
+            return 'no'
+        }
+        'appx' {
+            $installed = $null
+            if ($Context) { $installed = $Context.Appx }
+            if ($null -eq $installed) { return 'skip' }
+            foreach ($pkg in @($Action.packages)) { if (@($installed) -contains [string]$pkg) { return 'no' } }
+            return 'yes'
+        }
+    }
+    return 'skip'
+}
+
+# État d'un réglage : 'on' (déjà en place), 'partial', 'off', 'na' (indisponible) ou 'unknown'
+function Get-CbcTweakState {
+    param($Tweak, [hashtable]$Context = @{})
+    $yes = 0
+    $no = 0
+    foreach ($a in @($Tweak.actions)) {
+        $r = 'skip'
+        try { $r = [string](Test-CbcTweakAction -Action $a -Context $Context) } catch { $r = 'skip' }
+        if ($r -eq 'na') { return 'na' }
+        if ($r -eq 'yes') { $yes++ }
+        elseif ($r -eq 'no') { $no++ }
+    }
+    if (($yes + $no) -eq 0) { return 'unknown' }
+    if ($no -eq 0) { return 'on' }
+    if ($yes -gt 0) { return 'partial' }
+    return 'off'
+}
+
+# Lectures communes à tous les réglages (powercfg et applis installées : une seule fois).
+# -Live : le plan actif est relu à chaque fois (il change pendant les optimisations).
+function New-CbcTweakContext {
+    param([object[]]$Tweaks, [switch]$Live)
+    $ctx = @{ Appx = $null; Schemes = $null; Power = $null }
+    $needAppx = $false
+    foreach ($t in @($Tweaks)) {
+        foreach ($a in @($t.actions)) { if ([string]$a.type -eq 'appx') { $needAppx = $true } }
+    }
+    if ($needAppx) {
+        try {
+            $names = New-Object System.Collections.Generic.List[string]
+            foreach ($pkg in @(Get-AppxPackage -ErrorAction Stop)) { [void]$names.Add([string]$pkg.Name) }
+            $ctx.Appx = $names.ToArray()
+        }
+        catch { $ctx.Appx = $null }
+    }
+    try { $ctx.Schemes = @(Get-CbcPowerSchemeList) } catch { $ctx.Schemes = $null }
+    if (-not $Live) {
+        try { $ctx.Power = Get-CbcActivePowerScheme } catch { $ctx.Power = $null }
+    }
+    return $ctx
+}
+
+# État de tous les réglages du catalogue : id -> 'on' | 'partial' | 'off' | 'na' | 'unknown'
+function Get-CbcTweakStates {
+    param([object[]]$Tweaks)
+    $states = @{}
+    $list = @($Tweaks | Where-Object { $_ -and $_.id })
+    if ($list.Count -eq 0) { return $states }
+    $ctx = New-CbcTweakContext -Tweaks $list
+    foreach ($t in $list) { $states[[string]$t.id] = Get-CbcTweakState -Tweak $t -Context $ctx }
+    return $states
+}
+
+# Fin de tâche de fond : état des réglages et plan d'alimentation, repris par l'interface
+function Save-CbcTweakStatesForUi {
+    param([object[]]$Tweaks)
+    try {
+        $CbcSync.Data.TweakStates = Get-CbcTweakStates -Tweaks $Tweaks
+        $CbcSync.Data.PowerScheme = Get-CbcPowerSchemeInfo
+    }
+    catch { Write-CbcLog ('Lecture des réglages déjà en place : {0}' -f $_.Exception.Message) 'WARN' }
+}
+
+# ---------- Config conseillée selon le type de PC (fixe ou portable) ----------
+# Les configs sont dans tweaks.json (« pcConfigs ») ; « extras » ajoute des réglages
+# selon le PC (ex. moins de 8 Go de mémoire).
+function Get-CbcPcConfig {
+    param($Catalog, $Info, [string]$Key = '')
+    $detected = 'desktop'
+    if ([bool](Get-CbcProp $Info 'IsLaptop' $false)) { $detected = 'laptop' }
+    $wanted = $Key
+    if (-not $wanted) { $wanted = $detected }
+    $config = $null
+    foreach ($c in @(Get-CbcProp $Catalog 'pcConfigs' @())) { if ([string]$c.key -eq $wanted) { $config = $c } }
+    if (-not $config) { return $null }
+    $ramGb = 0
+    $m = [regex]::Match([string](Get-CbcProp $Info 'Ram' ''), '^\d+')
+    if ($m.Success) { $ramGb = [int]$m.Value }
+    $ids = New-Object System.Collections.Generic.List[string]
+    $extraIds = New-Object System.Collections.Generic.List[string]
+    $reasons = New-Object System.Collections.Generic.List[string]
+    foreach ($id in @($config.tweaks)) { if (-not $ids.Contains([string]$id)) { [void]$ids.Add([string]$id) } }
+    foreach ($extra in @(Get-CbcProp $config 'extras' @())) {
+        $below = [double](Get-CbcProp $extra 'ramBelowGb' 0)
+        if ($below -le 0 -or $ramGb -le 0 -or $ramGb -ge $below) { continue }
+        $extraId = [string]$extra.id
+        if (-not $ids.Contains($extraId)) {
+            [void]$ids.Add($extraId)
+            [void]$extraIds.Add($extraId)
+        }
+        $reason = [string](Get-CbcProp $extra 'reason' '')
+        if ($reason -and -not $reasons.Contains($reason)) { [void]$reasons.Add($reason) }
+    }
+    return [pscustomobject]@{
+        Key         = $wanted
+        Name        = [string]$config.name
+        Icon        = [string](Get-CbcProp $config 'icon' 'IcoMonitor')
+        Gradient    = [string](Get-CbcProp $config 'gradient' 'GradBlue')
+        Description = [string](Get-CbcProp $config 'description' '')
+        Why         = [string](Get-CbcProp $config 'why' '')
+        Ids         = $ids.ToArray()
+        ExtraIds    = $extraIds.ToArray()
+        Reasons     = $reasons.ToArray()
+        IsDetected  = ($wanted -eq $detected)
+    }
+}
+
+# Bilan de la config conseillée : réglages déjà en place et restants
+function Get-CbcOptimSummary {
+    param($Config, [hashtable]$States, [object[]]$Tweaks)
+    if (-not $Config -or -not $States -or $States.Count -eq 0) { return $null }
+    $names = @{}
+    foreach ($t in @($Tweaks)) { if ($t -and $t.id) { $names[[string]$t.id] = [string]$t.name } }
+    $total = 0
+    $done = 0
+    $missing = New-Object System.Collections.Generic.List[string]
+    foreach ($id in @($Config.Ids)) {
+        if (-not $names.ContainsKey($id)) { continue }
+        $state = [string]$States[$id]
+        if ($state -eq 'na') { continue }
+        $total++
+        if ($state -eq 'on') { $done++ }
+        else { [void]$missing.Add($names[$id]) }
+    }
+    return [pscustomobject]@{ Key = $Config.Key; Name = $Config.Name; Total = $total; Done = $done; Missing = $missing.ToArray() }
+}
+
 # ---------- Application d'un réglage ----------
 function Invoke-CbcTweakAction {
     param($Action, [System.Collections.ArrayList]$States)
@@ -154,12 +379,19 @@ function Invoke-CbcTweaks {
     }
     $backup = @{}
     if (-not (Test-CbcDemo)) { $backup = Read-CbcTweakBackup }
+    $ctx = New-CbcTweakContext -Tweaks $list -Live
     $total = $list.Count
     $i = 0
     foreach ($t in $list) {
         $i++
         Set-CbcProgress ([int](($i - 1) * 100 / $total)) ('Optimisation : {0}' -f $t.name)
         if (Test-CbcCancel) { Add-CbcResult $t.name 'SKIP' "Annulé par l'utilisateur"; continue }
+
+        # Déjà en place (par Windows, une autre personne ou un passage précédent) : rien à faire
+        $state = 'unknown'
+        try { $state = Get-CbcTweakState -Tweak $t -Context $ctx } catch { $state = 'unknown' }
+        if ($state -eq 'on') { Add-CbcResult $t.name 'SKIP' 'Déjà activé sur ce PC : rien à changer'; continue }
+        if ($state -eq 'na') { Add-CbcResult $t.name 'SKIP' "Ce plan d'alimentation n'existe pas sur ce PC (fréquent sur les PC récents en veille moderne)"; continue }
 
         $reversible = [bool](Get-CbcProp $t 'reversible' $true)
         if (-not $reversible -and -not $HasRestorePoint) {

@@ -5,11 +5,14 @@
 # Scripts exécutés dans le fil de travail (texte, recompilé là-bas)
 $Global:CbcScripts = @{
     Scan = @'
+param($Tweaks)
 Write-CbcLog 'Analyse du PC en cours…'
 $info = Get-CbcSystemInfo
 $CbcSync.Data.SystemInfo = $info
 Write-CbcLog 'Bilan de santé du PC…'
 $CbcSync.Data.Health = Get-CbcHealthInfo -HasBattery ([bool]$info.IsLaptop)
+Write-CbcLog 'Réglages déjà en place sur ce PC…'
+Save-CbcTweakStatesForUi -Tweaks $Tweaks
 $w = Get-CbcWingetVersion
 if ($w) { Write-CbcLog ('winget détecté : {0}' -f $w) 'OK' }
 else { Write-CbcLog "winget introuvable : l'installation d'applications ne fonctionnera pas (installez « App Installer » depuis le Microsoft Store)" 'WARN' }
@@ -39,13 +42,16 @@ param($Items)
 Install-CbcRuntimes -Items $Items
 '@
     Tweaks = @'
-param($Tweaks, $WithRestorePoint)
+param($Tweaks, $WithRestorePoint, $AllTweaks)
 $restoreOk = $false
 if ($WithRestorePoint) { $restoreOk = [bool](New-CbcRestorePoint -Description 'ClickByChris - avant optimisation') }
 Invoke-CbcTweaks -Tweaks $Tweaks -HasRestorePoint $restoreOk
+Save-CbcTweakStatesForUi -Tweaks $AllTweaks
 '@
     Undo = @'
+param($AllTweaks)
 Undo-CbcTweaks
+Save-CbcTweakStatesForUi -Tweaks $AllTweaks
 '@
     Structure = @'
 param($Roots, $Links)
@@ -61,6 +67,7 @@ New-CbcAppShortcuts -Apps $Apps -Destination $Destination
     RunAll = @'
 param($Plan, $Payload)
 Invoke-CbcRunAll -Plan $Plan -Payload $Payload
+if ($Plan.Tweaks) { Save-CbcTweakStatesForUi -Tweaks $Payload.AllTweaks }
 '@
 }
 
@@ -144,14 +151,16 @@ function New-CbcNote {
 #  Actions
 # ---------------------------------------------------------------------
 function Invoke-CbcScan {
-    Start-CbcTask -Title 'Analyse du PC' -Script $Global:CbcScripts.Scan -Silent -OnComplete {
+    Start-CbcTask -Title 'Analyse du PC' -Script $Global:CbcScripts.Scan -Arguments @{ Tweaks = @($Global:Cbc.Catalogs.Tweaks.tweaks) } -Silent -OnComplete {
         $Global:Cbc.SystemInfo = $Global:CbcSync.Data.SystemInfo
         $Global:Cbc.Health = $Global:CbcSync.Data.Health
         if ($Global:Cbc.SystemInfo) { $Global:Cbc.IsLaptop = [bool]$Global:Cbc.SystemInfo.IsLaptop }
         Update-CbcInfoCards
         Update-CbcDriversDetection
+        # Réglages déjà en place + config conseillée PC fixe / portable (page Optimisation)
+        try { Receive-CbcTweakStates } catch { Write-CbcLog ('Optimisation intelligente : {0}' -f $_.Exception.Message) 'WARN' }
         if (-not $Global:Cbc.LaptopDefaultsApplied) {
-            Update-CbcLaptopDefaults
+            Set-CbcPcTypeDefaults
             $Global:Cbc.LaptopDefaultsApplied = $true
         }
         # Résumé du PC et conseils (accueil et page Conseils)
@@ -290,12 +299,18 @@ function Invoke-CbcApplyTweaks {
     if (@($tweaks | Where-Object { -not [bool](Get-CbcProp $_ 'reversible' $true) }).Count -gt 0) {
         $content += New-CbcNote -Text "Certains réglages ne sont pas annulables : ils ne seront appliqués que si le point de restauration a bien été créé." -Color '#F59E0B' -Icon 'IcoAlert'
     }
+    $alreadyOn = @(Get-CbcTweaksAlreadyOn -Tweaks $tweaks)
+    if ($alreadyOn.Count -gt 0) {
+        $onNames = (@($alreadyOn | ForEach-Object { [string]$_.name }) -join ' · ')
+        $content += New-CbcNote -Text ('Déjà en place sur ce PC, ils seront passés sans rien changer : {0}' -f $onNames) -Color '#34D399' -Icon 'IcoCheckCircle'
+    }
     $msg = "{0} réglage(s) vont être appliqués. Chaque modification est sauvegardée et peut être annulée depuis la page Optimisation." -f $tweaks.Count
     Show-CbcDialog -Title 'Appliquer les optimisations' -Message $msg -Icon 'IcoZap' -Gradient 'GradOrange' -Content $content `
         -PrimaryText 'Appliquer' -OnPrimary {
         $withRp = ($Global:Cbc.TweakRestoreSwitch.IsChecked -eq $true)
-        Start-CbcTask -Title 'Optimisation Windows' -Script $Global:CbcScripts.Tweaks -Arguments @{ Tweaks = @(Get-CbcSelectedTweaks); WithRestorePoint = $withRp } -ShowLogs `
-            -OnComplete { Update-CbcUndoButton }
+        Start-CbcTask -Title 'Optimisation Windows' -Script $Global:CbcScripts.Tweaks `
+            -Arguments @{ Tweaks = @(Get-CbcSelectedTweaks); WithRestorePoint = $withRp; AllTweaks = @($Global:Cbc.Catalogs.Tweaks.tweaks) } -ShowLogs `
+            -OnComplete { Update-CbcUndoButton; Update-CbcAfterTweaks }
     }
 }
 
@@ -310,7 +325,8 @@ function Invoke-CbcUndoTweaks {
     $list = New-CbcBulletList -Items $names -Max 16
     Show-CbcDialog -Title 'Annuler les optimisations' -Message "Ces réglages vont être remis dans l'état où ils étaient avant le passage de l'outil :" `
         -Icon 'IcoUndo' -Gradient 'GradSlate' -Content @($list) -PrimaryText 'Tout annuler' -OnPrimary {
-        Start-CbcTask -Title 'Annulation des optimisations' -Script $Global:CbcScripts.Undo -ShowLogs -OnComplete { Update-CbcUndoButton }
+        Start-CbcTask -Title 'Annulation des optimisations' -Script $Global:CbcScripts.Undo -Arguments @{ AllTweaks = @($Global:Cbc.Catalogs.Tweaks.tweaks) } -ShowLogs `
+            -OnComplete { Update-CbcUndoButton; Update-CbcAfterTweaks }
     }
 }
 
@@ -346,12 +362,12 @@ function Invoke-CbcCreateShortcuts {
 
 # Rapport PC en HTML (bilan de santé + opérations de la session)
 $Global:CbcScripts.Report = @'
-param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile, $AdviceCatalog)
+param($Info, $Results, $Contact, $App, $LogoPath, $OutDir, $Demo, $PcProfile, $AdviceCatalog, $Optim)
 Write-CbcLog 'Création du rapport PC…'
 Set-CbcProgress 15 'Bilan de santé du PC…'
 $health = Get-CbcHealthInfo
 Set-CbcProgress 75 'Écriture du rapport…'
-$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo -PcProfile $PcProfile -AdviceCatalog $AdviceCatalog
+$path = New-CbcHtmlReport -Info $Info -Health $health -Results $Results -Contact $Contact -App $App -LogoPath $LogoPath -OutDir $OutDir -Demo $Demo -PcProfile $PcProfile -AdviceCatalog $AdviceCatalog -Optim $Optim
 $CbcSync.Data.ReportPath = $path
 Write-CbcLog ('Rapport PC créé : {0}' -f $path) 'OK'
 Add-CbcResult 'Rapport PC' 'OK' 'Rapport créé'
@@ -377,6 +393,7 @@ function Invoke-CbcHtmlReport {
         Demo      = [bool]$Global:Cbc.Demo
         PcProfile = [string]$Global:Cbc.ReportProfile
         AdviceCatalog = $Global:Cbc.Catalogs.Advice
+        Optim     = (Get-CbcCurrentOptim)
     }
     Start-CbcTask -Title 'Rapport PC' -Script $Global:CbcScripts.Report -Arguments $taskArgs -Silent -OnComplete {
         $path = [string]$Global:CbcSync.Data.ReportPath
@@ -410,6 +427,24 @@ function Get-CbcRunAllShortcuts {
     return @($selected + $extra)
 }
 
+# Après une optimisation, une annulation ou TOUT FAIRE : badges, carte et conseils à jour
+function Update-CbcAfterTweaks {
+    try { Receive-CbcTweakStates } catch { Write-CbcLog ('Optimisation intelligente : {0}' -f $_.Exception.Message) 'WARN' }
+    if ($Global:Cbc.SystemInfo) {
+        try { Update-CbcAdvice } catch { Write-CbcLog ('Conseils : {0}' -f $_.Exception.Message) 'WARN' }
+    }
+}
+
+# Ligne « Appliquer les optimisations » du dialogue TOUT FAIRE
+function Format-CbcRunAllTweaksText {
+    param([object[]]$Tweaks)
+    $count = @($Tweaks).Count
+    $text = '{0} réglage(s) coché(s) dans la page Optimisation, tous annulables sauf mention contraire.' -f $count
+    $on = @(Get-CbcTweaksAlreadyOn -Tweaks $Tweaks).Count
+    if ($on -gt 0) { $text = '{0} réglage(s) coché(s) dans la page Optimisation, dont {1} déjà en place (passé(s) sans rien changer). Tous annulables sauf mention contraire.' -f $count, $on }
+    return $text
+}
+
 function Show-CbcRunAllDialog {
     $apps = @(Get-CbcSelectedApps)
     $runtimes = @(Get-CbcSelectedRuntimes)
@@ -426,7 +461,7 @@ function Show-CbcRunAllDialog {
         @{ Key = 'Apps'; Title = 'Installer les applications'; On = ($apps.Count -gt 0)
            Desc = ('{0} application(s) cochée(s) dans la page Applications.' -f $apps.Count) },
         @{ Key = 'Tweaks'; Title = 'Appliquer les optimisations'; On = ($tweaks.Count -gt 0)
-           Desc = ('{0} réglage(s) coché(s) dans la page Optimisation, tous annulables sauf mention contraire.' -f $tweaks.Count) },
+           Desc = (Format-CbcRunAllTweaksText -Tweaks $tweaks) },
         @{ Key = 'Shortcuts'; Title = 'Créer les raccourcis'; On = ($shortcuts.Count -gt 0)
            Desc = ('{0} raccourci(s) vers les applications installées (Bureau ou dossier AdminRoot).' -f $shortcuts.Count) }
     )
@@ -460,11 +495,12 @@ function Start-CbcRunAll {
         Apps                = @(Get-CbcSelectedApps)
         Runtimes            = @(Get-CbcSelectedRuntimes)
         Tweaks              = @(Get-CbcSelectedTweaks)
+        AllTweaks           = @($Global:Cbc.Catalogs.Tweaks.tweaks)
         Shortcuts           = @(Get-CbcRunAllShortcuts)
         ShortcutDestination = (Get-CbcShortcutDestination)
     }
     Start-CbcTask -Title 'TOUT FAIRE' -Script $Global:CbcScripts.RunAll -Arguments @{ Plan = $plan; Payload = $payload } -ShowLogs `
-        -OnComplete { Update-CbcUndoButton; Update-CbcShortcutsDetection }
+        -OnComplete { Update-CbcUndoButton; Update-CbcShortcutsDetection; Update-CbcAfterTweaks }
 }
 
 # ---------------------------------------------------------------------
@@ -564,6 +600,8 @@ function Register-CbcEvents {
     })
     $ui.OptApply.Add_Click({ Invoke-CbcApplyTweaks })
     $ui.OptUndo.Add_Click({ Invoke-CbcUndoTweaks })
+    $ui.OptPcApply.Add_Click({ Select-CbcOptPcConfig })
+    $ui.OptPcSwitch.Add_Click({ Switch-CbcOptPcConfig })
 
     # Drivers
     $ui.DriversWindowsUpdate.Add_Click({ Open-CbcUrl 'ms-settings:windowsupdate-optionalupdates' })

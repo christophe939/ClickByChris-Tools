@@ -277,6 +277,37 @@
       "id": "devices-ok", "level": "ok", "tag": "Bon",
       "title": "Périphériques",
       "why": "Aucun périphérique en erreur."
+    },
+    {
+      "id": "power-laptop-high", "level": "conseil", "tag": "Batterie",
+      "title": "Portable en mode « Performances élevées »",
+      "why": "Ce plan empêche le processeur de ralentir : la batterie se vide plus vite et le PC chauffe davantage. Le plan « Utilisation normale » accélère quand il faut et économise le reste du temps.",
+      "fact": "Plan d'alimentation : {plan}",
+      "action": { "type": "page", "target": "Optimize", "label": "Voir la config PC portable" }
+    },
+    {
+      "id": "power-desktop-saver", "level": "info", "tag": "Bridé",
+      "title": "PC fixe en mode « Économies d'énergie »",
+      "why": "Ce plan bride le processeur pour consommer moins. Sur un PC fixe branché au secteur, il ralentit le PC pour une économie minime.",
+      "fact": "Plan d'alimentation : {plan}",
+      "action": { "type": "page", "target": "Optimize", "label": "Voir la config PC fixe" }
+    },
+    {
+      "id": "power-ok", "level": "ok", "tag": "Correct",
+      "title": "Plan d'alimentation",
+      "why": "Plan actif : {plan}."
+    },
+    {
+      "id": "optim-todo", "level": "info", "tag": "Optimisation",
+      "title": "Optimisations conseillées pour ce {config}",
+      "why": "La config {config} regroupe des réglages sûrs et annulables, choisis pour ce type de PC. Pas encore en place : {names}.",
+      "fact": "{done} sur {total} déjà activées",
+      "action": { "type": "page", "target": "Optimize", "label": "Voir la config" }
+    },
+    {
+      "id": "optim-ok", "level": "ok", "tag": "En place",
+      "title": "Optimisations conseillées",
+      "why": "Les {total} réglages de la config {config} sont déjà activés sur ce PC."
     }
   ]
 }

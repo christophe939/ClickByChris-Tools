@@ -4,6 +4,28 @@
     { "key": "gaming", "name": "GAMING", "subtitle": "Optimisations pour les performances en jeu", "icon": "IcoZap", "gradient": "GradOrange" },
     { "key": "advanced", "name": "AVANCÉ", "subtitle": "Réservé aux utilisateurs expérimentés", "icon": "IcoAlert", "gradient": "GradRed" }
   ],
+  "pcConfigs": [
+    {
+      "key": "desktop", "name": "PC fixe", "icon": "IcoMonitor", "gradient": "GradBlue",
+      "description": "Branché en permanence sur le secteur : on vise la réactivité, sans batterie à ménager.",
+      "why": "Plan « Performances élevées » pour garder le processeur à pleine vitesse, enregistrement vidéo en arrière-plan coupé, mode Jeu actif, et Windows allégé de sa télémétrie, de ses publicités et de la recherche Bing.",
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "game-mode", "game-dvr", "game-power"],
+      "extras": [
+        { "id": "safe-widgets", "ramBelowGb": 8, "reason": "ce PC a moins de 8 Go de mémoire" },
+        { "id": "safe-animations", "ramBelowGb": 8, "reason": "ce PC a moins de 8 Go de mémoire" }
+      ]
+    },
+    {
+      "key": "laptop", "name": "PC portable", "icon": "IcoLaptop", "gradient": "GradViolet",
+      "description": "Souvent sur batterie : on garde l'autonomie et un PC qui chauffe moins, sans brider Windows.",
+      "why": "Plan « Utilisation normale » qui ralentit le processeur quand il n'a rien à faire, enregistrement vidéo en arrière-plan coupé (il vide la batterie), hibernation conservée, mode Jeu actif, et Windows allégé de sa télémétrie, de ses publicités et de la recherche Bing.",
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "safe-power-balanced", "game-mode", "game-dvr"],
+      "extras": [
+        { "id": "safe-widgets", "ramBelowGb": 8, "reason": "ce PC a moins de 8 Go de mémoire" },
+        { "id": "safe-animations", "ramBelowGb": 8, "reason": "ce PC a moins de 8 Go de mémoire" }
+      ]
+    }
+  ],
   "tweaks": [
     {
       "id": "safe-telemetry", "profile": "safe", "default": true, "risk": "low",
@@ -65,12 +87,20 @@
       ]
     },
     {
+      "id": "safe-power-balanced", "profile": "safe", "default": false, "risk": "low", "group": "power",
+      "name": "Plan d'alimentation « Utilisation normale » (équilibré)",
+      "description": "Le processeur accélère quand il faut et ralentit le reste du temps : plus d'autonomie et moins de chaleur, idéal sur un portable.",
+      "actions": [
+        { "type": "powerplan", "scheme": "SCHEME_BALANCED" }
+      ]
+    },
+    {
       "id": "game-mode", "profile": "gaming", "default": true, "risk": "low",
       "name": "Activer le mode Jeu",
       "description": "Windows donne la priorité au jeu en cours et évite les mises à jour pendant les parties.",
       "actions": [
-        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "kind": "DWord", "value": 1 },
-        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AllowAutoGameMode", "kind": "DWord", "value": 1 }
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "kind": "DWord", "value": 1, "ifMissing": 1 },
+        { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AllowAutoGameMode", "kind": "DWord", "value": 1, "ifMissing": 1 }
       ]
     },
     {
@@ -83,9 +113,9 @@
       ]
     },
     {
-      "id": "game-power", "profile": "gaming", "default": true, "risk": "low", "laptopWarning": true,
+      "id": "game-power", "profile": "gaming", "default": true, "risk": "low", "laptopWarning": true, "group": "power",
       "name": "Plan d'alimentation « Performances élevées »",
-      "description": "Le processeur reste à pleine vitesse. Sur un portable, la batterie se vide plus vite.",
+      "description": "Le processeur reste à pleine vitesse. Sur un portable, la batterie se vide plus vite. Absent de certains PC récents (veille moderne).",
       "actions": [
         { "type": "powerplan", "scheme": "SCHEME_MIN" }
       ]
@@ -113,7 +143,8 @@
       "name": "Désactiver l'hibernation",
       "description": "Libère plusieurs Go sur le disque système. Désactive aussi le démarrage rapide. Déconseillé sur un portable.",
       "actions": [
-        { "type": "command", "file": "powercfg.exe", "apply": ["/hibernate", "off"], "undo": ["/hibernate", "on"] }
+        { "type": "command", "file": "powercfg.exe", "apply": ["/hibernate", "off"], "undo": ["/hibernate", "on"],
+          "check": { "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power", "name": "HibernateEnabled", "kind": "DWord", "value": 0 } }
       ]
     },
     {
