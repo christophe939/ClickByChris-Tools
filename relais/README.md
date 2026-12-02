@@ -44,7 +44,7 @@ Le relais n'enregistre rien et ne transmet jamais l'adresse IP à Discord.
    | `WEBHOOK_STATS` | le lien du webhook du salon `stats-outil` |
 
    Cliquez sur **Deploy** pour enregistrer.
-5. Ouvrez l'adresse du Worker dans le navigateur, du type `https://clickbychris-relais.<votre-nom>.workers.dev`. La page doit afficher : `Relais Click by Chris Tools 1.1.0 : en ligne.` (la version 1.1.0 affiche aussi le bilan de santé joint aux demandes d'aide).
+5. Ouvrez l'adresse du Worker dans le navigateur, du type `https://clickbychris-relais.<votre-nom>.workers.dev`. La page doit afficher : `Relais Click by Chris Tools 1.2.0 : en ligne.` (la version 1.1.0 a ajouté le bilan de santé joint aux demandes d'aide, la 1.2.0 le formulaire du site).
 
 ## 3. Brancher l'outil
 
@@ -63,6 +63,14 @@ Puis publiez une nouvelle version. Dans l'outil :
 - au lancement suivant, l'outil demande l'accord pour les statistiques anonymes. Si vous acceptez, une ligne arrive dans `stats-outil` à chaque lancement et à chaque opération.
 
 Tant que `relayUrl` est vide, le formulaire reste utilisable : la demande est copiée, et l'outil propose de l'envoyer par Discord ou par e-mail.
+
+## 4. Formulaire du site (facultatif)
+
+Le relais reçoit aussi les demandes du formulaire du site **https://christophe939.github.io** :
+
+- seule cette adresse est acceptée depuis un navigateur : c'est la ligne `SITE_ORIGIN` en haut de `worker.js`. Si le site change d'adresse (par exemple un nom de domaine à vous), modifiez cette ligne puis cliquez sur **Deploy** ;
+- un champ caché piège les robots, et la limite de 5 demandes par heure et par connexion s'applique aussi au site ;
+- les demandes du site arrivent dans le même forum que celles de l'outil, avec « Site Click by Chris » en bas du message.
 
 ## Ce qui arrive sur Discord
 
