@@ -157,6 +157,7 @@ function Import-CbcConfiguration {
         Shortcuts = Read-CbcJson (Join-Path $cfg 'shortcuts.json')
         Drivers   = Read-CbcJson (Join-Path $cfg 'drivers.json')
         Troubleshoot = Read-CbcJson (Join-Path $cfg 'troubleshoot.json')
+        Profiles  = Read-CbcJson (Join-Path $cfg 'profiles.json')
     }
     $Global:Cbc.Paths = @{
         AppRoot   = [string]$Global:Cbc.Settings.paths.AppRoot
@@ -232,6 +233,7 @@ function Start-CbcApplication {
     Initialize-CbcTroubleshootPage
     Initialize-CbcToolsPage
     Initialize-CbcShortcutsPage
+    Initialize-CbcProfilesPage
     Initialize-CbcContactPage
     Register-CbcEvents
     Initialize-CbcRunspace

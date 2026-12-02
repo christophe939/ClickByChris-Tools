@@ -11,6 +11,7 @@ function Initialize-CbcHomePage {
     $ui = $Global:Cbc.UI
     $steps = @(
         'Scanner le PC pour détecter les informations système',
+        'Choisir un profil PC (gamer, bureautique, famille…) ou cocher soi-même les éléments',
         'Installer les composants de compatibilité nécessaires',
         'Installer les applications essentielles',
         'Appliquer les optimisations Windows',
@@ -360,7 +361,7 @@ function Update-CbcOptCount {
     $total = @(Get-CbcSelectedTweaks).Count
     $word = 'option sélectionnée'
     if ($n -gt 1) { $word = 'options sélectionnées' }
-    $Global:Cbc.UI.OptHeaderCount.Text = ('{0} {1} dans ce profil · {2} au total' -f $n, $word, $total)
+    $Global:Cbc.UI.OptHeaderCount.Text = ('{0} {1} dans cette catégorie · {2} au total' -f $n, $word, $total)
 }
 
 function Update-CbcUndoButton {

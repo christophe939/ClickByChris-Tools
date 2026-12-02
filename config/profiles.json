@@ -1,0 +1,54 @@
+{
+  "info": "Profils PC prêts à l'emploi. apps : identifiants de config/apps.json ; runtimes : clés « key » de config/runtimes.json ; tweaks : identifiants de config/tweaks.json.",
+  "profiles": [
+    {
+      "id": "gamer", "name": "PC gamer", "icon": "IcoGamepad", "gradient": "GradOrange",
+      "description": "Pour jouer : lanceurs de jeux, Discord, composants dont les jeux ont besoin et réglages de performance.",
+      "apps": ["Valve.Steam", "EpicGames.EpicGamesLauncher", "Discord.Discord", "Google.Chrome", "7zip.7zip", "VideoLAN.VLC"],
+      "runtimes": ["vc2005", "vc2008", "vc2010", "vc2012", "vc2013", "vc2015", "dotnet10", "webview2", "directx", "xna", "openal"],
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "game-mode", "game-dvr", "game-power", "game-mouse"]
+    },
+    {
+      "id": "bureautique", "name": "PC bureautique", "icon": "IcoFile", "gradient": "GradBlue",
+      "description": "Travail et télétravail : suite bureautique, PDF, messagerie et visioconférence.",
+      "apps": ["Google.Chrome", "TheDocumentFoundation.LibreOffice", "Adobe.Acrobat.Reader.64-bit", "geeksoftwareGmbH.PDF24Creator", "Mozilla.Thunderbird", "Zoom.Zoom", "Microsoft.Teams", "7zip.7zip", "VideoLAN.VLC"],
+      "runtimes": ["vc2015", "dotnet10", "webview2"],
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "safe-widgets"]
+    },
+    {
+      "id": "famille", "name": "PC familial", "icon": "IcoHome", "gradient": "GradGreen",
+      "description": "Pour toute la famille : Internet, vidéos, musique, photos, documents et appels vidéo.",
+      "apps": ["Google.Chrome", "VideoLAN.VLC", "Spotify.Spotify", "DuongDieuPhap.ImageGlass", "TheDocumentFoundation.LibreOffice", "Adobe.Acrobat.Reader.64-bit", "msstore:9NKSQGP7F2NH", "Zoom.Zoom", "7zip.7zip"],
+      "runtimes": ["vc2015", "dotnet10", "webview2", "directx"],
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "safe-widgets"]
+    },
+    {
+      "id": "etudiant", "name": "PC étudiant", "icon": "IcoBook", "gradient": "GradViolet",
+      "description": "Cours et devoirs : bureautique compatible Word, prise de notes, PDF, bibliographie et visio.",
+      "apps": ["Google.Chrome", "ONLYOFFICE.DesktopEditors", "Obsidian.Obsidian", "geeksoftwareGmbH.PDF24Creator", "DigitalScholar.Zotero", "Microsoft.Teams", "Discord.Discord", "7zip.7zip", "VideoLAN.VLC"],
+      "runtimes": ["vc2015", "dotnet10", "webview2"],
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "safe-widgets"]
+    },
+    {
+      "id": "creation", "name": "PC création", "icon": "IcoVideo", "gradient": "GradPink",
+      "description": "Photo, vidéo, musique et streaming : OBS Studio, GIMP, Paint.NET, Audacity, HandBrake…",
+      "apps": ["OBSProject.OBSStudio", "GIMP.GIMP.3", "dotPDN.PaintDotNet", "Audacity.Audacity", "HandBrake.HandBrake", "ShareX.ShareX", "VideoLAN.VLC", "Google.Chrome", "Discord.Discord", "7zip.7zip"],
+      "runtimes": ["vc2015", "dotnet10", "webview2", "directx"],
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "game-dvr", "game-power"]
+    },
+    {
+      "id": "simple", "name": "PC simple", "icon": "IcoUser", "gradient": "GradTeal",
+      "description": "Pour les parents et grands-parents : l'essentiel, moins de distractions, et l'Assistance rapide pour les aider à distance.",
+      "apps": ["Google.Chrome", "VideoLAN.VLC", "Adobe.Acrobat.Reader.64-bit", "TheDocumentFoundation.LibreOffice", "msstore:9P7BP5VNWKX5"],
+      "runtimes": ["vc2015", "webview2"],
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions", "safe-widgets"]
+    },
+    {
+      "id": "developpeur", "name": "PC développeur", "icon": "IcoCode", "gradient": "GradSlate",
+      "description": "Pour coder : Git, Visual Studio Code, terminal, PowerShell 7, Node.js et Python.",
+      "apps": ["Git.Git", "Microsoft.VisualStudioCode", "Microsoft.WindowsTerminal", "Microsoft.PowerShell", "OpenJS.NodeJS.LTS", "Python.Python.3.14", "GitHub.GitHubDesktop", "Notepad++.Notepad++", "Google.Chrome", "7zip.7zip"],
+      "runtimes": ["vc2015", "dotnet10", "webview2"],
+      "tweaks": ["safe-telemetry", "safe-ads", "safe-bing", "safe-extensions"]
+    }
+  ]
+}

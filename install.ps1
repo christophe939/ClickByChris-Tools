@@ -11,8 +11,8 @@
 #     vérifie son empreinte SHA-256 (sans version publiée : la version du
 #     dépôt, branche main) ;
 #  2. l'extrait ;
-#  3. l'installe dans %LOCALAPPDATA%\ClickByChris-Tools (journaux et
-#     réglages personnels conservés lors d'une mise à jour) ;
+#  3. l'installe dans %LOCALAPPDATA%\ClickByChris-Tools (journaux,
+#     réglages et profils personnels conservés lors d'une mise à jour) ;
 #  4. ajoute « Click by Chris Tools » au menu Démarrer ;
 #  5. lance l'outil (qui demande lui-même les droits administrateur).
 # =====================================================================
@@ -79,8 +79,8 @@ $CbcInstallOptions = @($args)
 
         Write-Host ('  > Installation dans {0}…' -f $installDir) -ForegroundColor Cyan
         if (Test-Path -LiteralPath $installDir) {
-            # Mise à jour : on garde les journaux et les réglages personnels, on remplace le reste
-            Get-ChildItem -LiteralPath $installDir -Force | Where-Object { $_.Name -notin @('Logs', 'config', 'Rapports') } | Remove-Item -Recurse -Force
+            # Mise à jour : on garde les journaux, les rapports, les profils du mode démo et les réglages personnels
+            Get-ChildItem -LiteralPath $installDir -Force | Where-Object { $_.Name -notin @('Logs', 'config', 'Rapports', 'Profils') } | Remove-Item -Recurse -Force
             $config = Join-Path $installDir 'config'
             if (Test-Path -LiteralPath $config) {
                 Get-ChildItem -LiteralPath $config -Force | Where-Object { $_.Name -ne 'settings.user.json' } | Remove-Item -Recurse -Force

@@ -1,7 +1,7 @@
 ﻿# =====================================================================
 #  Click by Chris Tools - Assistant TOUT FAIRE
 #  Plan    : @{ RestorePoint; Structure; Apps; Runtimes; Tweaks; Shortcuts } (booléens)
-#  Payload : @{ Roots; Links; Apps; Runtimes; Tweaks; Shortcuts; ShortcutDestination }
+#  Payload : @{ Roots; Links; Apps; Runtimes; Tweaks; Shortcuts; ShortcutDestination; ProfileName }
 # =====================================================================
 
 function Invoke-CbcRunAll {
@@ -19,6 +19,8 @@ function Invoke-CbcRunAll {
         Add-CbcResult 'TOUT FAIRE' 'SKIP' 'Aucune étape sélectionnée'
         return
     }
+    $profileName = [string]$Payload.ProfileName
+    if ($profileName) { Write-CbcLog ('Profil PC : {0}' -f $profileName) }
     $restoreOk = $false
     $n = $steps.Count
     $idx = 0

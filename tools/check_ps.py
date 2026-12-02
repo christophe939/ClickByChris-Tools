@@ -253,10 +253,15 @@ for extra in sorted(_engine_ids - fix_ids): errors.append(f"Invoke-CbcFix : rép
 _scripts = set(re.findall(r"^\s*'(\w+)'\s*\{", _fix_src.split("function Invoke-CbcFeatureScript", 1)[1].split("function Enable-CbcSshServer", 1)[0], re.M))
 for f in trouble.get("features", []):
     if f.get("script") and f["script"] not in _scripts: errors.append(f"troubleshoot.json : script « {f['script']} » absent de Invoke-CbcFeatureScript")
+rkeys = set()
 for g in runtimes.get("groups", []):
     need_key(g.get("icon"), "runtimes.json"); need_key(g.get("gradient"), "runtimes.json")
     for it in g["items"]:
         if not it.get("ids") and not it.get("feature"): errors.append(f"runtimes.json : {it['name']} sans ids ni feature")
+        k = it.get("key", "")
+        if not re.match(r"^[a-z0-9]+$", k): errors.append(f"runtimes.json : clé « key » manquante ou invalide pour {it['name']}")
+        elif k in rkeys: errors.append(f"runtimes.json : clé en double {k}")
+        rkeys.add(k)
 ACTIONS = {"registry": {"path", "name", "kind", "value"}, "service": {"name", "startup"}, "powerplan": {"scheme"},
            "command": {"file", "apply", "undo"}, "process": {"name"}, "appx": {"packages"}}
 prof = {p["key"] for p in tweaks.get("profiles", [])}
@@ -277,6 +282,24 @@ for t in tweaks.get("tweaks", []):
             if a["kind"] not in {"DWord", "String", "QWord", "ExpandString", "MultiString", "Binary"}: errors.append(f"tweaks.json/{t['id']} : type {a['kind']}")
         if a["type"] == "service" and a["startup"] not in {"Automatic", "Manual", "Disabled", "AutomaticDelayed"}:
             errors.append(f"tweaks.json/{t['id']} : démarrage {a['startup']}")
+# Profils PC : chaque élément doit exister dans les catalogues (sinon il serait ignoré sans bruit)
+profiles = load("profiles.json")
+pids = set()
+for p in profiles.get("profiles", []):
+    where = f"profiles.json/{p.get('id')}"
+    if not re.match(r"^[a-z0-9-]+$", p.get("id", "")): errors.append(f"{where} : id invalide")
+    if p.get("id") in pids: errors.append(f"{where} : id en double")
+    pids.add(p.get("id"))
+    if not p.get("name") or len(p["name"]) > 60: errors.append(f"{where} : nom manquant ou trop long")
+    if not p.get("description"): errors.append(f"{where} : description manquante")
+    if not p.get("icon") or not p.get("gradient"): errors.append(f"{where} : icône ou dégradé manquant")
+    need_key(p.get("icon"), where); need_key(p.get("gradient"), where)
+    for field, known in (("apps", ids), ("runtimes", rkeys), ("tweaks", tids)):
+        values = p.get(field, [])
+        if len(values) != len(set(values)): errors.append(f"{where} : doublon dans {field}")
+        for v in values:
+            if v not in known: errors.append(f"{where} : {field} inconnu « {v} »")
+    if not (p.get("apps") or p.get("runtimes") or p.get("tweaks")): errors.append(f"{where} : profil vide")
 roots = {r["key"] for r in structure.get("roots", [])}
 for l in structure.get("links", []):
     if l["root"] not in roots: errors.append(f"structure.json : racine inconnue {l['root']}")

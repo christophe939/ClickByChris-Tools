@@ -92,7 +92,7 @@ try {
         Demo           = [bool]$Demo
         UI             = @{}
         BrushCache     = @{}
-        PageNames      = @('Home', 'Info', 'Apps', 'Runtimes', 'Optimize', 'Drivers', 'Troubleshoot', 'Tools', 'Shortcuts', 'Contact', 'Logs')
+        PageNames      = @('Home', 'Info', 'Profiles', 'Apps', 'Runtimes', 'Optimize', 'Drivers', 'Troubleshoot', 'Tools', 'Shortcuts', 'Contact', 'Logs')
         ActionButtons  = @('BtnScan', 'BtnApps', 'BtnRuntimes', 'BtnOptimize', 'BtnStructure', 'BtnShortcuts', 'BtnRestore', 'BtnRunAll',
             'HomeRunAll', 'InfoRefresh', 'AppsInstall', 'AppsUninstall', 'AppsUpgradeAll', 'RuntimesInstall', 'OptApply', 'OptUndo', 'ToolsCreate', 'ShortCreate',
             'BtnReport', 'InfoReport')
