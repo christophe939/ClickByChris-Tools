@@ -671,7 +671,15 @@ function Register-CbcEvents {
     })
     $Global:Cbc.Window.Add_PreviewKeyDown({
         param($sender, $e)
-        if ($e.Key -eq [System.Windows.Input.Key]::Escape -and $Global:Cbc.UI.DialogOverlay.Visibility -eq 'Visible') {
+        # Guide de démarrage ouvert : Échap, flèches et Entrée le pilotent
+        if ($Global:Cbc.UI.TutorialOverlay.Visibility -eq 'Visible' -and (Invoke-CbcTutorialKey -Key $e.Key)) {
+            $e.Handled = $true
+        }
+        elseif ($e.Key -eq [System.Windows.Input.Key]::F1) {
+            Show-CbcTutorial -Step 0
+            $e.Handled = $true
+        }
+        elseif ($e.Key -eq [System.Windows.Input.Key]::Escape -and $Global:Cbc.UI.DialogOverlay.Visibility -eq 'Visible') {
             Hide-CbcDialog
             $e.Handled = $true
         }

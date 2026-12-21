@@ -60,6 +60,25 @@
                 <Border DockPanel.Dock="Top" Height="1" Background="#12FFFFFF" Margin="0,0,0,12"/>
 
                 <StackPanel DockPanel.Dock="Bottom" Margin="20,12,20,20">
+                    <!-- Mode Simple (pages du quotidien) ou Complet (tous les outils) : config\guide.json > simpleMode -->
+                    <Border x:Name="ModeSwitch" Background="#0AFFFFFF" BorderBrush="#17FFFFFF" BorderThickness="1" CornerRadius="18" Padding="3" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <RadioButton x:Name="ModeSimple" GroupName="UiMode" Style="{StaticResource Segment}" Margin="0" Padding="8,6" Content="Simple"
+                                         ToolTip="Mode Simple : seulement les pages utiles au quotidien"/>
+                            <RadioButton x:Name="ModeExpert" Grid.Column="1" GroupName="UiMode" Style="{StaticResource Segment}" Margin="0" Padding="8,6" Content="Complet"
+                                         ToolTip="Mode Complet : tous les outils, pour les techniciens et les curieux"/>
+                        </Grid>
+                    </Border>
+                    <Button x:Name="BtnTutorial" Style="{StaticResource LinkButton}" HorizontalAlignment="Center" Margin="0,2,0,12" ToolTip="Revoir le guide de démarrage (touche F1)">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Icon}" Tag="{StaticResource IcoHelp}" Width="14" Height="14"/>
+                            <TextBlock Text="Revoir le guide" Margin="6,0,0,0" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
                     <Border x:Name="DemoBadge" Visibility="Collapsed" Background="#26F59E0B" BorderBrush="#66F59E0B"
                             BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,12">
                         <DockPanel LastChildFill="True">
@@ -74,24 +93,24 @@
                 </StackPanel>
                 <Border DockPanel.Dock="Bottom" Height="1" Background="#12FFFFFF"/>
 
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="NavScroll" VerticalScrollBarVisibility="Auto">
                     <StackPanel x:Name="NavPanel">
-                        <RadioButton x:Name="NavHome" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHome}" Content="Accueil" IsChecked="True"/>
-                        <RadioButton x:Name="NavInfo" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoMonitor}" Content="Infos PC"/>
-                        <RadioButton x:Name="NavHardware" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoCpu}" Content="Mon matériel"/>
-                        <RadioButton x:Name="NavAdvice" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBulb}" Content="Conseils"/>
-                        <RadioButton x:Name="NavCarnet" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBook}" Content="Carnet d'entretien"/>
-                        <RadioButton x:Name="NavProfiles" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLayers}" Content="Profils PC"/>
-                        <RadioButton x:Name="NavApps" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoPackage}" Content="Applications"/>
-                        <RadioButton x:Name="NavRuntimes" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoShield}" Content="Compatibilité"/>
-                        <RadioButton x:Name="NavOptimize" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoZap}" Content="Optimisation"/>
-                        <RadioButton x:Name="NavDrivers" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoDrive}" Content="Drivers"/>
-                        <RadioButton x:Name="NavTroubleshoot" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLifebuoy}" Content="Dépannage"/>
-                        <RadioButton x:Name="NavCrash" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoActivity}" Content="Après une panne"/>
-                        <RadioButton x:Name="NavTools" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoToolbox}" Content="Outils"/>
-                        <RadioButton x:Name="NavShortcuts" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLink}" Content="Raccourcis"/>
-                        <RadioButton x:Name="NavContact" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHelp}" Content="Contact / Aide"/>
-                        <RadioButton x:Name="NavLogs" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoFile}" Content="Logs"/>
+                        <RadioButton x:Name="NavHome" GroupName="Nav" ToolTip="Que voulez-vous faire ? et le résumé du PC" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHome}" Content="Accueil" IsChecked="True"/>
+                        <RadioButton x:Name="NavInfo" GroupName="Nav" ToolTip="Le détail du PC : Windows, processeur, mémoire, disques…" Style="{StaticResource NavItem}" Tag="{StaticResource IcoMonitor}" Content="Infos PC"/>
+                        <RadioButton x:Name="NavHardware" GroupName="Nav" ToolTip="Bien régler le processeur, la carte graphique, la mémoire et l'écran" Style="{StaticResource NavItem}" Tag="{StaticResource IcoCpu}" Content="Mon matériel"/>
+                        <RadioButton x:Name="NavAdvice" GroupName="Nav" ToolTip="Le bilan du PC, avec un bouton pour corriger chaque point" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBulb}" Content="Conseils"/>
+                        <RadioButton x:Name="NavCarnet" GroupName="Nav" ToolTip="L'historique de ce qui a été fait sur ce PC" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBook}" Content="Carnet d'entretien"/>
+                        <RadioButton x:Name="NavProfiles" GroupName="Nav" ToolTip="Des sélections toutes prêtes selon l'usage (gamer, bureautique, famille…)" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLayers}" Content="Profils PC"/>
+                        <RadioButton x:Name="NavApps" GroupName="Nav" ToolTip="Installer ou mettre à jour des logiciels" Style="{StaticResource NavItem}" Tag="{StaticResource IcoPackage}" Content="Applications"/>
+                        <RadioButton x:Name="NavRuntimes" GroupName="Nav" ToolTip="Les composants dont certains jeux et logiciels ont besoin" Style="{StaticResource NavItem}" Tag="{StaticResource IcoShield}" Content="Compatibilité"/>
+                        <RadioButton x:Name="NavOptimize" GroupName="Nav" ToolTip="Alléger Windows et le rendre plus rapide (chaque réglage peut être annulé)" Style="{StaticResource NavItem}" Tag="{StaticResource IcoZap}" Content="Optimisation"/>
+                        <RadioButton x:Name="NavDrivers" GroupName="Nav" ToolTip="Les pilotes : les logiciels qui font marcher le matériel" Style="{StaticResource NavItem}" Tag="{StaticResource IcoDrive}" Content="Drivers"/>
+                        <RadioButton x:Name="NavTroubleshoot" GroupName="Nav" ToolTip="Réparer Internet, le son, l'imprimante, Windows Update… et se préparer aux pannes" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLifebuoy}" Content="Dépannage"/>
+                        <RadioButton x:Name="NavCrash" GroupName="Nav" ToolTip="Comprendre pourquoi le PC a planté, et que faire" Style="{StaticResource NavItem}" Tag="{StaticResource IcoActivity}" Content="Après une panne"/>
+                        <RadioButton x:Name="NavTools" GroupName="Nav" ToolTip="Les outils de Windows et de technicien" Style="{StaticResource NavItem}" Tag="{StaticResource IcoToolbox}" Content="Outils"/>
+                        <RadioButton x:Name="NavShortcuts" GroupName="Nav" ToolTip="Créer des raccourcis vers les outils de Windows" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLink}" Content="Raccourcis"/>
+                        <RadioButton x:Name="NavContact" GroupName="Nav" ToolTip="Écrire à Click by Chris, et ses réseaux" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHelp}" Content="Contact / Aide"/>
+                        <RadioButton x:Name="NavLogs" GroupName="Nav" ToolTip="Le détail technique de chaque opération" Style="{StaticResource NavItem}" Tag="{StaticResource IcoFile}" Content="Logs"/>
                     </StackPanel>
                 </ScrollViewer>
             </DockPanel>
@@ -124,7 +143,7 @@
             </Grid>
 
             <!-- Barre d'actions -->
-            <Border Grid.Row="1" Background="#D90C0C15" BorderBrush="#14FFFFFF" BorderThickness="0,1,0,0">
+            <Border x:Name="ActionBar" Grid.Row="1" Background="#D90C0C15" BorderBrush="#14FFFFFF" BorderThickness="0,1,0,0">
                 <Grid>
                     <ProgressBar x:Name="TaskProgress" Style="{StaticResource SlimProgress}" VerticalAlignment="Top" Height="3"
                                  Minimum="0" Maximum="100" Value="0" Visibility="Collapsed"/>
@@ -272,6 +291,39 @@
                     </StackPanel>
                 </Grid>
             </Border>
+        </Grid>
+
+        <!-- ================= GUIDE DE DÉMARRAGE (config\guide.json > tutorial) ================= -->
+        <Grid x:Name="TutorialOverlay" Grid.ColumnSpan="2" Visibility="Collapsed" Panel.ZIndex="110">
+            <!-- Bloque les clics sur l'interface pendant le guide -->
+            <Border Background="Transparent"/>
+            <Path x:Name="TutorialShade" Fill="#C2050508"/>
+            <Canvas x:Name="TutorialCanvas">
+                <Border x:Name="TutorialRing" BorderBrush="#A78BFA" BorderThickness="2" CornerRadius="14" IsHitTestVisible="False" Visibility="Collapsed">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#8B5CF6" BlurRadius="26" ShadowDepth="0" Opacity="0.85"/>
+                    </Border.Effect>
+                </Border>
+                <Border x:Name="TutorialBubble" Width="410" Background="#FF15151F" BorderBrush="#598B5CF6" BorderThickness="1" CornerRadius="16" Padding="24,20">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.6" Color="Black"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock x:Name="TutorialStep" DockPanel.Dock="Right" Margin="12,0,0,0" FontSize="12" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TutorialTitle" FontSize="18" FontWeight="Bold" TextWrapping="Wrap"/>
+                        </DockPanel>
+                        <TextBlock x:Name="TutorialText" Margin="0,10,0,0" FontSize="13.5" LineHeight="21" TextWrapping="Wrap" Foreground="#D4D4D8"/>
+                        <StackPanel x:Name="TutorialDots" Orientation="Horizontal" Margin="0,16,0,0"/>
+                        <DockPanel Margin="0,16,0,0" LastChildFill="False">
+                            <Button x:Name="TutorialSkip" DockPanel.Dock="Left" Style="{StaticResource LinkButton}" VerticalAlignment="Center"
+                                    Content="Passer le guide" ToolTip="Fermer le guide (touche Échap) : il reste disponible en bas du menu"/>
+                            <Button x:Name="TutorialNext" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Suivant"/>
+                            <Button x:Name="TutorialPrev" DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Précédent" Margin="0,0,10,0"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Canvas>
         </Grid>
     </Grid>
 </Window>

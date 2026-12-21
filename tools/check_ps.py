@@ -436,6 +436,37 @@ _crash_src = root / "src" / "Engine" / "Crash.ps1"
 if _crash_src.exists():
     for cat in sorted(set(re.findall(r"-Category '([a-z]+)'", _crash_src.read_text(encoding="utf-8-sig"))) - set(crash_cats)):
         errors.append(f"Crash.ps1 : catégorie « {cat} » absente de plantages.json")
+# Client autonome : « Que voulez-vous faire ? », guide de démarrage, mode Simple (config/guide.json)
+guide = load("guide.json")
+_main_src = (root / "ClickByChris.ps1").read_text(encoding="utf-8-sig") if (root / "ClickByChris.ps1").exists() else ""
+_m = re.search(r"PageNames\s*=\s*@\(([^)]*)\)", _main_src)
+_pages = set(re.findall(r"'([^']+)'", _m.group(1))) if _m else set()
+if not guide.get("quick"): errors.append("guide.json : liste « quick » vide")
+for i, q in enumerate(guide.get("quick", []), 1):
+    where = f"guide.json/quick/{i}"
+    for field in ("title", "text", "icon", "gradient", "page"):
+        if not q.get(field): errors.append(f"{where} : « {field} » manquant")
+    need_key(q.get("icon"), where); need_key(q.get("gradient"), where)
+    if _pages and q.get("page") not in _pages: errors.append(f"{where} : page inconnue « {q.get('page')} »")
+if not guide.get("tutorial"): errors.append("guide.json : liste « tutorial » vide")
+for i, t in enumerate(guide.get("tutorial", []), 1):
+    where = f"guide.json/tutorial/{i}"
+    for field in ("title", "text"):
+        if not t.get(field): errors.append(f"{where} : « {field} » manquant")
+    if t.get("target") and t["target"] not in names: errors.append(f"{where} : élément d'interface introuvable « {t['target']} »")
+    if t.get("page") and _pages and t["page"] not in _pages: errors.append(f"{where} : page inconnue « {t['page']} »")
+simple = guide.get("simpleMode", {})
+if simple.get("default") not in ("simple", "expert"): errors.append("guide.json : simpleMode.default doit valoir simple ou expert")
+for pg in simple.get("pages", []):
+    if _pages and pg not in _pages: errors.append(f"guide.json/simpleMode : page inconnue « {pg} »")
+for pg in ("Home", "Contact"):
+    if pg not in simple.get("pages", []): errors.append(f"guide.json/simpleMode : la page « {pg} » doit rester visible")
+for b in simple.get("actions", []):
+    if b not in names: errors.append(f"guide.json/simpleMode : bouton introuvable « {b} »")
+for t in guide.get("tutorial", []):
+    if t.get("target", "").startswith("Nav") and t["target"] not in ("NavScroll", "NavPanel") and t["target"][3:] not in simple.get("pages", []):
+        errors.append(f"guide.json/tutorial : « {t['target']} » est masqué en mode Simple")
+
 # Mon matériel : familles de cartes graphiques, sockets (config/materiel.json)
 hardware = load("materiel.json")
 for i, f in enumerate(hardware.get("gpuFamilies", []), 1):

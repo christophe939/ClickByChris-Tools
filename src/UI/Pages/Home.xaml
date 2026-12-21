@@ -13,8 +13,14 @@
             <TextBlock Text="Bienvenue sur Click by Chris Tools" Style="{StaticResource PageTitle}"/>
             <TextBlock Text="Votre assistant tout-en-un pour préparer, optimiser et dépanner un PC Windows" Style="{StaticResource PageSubtitle}"/>
 
+            <!-- Que voulez-vous faire ? : une carte par besoin (config\guide.json > quick) -->
+            <StackPanel x:Name="HomeQuick" Margin="0,26,0,0">
+                <TextBlock Text="Que voulez-vous faire ?" Style="{StaticResource SectionTitle}" FontSize="20"/>
+                <UniformGrid x:Name="HomeQuickGrid" Columns="4" Margin="0,14,-14,0"/>
+            </StackPanel>
+
             <!-- Résumé de mon PC : infos principales + bilan et conseils -->
-            <Border Margin="0,26,0,0" Background="{StaticResource CardBg}" BorderBrush="#408B5CF6" BorderThickness="1" CornerRadius="18" Padding="24,20">
+            <Border x:Name="HomeSummaryCard" Margin="0,8,0,0" Background="{StaticResource CardBg}" BorderBrush="#408B5CF6" BorderThickness="1" CornerRadius="18" Padding="24,20">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="5*"/>
@@ -82,8 +88,8 @@
                 </Grid>
             </Border>
 
-            <!-- Cartes modules -->
-            <UniformGrid Columns="5" Margin="0,22,-14,0">
+            <!-- Cartes modules (mode Complet) -->
+            <UniformGrid x:Name="HomeModules" Columns="5" Margin="0,22,-14,0">
                 <Button Style="{StaticResource CardButton}" Margin="0,0,14,0" Tag="Info" x:Name="HomeCardInfo">
                     <StackPanel>
                         <Border Width="48" Height="48" CornerRadius="12" Background="{StaticResource GradViolet}" HorizontalAlignment="Left">
@@ -146,8 +152,8 @@
                 </Button>
             </UniformGrid>
 
-            <!-- Étapes + Important -->
-            <Grid Margin="0,24,0,0">
+            <!-- Étapes + Important (mode Complet) -->
+            <Grid x:Name="HomeGuide" Margin="0,24,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="24"/>
@@ -204,8 +210,8 @@
                 </Border>
             </Grid>
 
-            <!-- Appel à l'action -->
-            <Border Margin="0,24,0,0" CornerRadius="16" BorderBrush="#2E8B5CF6" BorderThickness="1" Padding="32,30">
+            <!-- Appel à l'action (mode Complet) -->
+            <Border x:Name="HomeCta" Margin="0,24,0,0" CornerRadius="16" BorderBrush="#2E8B5CF6" BorderThickness="1" Padding="32,30">
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                         <GradientStop Color="#1F8B5CF6" Offset="0"/>

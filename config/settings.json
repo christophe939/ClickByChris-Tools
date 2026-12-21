@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Click by Chris Tools",
-    "version": "2.0.0-alpha.17",
+    "version": "2.0.0-alpha.18",
     "year": "2026"
   },
   "window": {
@@ -20,7 +20,10 @@
     "discord": { "label": "Serveur Discord ClickByChris", "url": "https://discord.gg/c4jUPmvc7p" },
     "instagram": { "label": "@ClickByChris60", "url": "https://www.instagram.com/clickbychris60/" },
     "snapchat": { "label": "@ClickByChris60", "url": "https://www.snapchat.com/add/clickbychris60" },
-    "tiktok": { "label": "@ClickByChris60", "url": "https://www.tiktok.com/@clickbychris60" }
+    "tiktok": { "label": "@ClickByChris60", "url": "https://www.tiktok.com/@clickbychris60" },
+    "youtube": { "label": "@ClickByChris60", "url": "https://www.youtube.com/@ClickByChris60" },
+    "facebook": { "label": "Click by Chris", "url": "https://www.facebook.com/profile.php?id=61596768887639" },
+    "site": { "label": "christophe939.github.io", "url": "https://christophe939.github.io" }
   },
   "support": {
     "relayUrl": "https://relais.clickbychris.workers.dev",

@@ -1,0 +1,50 @@
+{
+  "info": "Accueil pour les clients. quick : les cartes « Que voulez-vous faire ? » (page = page de l'outil qui s'ouvre). tutorial : le guide de démarrage, une bulle par étape (target = nom d'un élément de l'interface à entourer, vide = bulle au centre ; page = page affichée avant la bulle, vide = page actuelle). simpleMode : pages du menu et boutons de la barre d'actions gardés en mode Simple ; default = mode au premier lancement (simple ou expert).",
+  "quick": [
+    { "title": "Mon PC est lent", "text": "Le bilan du PC, et quoi corriger", "icon": "IcoBulb", "gradient": "GradViolet", "page": "Advice" },
+    { "title": "Réparer un problème", "text": "Internet, son, imprimante, mises à jour…", "icon": "IcoLifebuoy", "gradient": "GradBlue", "page": "Troubleshoot" },
+    { "title": "Mon PC a planté", "text": "Écran bleu, redémarrage tout seul…", "icon": "IcoActivity", "gradient": "GradRed", "page": "Crash" },
+    { "title": "Me protéger des pannes", "text": "Point de restauration, clé de secours", "icon": "IcoShield", "gradient": "GradGreen", "page": "Troubleshoot" },
+    { "title": "Installer des logiciels", "text": "Navigateur, lecteur vidéo, utilitaires…", "icon": "IcoPackage", "gradient": "GradTeal", "page": "Apps" },
+    { "title": "Bien régler mon matériel", "text": "Écran, carte graphique, mémoire, jeux", "icon": "IcoCpu", "gradient": "GradOrange", "page": "Hardware" },
+    { "title": "Alléger Windows", "text": "Moins de publicités et de programmes inutiles", "icon": "IcoZap", "gradient": "GradAmber", "page": "Optimize" },
+    { "title": "Demander de l'aide", "text": "Écrire à Click by Chris", "icon": "IcoChat", "gradient": "GradPink", "page": "Contact" }
+  ],
+  "tutorial": [
+    {
+      "title": "Bienvenue !",
+      "text": "Click by Chris Tools vous aide à entretenir, réparer et améliorer votre PC. Rien n'est modifié sans votre accord : chaque action se lance par un bouton, et les plus importantes demandent une confirmation. Ce guide prend une minute.",
+      "target": "", "page": "Home"
+    },
+    {
+      "title": "Que voulez-vous faire ?",
+      "text": "Commencez ici : cliquez sur ce qui vous amène (PC lent, problème à réparer, plantage…). L'outil vous emmène sur la bonne page, avec des explications simples.",
+      "target": "HomeQuick", "page": "Home"
+    },
+    {
+      "title": "Le résumé de votre PC",
+      "text": "Au démarrage, l'outil analyse le PC, sans rien modifier. Vous retrouvez ici ses infos principales et les conseils les plus importants, avec un bouton pour agir.",
+      "target": "HomeSummaryCard", "page": "Home"
+    },
+    {
+      "title": "Le menu",
+      "text": "Toutes les pages sont ici (passez la souris sur une page pour savoir à quoi elle sert). En bas du menu, choisissez le mode Simple (les pages du quotidien) ou Complet (tous les outils, pour les techniciens et les curieux).",
+      "target": "NavScroll", "page": ""
+    },
+    {
+      "title": "La barre d'actions",
+      "text": "Analyser à nouveau le PC, créer un point de restauration ou un rapport PC : c'est ici. Quand une action est en cours, sa progression s'affiche ici, et le bouton « Arrêter » l'interrompt à tout moment.",
+      "target": "ActionBar", "page": ""
+    },
+    {
+      "title": "Besoin d'aide ?",
+      "text": "La page Contact / Aide permet d'écrire à Click by Chris, avec un résumé du PC joint pour aller plus vite. Pour revoir ce guide : « Revoir le guide » en bas du menu, ou la touche F1.",
+      "target": "NavContact", "page": ""
+    }
+  ],
+  "simpleMode": {
+    "default": "simple",
+    "pages": ["Home", "Info", "Hardware", "Advice", "Apps", "Optimize", "Drivers", "Troubleshoot", "Crash", "Contact"],
+    "actions": ["BtnScan", "BtnRestore", "BtnReport"]
+  }
+}
