@@ -425,6 +425,42 @@
         </Setter>
     </Style>
 
+    <!-- Onglet « Click by Chris Tools » en haut du menu (logo et nom) : ouvre la page de bienvenue -->
+    <Style x:Key="BrandTab" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                        <Border x:Name="Bd" CornerRadius="14" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"/>
+                        <Border x:Name="Bar" Width="3" HorizontalAlignment="Left" Margin="-12,16,0,16" CornerRadius="0,3,3,0"
+                                Background="{StaticResource Accent}" Visibility="Collapsed"/>
+                        <ContentPresenter Margin="12,10" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#0AFFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#3D8B5CF6" Offset="0"/>
+                                        <GradientStop Color="#0D8B5CF6" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#4DA78BFA"/>
+                            <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Onglets en forme de carte (catégories SAFE / GAMING / AVANCÉ de la page Optimisation) -->
     <Style x:Key="TabCard" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>

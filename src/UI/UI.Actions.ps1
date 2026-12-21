@@ -93,6 +93,8 @@ function Show-CbcPage {
     if ($Name -eq 'Profiles') { Update-CbcProfilesActive }
     # Clés USB branchées (carte « Prêt en cas de panne »)
     if ($Name -eq 'Troubleshoot') { Update-CbcUsbList }
+    # Halo du logo de la page de bienvenue : seulement quand elle est affichée
+    if ($Name -eq 'Welcome') { Start-CbcWelcomeGlow } else { Stop-CbcWelcomeGlow }
     # Page « Après une panne » : première analyse à la première ouverture
     if ($Name -eq 'Crash' -and -not $Global:Cbc.CrashScanned) { Invoke-CbcCrashScan -Auto }
     if ($Name -eq 'Logs' -and $Global:Cbc.Logs.Count -gt 0) {
@@ -160,28 +162,35 @@ function New-CbcNote {
 # ---------------------------------------------------------------------
 function Invoke-CbcScan {
     Start-CbcTask -Title 'Analyse du PC' -Script $Global:CbcScripts.Scan -Arguments @{ Tweaks = @($Global:Cbc.Catalogs.Tweaks.tweaks) } -Silent -OnComplete {
-        $Global:Cbc.SystemInfo = $Global:CbcSync.Data.SystemInfo
-        $Global:Cbc.Health = $Global:CbcSync.Data.Health
-        if ($Global:Cbc.SystemInfo) { $Global:Cbc.IsLaptop = [bool]$Global:Cbc.SystemInfo.IsLaptop }
-        Update-CbcInfoCards
-        Update-CbcDriversDetection
-        # Réglages déjà en place + config conseillée PC fixe / portable (page Optimisation)
-        try { Receive-CbcTweakStates } catch { Write-CbcLog ('Optimisation intelligente : {0}' -f $_.Exception.Message) 'WARN' }
-        # Carnet d'entretien : dates notées par Windows
-        $Global:Cbc.WinCarnet = $Global:CbcSync.Data.WinCarnet
-        try { Update-CbcCarnetViews } catch { Write-CbcLog ("Carnet d'entretien : {0}" -f $_.Exception.Message) 'WARN' }
-        if (-not $Global:Cbc.LaptopDefaultsApplied) {
-            Set-CbcPcTypeDefaults
-            $Global:Cbc.LaptopDefaultsApplied = $true
-        }
-        # Résumé du PC et conseils (accueil et page Conseils)
-        try { Update-CbcAdvice } catch { Write-CbcLog ('Conseils : {0}' -f $_.Exception.Message) 'WARN' }
-        Show-CbcToast 'Informations PC récupérées'
-        # Premier lancement : accord pour les statistiques anonymes (si le relais est configuré)
-        try { Invoke-CbcSupportStartup } catch { Write-CbcLog ('Statistiques : {0}' -f $_.Exception.Message) 'WARN' }
-        # Page « Après une panne » ouverte pendant l'analyse : elle se lance maintenant
-        if ($Global:Cbc.CurrentPage -eq 'Crash' -and -not $Global:Cbc.CrashScanned) { Invoke-CbcCrashScan -Auto }
+        # Pendant l'animation de démarrage, les pages se remplissent juste après (l'animation reste fluide)
+        if (Test-CbcSplashRunning) { $Global:Cbc.Splash.Pending = $true }
+        else { Receive-CbcScan }
     }
+}
+
+# Résultats de l'analyse du PC : infos, pilotes, optimisation, carnet, conseils
+function Receive-CbcScan {
+    $Global:Cbc.SystemInfo = $Global:CbcSync.Data.SystemInfo
+    $Global:Cbc.Health = $Global:CbcSync.Data.Health
+    if ($Global:Cbc.SystemInfo) { $Global:Cbc.IsLaptop = [bool]$Global:Cbc.SystemInfo.IsLaptop }
+    Update-CbcInfoCards
+    Update-CbcDriversDetection
+    # Réglages déjà en place + config conseillée PC fixe / portable (page Optimisation)
+    try { Receive-CbcTweakStates } catch { Write-CbcLog ('Optimisation intelligente : {0}' -f $_.Exception.Message) 'WARN' }
+    # Carnet d'entretien : dates notées par Windows
+    $Global:Cbc.WinCarnet = $Global:CbcSync.Data.WinCarnet
+    try { Update-CbcCarnetViews } catch { Write-CbcLog ("Carnet d'entretien : {0}" -f $_.Exception.Message) 'WARN' }
+    if (-not $Global:Cbc.LaptopDefaultsApplied) {
+        Set-CbcPcTypeDefaults
+        $Global:Cbc.LaptopDefaultsApplied = $true
+    }
+    # Résumé du PC et conseils (accueil et page Conseils)
+    try { Update-CbcAdvice } catch { Write-CbcLog ('Conseils : {0}' -f $_.Exception.Message) 'WARN' }
+    Show-CbcToast 'Informations PC récupérées'
+    # Premier lancement : accord pour les statistiques anonymes (si le relais est configuré)
+    try { Invoke-CbcSupportStartup } catch { Write-CbcLog ('Statistiques : {0}' -f $_.Exception.Message) 'WARN' }
+    # Page « Après une panne » ouverte pendant l'analyse : elle se lance maintenant
+    if ($Global:Cbc.CurrentPage -eq 'Crash' -and -not $Global:Cbc.CrashScanned) { Invoke-CbcCrashScan -Auto }
 }
 
 function Invoke-CbcInstallApps {
@@ -671,8 +680,13 @@ function Register-CbcEvents {
     })
     $Global:Cbc.Window.Add_PreviewKeyDown({
         param($sender, $e)
+        # Animation de démarrage : n'importe quelle touche la passe
+        if (Test-CbcSplashRunning) {
+            Stop-CbcSplash
+            $e.Handled = $true
+        }
         # Guide de démarrage ouvert : Échap, flèches et Entrée le pilotent
-        if ($Global:Cbc.UI.TutorialOverlay.Visibility -eq 'Visible' -and (Invoke-CbcTutorialKey -Key $e.Key)) {
+        elseif ($Global:Cbc.UI.TutorialOverlay.Visibility -eq 'Visible' -and (Invoke-CbcTutorialKey -Key $e.Key)) {
             $e.Handled = $true
         }
         elseif ($e.Key -eq [System.Windows.Input.Key]::F1) {

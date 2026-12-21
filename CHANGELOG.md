@@ -1,5 +1,28 @@
 # Journal des versions
 
+## [2.0.0-alpha.19] — 2026-12-21
+
+### Nouveau : l'animation de démarrage « La fusion » et l'onglet Click by Chris Tools
+- **Animation de démarrage** (environ 5 secondes) :
+  1. **Le yin et le yang** : la lumière jaune et la lumière bleue du logo tournent l'une autour de l'autre en spirale, avec leurs traînées, et dessinent les deux cercles du logo.
+  2. **La fusion** : elles se percutent au centre, avec un éclair, un trait de lumière, une onde de choc et des étincelles.
+  3. **Le logo** : les deux C sortent de l'éclair en tournoyant et se verrouillent, puis le « BY » apparaît, avec un halo.
+  4. **Le nom** « Click by Chris Tools », avec « Entretenir · Réparer · Améliorer ».
+  5. **Le passage à l'outil** : la lumière s'ouvre et le logo vole jusqu'à sa place sur la page de bienvenue, puis les textes apparaissent un par un.
+- L'animation est **dessinée en direct par l'outil, pas en vidéo** : elle est nette sur tous les écrans, 4K compris, et le téléchargement reste léger. Le logo est découpé en calques dans `assets/splash`.
+- Un **clic** ou une **touche** passe l'animation. L'**analyse du PC** tourne pendant l'animation, et ses résultats s'affichent juste après, pour que l'animation reste fluide. Sans accélération graphique, le flou et les halos sont retirés pour la même raison.
+- L'animation ne s'affiche pas quand les **animations de Windows sont désactivées** (accessibilité). Pour la couper, mettez `"splash": false` dans `config/settings.json` > `window`.
+- **Onglet « Click by Chris Tools »** : le logo et le nom en haut du menu deviennent un onglet, qui s'ouvre au lancement. La page de bienvenue affiche :
+  - « Bienvenue sur Click by Chris Tools » et « Parcourez l'outil pour entretenir, réparer et améliorer votre PC, en toute simplicité » ;
+  - « Cliquez sur Accueil pour commencer vos dépannages ou vos optimisations » ;
+  - les boutons **Commencer**, qui mène à l'accueil, et **Revoir le guide** ;
+  - le résultat de l'analyse du PC, par exemple « PC analysé : 3 conseils à voir », avec un lien vers les conseils.
+- Le guide de démarrage et la question des statistiques anonymes attendent la fin de l'animation. La première bulle du guide s'affiche sur la page de bienvenue.
+
+### Technique
+- Nouveaux fichiers : `src/UI/UI.Splash.ps1`, `src/UI/Pages/Welcome.xaml`, et le logo découpé en calques dans `assets/splash` (cercle jaune, cercle bleu, les deux C, « BY », logo complet).
+- `tools/check_xaml.py` connaît les transformations WPF (rotation, échelle, déplacement) et les `Run`.
+
 ## [2.0.0-alpha.18] — 2026-12-21
 
 ### Nouveau : un outil clair pour un client autonome
