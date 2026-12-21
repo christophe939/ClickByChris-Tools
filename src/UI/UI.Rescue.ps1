@@ -192,6 +192,7 @@ function New-CbcReadyRow {
     if ([string]$Item.Label) {
         $icon = 'IcoShield'
         if ([string]$Item.Url) { $icon = 'IcoExternal' }
+        elseif ([string](Get-CbcProp $Item 'Page' '')) { $icon = 'IcoArrowRight' }
         $btn = New-CbcButton -Text ([string]$Item.Label) -Style 'PillButton' -Icon $icon -IconSize 13
         $btn.Tag = $Item
         $btn.VerticalAlignment = 'Center'
@@ -199,10 +200,12 @@ function New-CbcReadyRow {
         [System.Windows.Controls.Grid]::SetColumn($btn, 2)
         $btn.Add_Click({
                 $it = $this.Tag
+                $target = [string](Get-CbcProp $it 'Page' '')
                 if ([string]$it.Url) { Open-CbcUrl ([string]$it.Url) }
+                elseif ($target) { Show-CbcPage $target }
                 else { Invoke-CbcReadyItems -Ids @($it.Ids) }
             })
-        if (-not [string]$Item.Url) { [void]$Global:Cbc.DynamicButtons['Ready'].Add($btn) }
+        if (@($Item.Ids).Count -gt 0) { [void]$Global:Cbc.DynamicButtons['Ready'].Add($btn) }
         [void]$grid.Children.Add($btn)
     }
     $border.Child = $grid

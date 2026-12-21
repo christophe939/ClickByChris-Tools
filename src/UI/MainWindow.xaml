@@ -78,6 +78,7 @@
                     <StackPanel x:Name="NavPanel">
                         <RadioButton x:Name="NavHome" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHome}" Content="Accueil" IsChecked="True"/>
                         <RadioButton x:Name="NavInfo" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoMonitor}" Content="Infos PC"/>
+                        <RadioButton x:Name="NavHardware" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoCpu}" Content="Mon matériel"/>
                         <RadioButton x:Name="NavAdvice" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBulb}" Content="Conseils"/>
                         <RadioButton x:Name="NavCarnet" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoBook}" Content="Carnet d'entretien"/>
                         <RadioButton x:Name="NavProfiles" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLayers}" Content="Profils PC"/>
@@ -106,6 +107,7 @@
             <Grid x:Name="PagesHost" Grid.Row="0">
                 <!--PAGE:Home-->
                 <!--PAGE:Info-->
+                <!--PAGE:Hardware-->
                 <!--PAGE:Advice-->
                 <!--PAGE:Carnet-->
                 <!--PAGE:Profiles-->

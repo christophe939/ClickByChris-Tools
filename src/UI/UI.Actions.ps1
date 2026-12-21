@@ -580,6 +580,7 @@ function Register-CbcEvents {
     # Conseils et résumé du PC
     $ui.AdviceRefresh.Add_Click({ Invoke-CbcScan })
     $ui.CrashRefresh.Add_Click({ Invoke-CbcCrashScan })
+    $ui.HardwareRefresh.Add_Click({ Invoke-CbcScan })
     $ui.CrashCopy.Add_Click({ Copy-CbcCrashSummary })
     $ui.AdviceCopy.Add_Click({ Copy-CbcPcSummary })
     $ui.AdviceReport.Add_Click({ Invoke-CbcHtmlReport })

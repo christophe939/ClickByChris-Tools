@@ -362,7 +362,7 @@ for p in profiles.get("profiles", []):
 conseils = load("conseils.json")
 levels = {"urgent", "conseil", "info", "unknown", "ok"}
 placeholders = {"letter", "free", "size", "pct", "name", "names", "profiles", "date", "days", "os", "version", "state", "count", "ram", "gpu",
-                "plan", "config", "total", "done", "todo", "when"}
+                "plan", "config", "total", "done", "todo", "when", "hz", "max"}
 advice_fix_ids = {f.get("id") for f in trouble.get("fixes", [])}
 main_src = (root / "ClickByChris.ps1").read_text(encoding="utf-8-sig") if (root / "ClickByChris.ps1").exists() else ""
 m_pages = re.search(r"PageNames\s*=\s*@\(([^)]*)\)", main_src)
@@ -436,6 +436,20 @@ _crash_src = root / "src" / "Engine" / "Crash.ps1"
 if _crash_src.exists():
     for cat in sorted(set(re.findall(r"-Category '([a-z]+)'", _crash_src.read_text(encoding="utf-8-sig"))) - set(crash_cats)):
         errors.append(f"Crash.ps1 : catégorie « {cat} » absente de plantages.json")
+# Mon matériel : familles de cartes graphiques, sockets (config/materiel.json)
+hardware = load("materiel.json")
+for i, f in enumerate(hardware.get("gpuFamilies", []), 1):
+    where = f"materiel.json/gpuFamilies/{i}"
+    try: re.compile(f.get("match", ""))
+    except re.error as e: errors.append(f"{where} : expression invalide ({e})")
+    if not f.get("match") or not f.get("label") or not f.get("features"): errors.append(f"{where} : match, label et features obligatoires")
+for i, sk in enumerate(hardware.get("sockets", []), 1):
+    where = f"materiel.json/sockets/{i}"
+    try: re.compile(sk.get("match", ""))
+    except re.error as e: errors.append(f"{where} : expression invalide ({e})")
+    if not sk.get("text"): errors.append(f"{where} : « text » manquant")
+if not hardware.get("upgrade"): errors.append("materiel.json : texte « upgrade » manquant")
+if not all(isinstance(x, str) and x for x in hardware.get("checklist", [])): errors.append("materiel.json : « checklist » doit être une liste de textes")
 roots = {r["key"] for r in structure.get("roots", [])}
 for l in structure.get("links", []):
     if l["root"] not in roots: errors.append(f"structure.json : racine inconnue {l['root']}")

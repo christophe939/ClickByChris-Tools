@@ -1,5 +1,20 @@
 # Journal des versions
 
+## [2.0.0-alpha.17] — 2026-12-21
+
+### Nouveau
+- **Page « Mon matériel »** (après Infos PC) : conseils selon le modèle du processeur, de la carte graphique, de la mémoire et de l'écran, et ce qui est compatible pour améliorer le PC. L'outil explique et vérifie : il ne fait jamais d'overclocking ni d'undervolt à votre place.
+  - **Vérifications** : écran principal branché sur la carte mère alors que le PC a une carte graphique (erreur très courante), fréquence réglée de chaque écran par rapport à son maximum, mémoire en double canal (et barrettes mal placées), vitesse de la mémoire (profil XMP ou EXPO), pilote graphique, planification GPU accélérée (nécessaire à la génération d'images DLSS des RTX 40 et 50), Resizable BAR (NVIDIA RTX, lu avec nvidia-smi), fréquence variable de Windows, mode Jeu, plan d'alimentation, intégrité de la mémoire (avec ce qu'elle protège : laissée activée sauf PC réservé au jeu). Bouton vers le bon réglage de Windows.
+  - **Processeur** : débloqué ou non, carte mère et chipset, ce qu'on peut régler, températures, mise à jour du BIOS conseillée pour les Intel de 13e et 14e génération, processeurs compatibles avec le socket.
+  - **Carte graphique** : mémoire vidéo réelle (au-delà de 4 Go), pilote, température (NVIDIA), ce que sait faire la carte (DLSS, génération d'images, FSR, XeSS, Reflex, Anti-Lag, Smart Access Memory…), limite d'images par seconde conseillée selon l'écran.
+  - **Mémoire** : chaque barrette (taille, vitesse réelle et prévue d'après sa référence, marque, emplacement), emplacements libres et barrette compatible à ajouter. Mémoire soudée (LPDDR) reconnue. Pas de conseil XMP sur PC portable ni sur les cartes mères Intel qui bloquent la vitesse de la mémoire (H410, B460, H510, H610…).
+  - **Écran** : définition et fréquence réglées, maximum possible, modèle.
+  - **Améliorer ce PC** : par quoi commencer sur ce PC (SSD si Windows est sur un disque dur, 16 Go de mémoire), ce qu'il faut vérifier avant d'acheter une pièce (mémoire, SSD, carte graphique, processeur), et demande de conseil à Click by Chris avec les infos du PC jointes.
+- Nouveaux conseils : écran branché sur la carte mère, écran réglé sous sa fréquence maximale, mémoire en simple canal, barrettes sur le même canal, mémoire plus lente que prévu (XMP/EXPO).
+
+### Technique
+- Nouveaux fichiers : `src/Engine/Hardware.ps1` (relevé pendant l'analyse du PC, fréquences réelles des écrans via l'API Windows EnumDisplaySettings), `src/UI/UI.Hardware.ps1`, `src/UI/Pages/Hardware.xaml`, `config/materiel.json` (familles de cartes graphiques, sockets), vérifié par `tools/check_ps.py`.
+
 ## [2.0.0-alpha.16] — 2026-12-21
 
 ### Nouveau

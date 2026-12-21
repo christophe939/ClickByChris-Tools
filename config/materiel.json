@@ -1,0 +1,131 @@
+{
+  "info": "Mon matériel : conseils et compatibilités selon le modèle détecté (lecture seule, rien n'est modifié par l'outil). gpuFamilies : familles de cartes graphiques (match = expression régulière sur le nom), ce qu'elles savent faire et un conseil ; sockets : processeurs compatibles avec la carte mère (match = expression régulière sur le socket donné par Windows) ; upgrade : texte de la carte « Améliorer ce PC ».",
+  "gpuFamilies": [
+    {
+      "match": "RTX\\s*50\\d\\d",
+      "label": "GeForce RTX série 50",
+      "features": [
+        "DLSS : plus d'images par seconde en gardant une image nette",
+        "Génération d'images DLSS, jusqu'à plusieurs images générées (la planification GPU doit être activée)",
+        "NVIDIA Reflex : moins de latence dans les jeux compétitifs"
+      ],
+      "tip": "Dans les jeux compatibles : DLSS en mode Qualité, puis la génération d'images si l'écran a une fréquence élevée."
+    },
+    {
+      "match": "RTX\\s*40\\d\\d",
+      "label": "GeForce RTX série 40",
+      "features": [
+        "DLSS : plus d'images par seconde en gardant une image nette",
+        "Génération d'images DLSS (la planification GPU doit être activée)",
+        "NVIDIA Reflex : moins de latence dans les jeux compétitifs"
+      ],
+      "tip": "Dans les jeux compatibles : DLSS en mode Qualité, puis la génération d'images si l'écran a une fréquence élevée."
+    },
+    {
+      "match": "RTX\\s*(20|30)\\d\\d",
+      "label": "GeForce RTX série 20 ou 30",
+      "features": [
+        "DLSS : plus d'images par seconde en gardant une image nette",
+        "Pas de génération d'images NVIDIA, mais celle de FSR fonctionne dans les jeux compatibles",
+        "NVIDIA Reflex : moins de latence dans les jeux compétitifs"
+      ],
+      "tip": "Dans les jeux compatibles : DLSS en mode Qualité ou Équilibré."
+    },
+    {
+      "match": "GTX\\s*(9|10|16)\\d\\d",
+      "label": "GeForce GTX",
+      "features": [
+        "Pas de DLSS : utilisez FSR ou XeSS dans les jeux",
+        "NVIDIA Reflex : moins de latence dans les jeux compétitifs"
+      ],
+      "tip": "Carte qui commence à dater : FSR en mode Qualité ou Équilibré, et les ombres et le brouillard en moyen."
+    },
+    {
+      "match": "RX\\s*9\\d\\d\\d",
+      "label": "Radeon RX série 9000",
+      "features": [
+        "FSR 4 dans les jeux compatibles",
+        "AMD Fluid Motion Frames : génération d'images dans le pilote, même dans des jeux sans FSR",
+        "Radeon Anti-Lag : moins de latence",
+        "Smart Access Memory (Resizable BAR) : à activer dans le BIOS"
+      ],
+      "tip": "Dans les jeux compatibles : FSR en mode Qualité ; Fluid Motion Frames dans AMD Software pour les autres."
+    },
+    {
+      "match": "RX\\s*[67]\\d\\d\\d",
+      "label": "Radeon RX série 6000 ou 7000",
+      "features": [
+        "FSR dans les jeux compatibles",
+        "AMD Fluid Motion Frames : génération d'images dans le pilote",
+        "Radeon Anti-Lag : moins de latence",
+        "Smart Access Memory (Resizable BAR) : à activer dans le BIOS"
+      ],
+      "tip": "Dans les jeux compatibles : FSR en mode Qualité ; Fluid Motion Frames dans AMD Software pour les autres."
+    },
+    {
+      "match": "RX\\s*(5\\d{2,3}|Vega\\s*(56|64))\\b",
+      "label": "Radeon RX ancienne génération",
+      "features": [
+        "FSR dans les jeux compatibles",
+        "Radeon Anti-Lag : moins de latence"
+      ],
+      "tip": "Carte qui commence à dater : FSR en mode Qualité ou Équilibré, et les réglages les plus lourds en moyen."
+    },
+    {
+      "match": "Arc(\\(TM\\))?\\s*(A\\d{3}M?|B[5-9]\\d\\d)\\b",
+      "label": "Intel Arc",
+      "features": [
+        "XeSS : plus d'images par seconde (meilleur sur les cartes Arc)",
+        "Resizable BAR indispensable : sans lui, les cartes Arc perdent beaucoup de performances"
+      ],
+      "tip": "Vérifiez que Resizable BAR est activé dans le BIOS, et gardez le pilote Intel à jour."
+    },
+    {
+      "match": "UHD|Iris|HD Graphics|Radeon\\(TM\\) Graphics|Radeon Graphics|Vega \\d+ Graphics|Radeon(\\(TM\\))? \\d{3,4}[MS]\\b|Intel\\(R\\) Graphics|Arc(\\(TM\\))? Graphics|Arc(\\(TM\\))? (\\d{3}V|B3\\d\\d)\\b",
+      "label": "Puce graphique intégrée au processeur",
+      "features": [
+        "Faite pour la bureautique, la vidéo et les jeux légers",
+        "FSR ou XeSS en mode Performance pour jouer",
+        "Deux barrettes de mémoire (double canal) : beaucoup plus d'images par seconde"
+      ],
+      "tip": "La puce graphique utilise la mémoire du PC : deux barrettes identiques et 16 Go font une grosse différence."
+    }
+  ],
+  "sockets": [
+    {
+      "match": "1151",
+      "text": "Socket Intel LGA1151 : processeurs Core de 6e à 9e génération, selon la carte mère (8e et 9e génération : cartes mères série 300 seulement)."
+    },
+    {
+      "match": "1200",
+      "text": "Socket Intel LGA1200 : processeurs Core de 10e et 11e génération (11e génération : cartes mères série 500, ou Z490 et H470 avec un BIOS à jour)."
+    },
+    {
+      "match": "1700",
+      "text": "Socket Intel LGA1700 : processeurs Core de 12e, 13e et 14e génération (avec un BIOS à jour)."
+    },
+    {
+      "match": "1851",
+      "text": "Socket Intel LGA1851 : processeurs Core Ultra de série 200."
+    },
+    {
+      "match": "^AM4",
+      "text": "Socket AMD AM4 : Ryzen de 1000 à 5000 selon la carte mère (BIOS à jour). Les Ryzen 5000 X3D (5700X3D, 5800X3D) sont les plus rapides en jeu sur cette plateforme."
+    },
+    {
+      "match": "^AM5",
+      "text": "Socket AMD AM5 : Ryzen 7000, 8000 et 9000 (BIOS à jour) ; AMD prévoit de garder ce socket plusieurs années."
+    },
+    {
+      "match": "^(FP|FT|BGA|FCBGA|U3E|SOC)",
+      "text": "Processeur soudé à la carte mère (PC portable ou mini-PC) : il ne se remplace pas."
+    }
+  ],
+  "upgrade": "Vous voulez améliorer ce PC : mémoire, SSD, carte graphique, processeur, refroidissement ? Click by Chris vérifie ce qui est compatible, conseille la pièce au meilleur rapport qualité-prix et l'installe (à domicile dans l'Oise, ou à distance pour les conseils).",
+  "checklist": [
+    "Mémoire : même type (DDR4 ou DDR5), même format (barrette de PC fixe ou de PC portable) et idéalement même vitesse et même taille que les barrettes en place.",
+    "SSD : un emplacement M.2 libre (NVMe ou SATA, selon la fiche de la carte mère), sinon un SSD SATA de 2,5 pouces.",
+    "Carte graphique : la puissance de l'alimentation (le fabricant de la carte indique le minimum), la longueur de la carte par rapport au boîtier et les câbles d'alimentation PCIe.",
+    "Processeur : le même socket que la carte mère et un BIOS à jour qui le reconnaît, avant de démonter l'ancien."
+  ]
+}

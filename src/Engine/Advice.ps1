@@ -284,6 +284,34 @@ function Get-CbcAdvice {
         else { Add-CbcAdviceItem $list $Catalog 'devices-ok' }
     }
 
+    # ---------- Écran et mémoire qui brident le matériel (page « Mon matériel ») ----------
+    $hw = $null
+    if ($hasHealth) { $hw = Get-CbcProp $Health 'Hardware' $null }
+    if ($hw) {
+        $dedicatedHw = @($hw.Gpus | Where-Object { -not $_.Integrated })
+        if (-not [bool](Get-CbcProp $Info 'IsLaptop' $false) -and $dedicatedHw.Count -gt 0) {
+            foreach ($d in @($hw.Displays | Where-Object { $_.Primary })) {
+                $on = @($hw.Gpus | Where-Object { [string]$_.Name -eq [string]$d.Adapter }) | Select-Object -First 1
+                if ($on -and [bool]$on.Integrated) { Add-CbcAdviceItem $list $Catalog 'screen-on-board' @{ gpu = [string]$dedicatedHw[0].Name } }
+            }
+        }
+        foreach ($d in @($hw.Displays)) {
+            if ([int]$d.MaxHz -ge [int]$d.Hz + 10 -and [int]$d.MaxHz -ge 75) {
+                Add-CbcAdviceItem $list $Catalog 'screen-hz-low' @{ hz = $d.Hz; max = $d.MaxHz }
+                break
+            }
+        }
+        $ramHw = $hw.Ram
+        $stickCount = @($ramHw.Sticks).Count
+        if ([bool]$ramHw.Soldered) { $stickCount = 0 }
+        if ($stickCount -eq 1 -and [int]$ramHw.Slots -ge 2) { Add-CbcAdviceItem $list $Catalog 'ram-single' @{ ram = ('{0} Go' -f @($ramHw.Sticks)[0].SizeGB) } }
+        elseif ([bool]$ramHw.SameChannel) { Add-CbcAdviceItem $list $Catalog 'ram-same-channel' @{ count = $stickCount } }
+        $laptopHw = [bool](Get-CbcProp $Info 'IsLaptop' $false)
+        if (-not $laptopHw -and -not [bool]$ramHw.Soldered -and [int]$ramHw.Configured -gt 0 -and [int]$ramHw.Rated -gt [int]$ramHw.Configured + 100 -and -not (Test-CbcRamLocked -Cpu $hw.Cpu -Board $hw.Board)) {
+            Add-CbcAdviceItem $list $Catalog 'ram-xmp' @{ hz = $ramHw.Configured; max = $ramHw.Rated }
+        }
+    }
+
     # ---------- Alimentation et optimisations ----------
     if ($hasHealth) {
         $power = Get-CbcProp $Health 'PowerScheme' $null
