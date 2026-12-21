@@ -1,5 +1,23 @@
 # Journal des versions
 
+## [2.0.0-alpha.20] — 2026-12-21
+
+### Corrigé : l'animation de démarrage ne se lançait pas
+- Sur les PC où les **effets d'animation de Windows** sont désactivés (Paramètres > Accessibilité > Effets visuels, ou réglage « meilleures performances »), l'outil sautait l'animation sans rien dire. Elle se lance maintenant dans tous les cas. Pour la couper, mettez `"splash": false` dans `config/settings.json` > `window`.
+- Le **journal** (page Logs) dit maintenant si l'animation s'est lancée (« Animation de démarrage lancée… »), pourquoi elle est coupée, ou à quelle étape elle a échoué, avec la ligne du code.
+
+### Nouveau : l'animation « Le yin et le yang », avec un bruitage
+- **Le yin et le yang de lumière** : un vrai yin-yang jaune et bleu (les couleurs du logo) apparaît flou, tourne de plus en plus vite pendant que les deux lumières du logo tournent autour en spirale, puis il se concentre en un point.
+- **L'impact** : éclair, trait de lumière, onde de choc et étincelles.
+- **La mise au point** : les deux C du logo sortent de l'éclair, flous et tournoyants, et deviennent nets comme un objectif d'appareil photo qui fait le point. Les deux cercles se dessinent en tournant, du flou au net, puis le « BY » apparaît et un **reflet de lumière** traverse le logo.
+- **Le nom** « Click by Chris Tools » passe du flou au net, puis la lumière s'ouvre et le logo rejoint sa place sur la page de bienvenue. De la **poussière de lumière** dérive pendant toute l'animation.
+- **Bruitage de démarrage** (`assets/splash/demarrage.wav`, créé pour l'outil) : une montée qui tourne avec les lumières, un gros impact grave au moment de l'éclair, un tintement pour le « BY », un scintillement sur le reflet, puis un souffle pendant le passage à l'outil. Il est calé sur l'image.
+- **Page de bienvenue** : lien **Revoir l'animation** et interrupteur **Son au démarrage** (le choix est gardé, même après une mise à jour). Le son peut aussi être coupé par défaut avec `"splashSound": false` dans `config/settings.json` > `window`.
+- L'animation dure environ 5,5 secondes ; un clic ou une touche la passe et coupe le son.
+
+### Technique
+- `src/UI/UI.Splash.ps1` : courbes de vitesse identiques à l'aperçu (`KeySpline`), yin-yang dessiné en formes vectorielles, reflet limité au dessin du logo (masque d'opacité), son joué avec `System.Media.SoundPlayer` (chargé avant l'affichage, lancé juste avant l'image).
+
 ## [2.0.0-alpha.19] — 2026-12-21
 
 ### Nouveau : l'animation de démarrage « La fusion » et l'onglet Click by Chris Tools

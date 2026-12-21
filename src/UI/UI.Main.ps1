@@ -257,7 +257,7 @@ function Start-CbcApplication {
 
     $window.Add_ContentRendered({
         Hide-CbcConsole
-        # Animation de démarrage « La fusion », puis l'onglet Click by Chris Tools
+        # Animation de démarrage « Le yin et le yang » (avec son bruitage), puis l'onglet Click by Chris Tools
         Start-CbcSplash
         # L'analyse du PC tourne pendant l'animation ; ses résultats s'affichent à la fin
         Invoke-CbcScan
