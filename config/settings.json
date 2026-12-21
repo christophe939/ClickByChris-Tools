@@ -15,141 +15,38 @@
     "author": "ClickByChris",
     "role": "Développeur & créateur de Click by Chris Tools",
     "bio": "Passionné par l'optimisation Windows et l'automatisation, j'ai créé cet outil pour simplifier la préparation et le dépannage des PC Windows. Click by Chris, c'est aussi un service de dépannage à domicile dans l'Oise (60) et à distance partout en France, avec réponse rapide garantie.",
-    "github": {
-      "label": "github.com/christophe939",
-      "url": "https://github.com/christophe939/ClickByChris-Tools"
-    },
-    "email": {
-      "label": "chris.clickby@gmail.com",
-      "url": "mailto:chris.clickby@gmail.com"
-    },
-    "discord": {
-      "label": "Serveur Discord ClickByChris",
-      "url": "https://discord.gg/c4jUPmvc7p"
-    },
-    "instagram": {
-      "label": "@ClickByChris60",
-      "url": "https://www.instagram.com/clickbychris60/"
-    },
-    "snapchat": {
-      "label": "@ClickByChris60",
-      "url": "https://www.snapchat.com/add/clickbychris60"
-    },
-    "tiktok": {
-      "label": "@ClickByChris60",
-      "url": "https://www.tiktok.com/@clickbychris60"
-    },
-    "youtube": {
-      "label": "@ClickByChris60",
-      "url": "https://www.youtube.com/@ClickByChris60"
-    },
-    "facebook": {
-      "label": "Click by Chris",
-      "url": "https://www.facebook.com/profile.php?id=61596768887639"
-    },
-    "site": {
-      "label": "christophe939.github.io",
-      "url": "https://christophe939.github.io"
-    }
+    "github": { "label": "github.com/christophe939", "url": "https://github.com/christophe939/ClickByChris-Tools" },
+    "email": { "label": "chris.clickby@gmail.com", "url": "mailto:chris.clickby@gmail.com" },
+    "discord": { "label": "Serveur Discord ClickByChris", "url": "https://discord.gg/c4jUPmvc7p" },
+    "instagram": { "label": "@ClickByChris60", "url": "https://www.instagram.com/clickbychris60/" },
+    "snapchat": { "label": "@ClickByChris60", "url": "https://www.snapchat.com/add/clickbychris60" },
+    "tiktok": { "label": "@ClickByChris60", "url": "https://www.tiktok.com/@clickbychris60" },
+    "youtube": { "label": "@ClickByChris60", "url": "https://www.youtube.com/@ClickByChris60" },
+    "facebook": { "label": "Click by Chris", "url": "https://www.facebook.com/profile.php?id=61596768887639" },
+    "site": { "label": "christophe939.github.io", "url": "https://christophe939.github.io" }
   },
   "support": {
     "relayUrl": "https://relais.clickbychris.workers.dev",
-    "ticketCategories": [
-      "PC lent",
-      "Virus ou publicités",
-      "Windows ou mises à jour",
-      "Logiciels",
-      "Matériel (écran, clavier, batterie…)",
-      "Internet ou Wi-Fi",
-      "Autre"
-    ]
+    "ticketCategories": ["PC lent", "Virus ou publicités", "Windows ou mises à jour", "Logiciels", "Matériel (écran, clavier, batterie…)", "Internet ou Wi-Fi", "Autre"]
   },
   "resources": [
-    {
-      "title": "Documentation",
-      "description": "Guide d'utilisation de l'outil",
-      "url": "https://github.com/christophe939/ClickByChris-Tools#readme",
-      "icon": "IcoBook"
-    },
-    {
-      "title": "Signaler un bug",
-      "description": "Un bug dans l'outil ? Ouvrez une issue sur GitHub",
-      "url": "https://github.com/christophe939/ClickByChris-Tools/issues",
-      "icon": "IcoHelp"
-    },
-    {
-      "title": "Code source",
-      "description": "Le projet complet sur GitHub",
-      "url": "https://github.com/christophe939/ClickByChris-Tools",
-      "icon": "IcoCode"
-    },
-    {
-      "title": "Crédits : WinUtil",
-      "description": "Catalogue d'applications et réparations repris de Chris Titus Tech (licence MIT)",
-      "url": "https://github.com/ChrisTitusTech/winutil",
-      "icon": "IcoSparkle"
-    }
+    { "title": "Documentation", "description": "Guide d'utilisation de l'outil", "url": "https://github.com/christophe939/ClickByChris-Tools#readme", "icon": "IcoBook" },
+    { "title": "Signaler un bug", "description": "Un bug dans l'outil ? Ouvrez une issue sur GitHub", "url": "https://github.com/christophe939/ClickByChris-Tools/issues", "icon": "IcoHelp" },
+    { "title": "Code source", "description": "Le projet complet sur GitHub", "url": "https://github.com/christophe939/ClickByChris-Tools", "icon": "IcoCode" },
+    { "title": "Crédits : WinUtil", "description": "Catalogue d'applications et réparations repris de Chris Titus Tech (licence MIT)", "url": "https://github.com/ChrisTitusTech/winutil", "icon": "IcoSparkle" }
   ],
   "quickTools": [
-    {
-      "label": "Gestionnaire des tâches",
-      "file": "taskmgr.exe",
-      "icon": "IcoActivity"
-    },
-    {
-      "label": "Panneau de configuration",
-      "file": "control.exe",
-      "icon": "IcoMonitor"
-    },
-    {
-      "label": "Programmes installés",
-      "file": "appwiz.cpl",
-      "icon": "IcoPackage"
-    },
-    {
-      "label": "Gestionnaire de périphériques",
-      "file": "devmgmt.msc",
-      "icon": "IcoCpu"
-    },
-    {
-      "label": "Gestion des disques",
-      "file": "diskmgmt.msc",
-      "icon": "IcoDrive"
-    },
-    {
-      "label": "Services",
-      "file": "services.msc",
-      "icon": "IcoToolbox"
-    },
-    {
-      "label": "Observateur d'événements",
-      "file": "eventvwr.msc",
-      "icon": "IcoFile"
-    },
-    {
-      "label": "Windows Update",
-      "file": "ms-settings:windowsupdate",
-      "icon": "IcoRefresh"
-    },
-    {
-      "label": "Nettoyage de disque",
-      "file": "cleanmgr.exe",
-      "icon": "IcoTrash"
-    },
-    {
-      "label": "Moniteur de ressources",
-      "file": "resmon.exe",
-      "icon": "IcoActivity"
-    },
-    {
-      "label": "Informations système",
-      "file": "msinfo32.exe",
-      "icon": "IcoInfo"
-    },
-    {
-      "label": "Configuration système",
-      "file": "msconfig.exe",
-      "icon": "IcoZap"
-    }
+    { "label": "Gestionnaire des tâches", "file": "taskmgr.exe", "icon": "IcoActivity" },
+    { "label": "Panneau de configuration", "file": "control.exe", "icon": "IcoMonitor" },
+    { "label": "Programmes installés", "file": "appwiz.cpl", "icon": "IcoPackage" },
+    { "label": "Gestionnaire de périphériques", "file": "devmgmt.msc", "icon": "IcoCpu" },
+    { "label": "Gestion des disques", "file": "diskmgmt.msc", "icon": "IcoDrive" },
+    { "label": "Services", "file": "services.msc", "icon": "IcoToolbox" },
+    { "label": "Observateur d'événements", "file": "eventvwr.msc", "icon": "IcoFile" },
+    { "label": "Windows Update", "file": "ms-settings:windowsupdate", "icon": "IcoRefresh" },
+    { "label": "Nettoyage de disque", "file": "cleanmgr.exe", "icon": "IcoTrash" },
+    { "label": "Moniteur de ressources", "file": "resmon.exe", "icon": "IcoActivity" },
+    { "label": "Informations système", "file": "msinfo32.exe", "icon": "IcoInfo" },
+    { "label": "Configuration système", "file": "msconfig.exe", "icon": "IcoZap" }
   ]
 }
