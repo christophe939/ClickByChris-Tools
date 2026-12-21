@@ -396,6 +396,41 @@
       "why": "Aucun périphérique en erreur."
     },
     {
+      "id": "screen-on-board", "level": "conseil", "tag": "Mal branché",
+      "title": "Brancher l'écran sur la carte graphique",
+      "why": "L'écran principal est branché sur la carte mère alors que le PC a une carte graphique ({gpu}) : les jeux tournent moins bien. Branchez-le sur une sortie de la carte graphique (les prises alignées à l'horizontale, plus bas à l'arrière du boîtier).",
+      "fact": "Écran branché sur la carte mère",
+      "action": { "type": "page", "target": "Hardware", "label": "Voir le détail" }
+    },
+    {
+      "id": "screen-hz-low", "level": "conseil", "tag": "Écran bridé",
+      "title": "Régler l'écran à {max} Hz",
+      "why": "L'écran est réglé à {hz} Hz alors qu'il peut afficher {max} Hz : l'image sera bien plus fluide (jeux, souris, défilement). Le réglage est dans Paramètres > Affichage > Affichage avancé.",
+      "fact": "Écran réglé à {hz} Hz au lieu de {max} Hz",
+      "action": { "type": "settings", "target": "ms-settings:display-advanced", "label": "Régler" }
+    },
+    {
+      "id": "ram-single", "level": "info", "tag": "Simple canal",
+      "title": "Ajouter une 2e barrette de mémoire",
+      "why": "Une seule barrette ({ram}) : la mémoire travaille sur un seul canal. Une 2e barrette identique peut nettement améliorer les jeux, surtout sans carte graphique dédiée.",
+      "fact": "Mémoire en simple canal (une seule barrette)",
+      "action": { "type": "page", "target": "Hardware", "label": "Voir la compatibilité" }
+    },
+    {
+      "id": "ram-same-channel", "level": "info", "tag": "Mal placées",
+      "title": "Bien placer les barrettes de mémoire",
+      "why": "Les {count} barrettes sont sur le même canal : placées dans les emplacements conseillés par le manuel de la carte mère (souvent A2 et B2), la mémoire irait plus vite.",
+      "fact": "Barrettes de mémoire sur le même canal",
+      "action": { "type": "page", "target": "Hardware", "label": "Voir le détail" }
+    },
+    {
+      "id": "ram-xmp", "level": "info", "tag": "Mémoire bridée",
+      "title": "Activer le profil XMP ou EXPO de la mémoire",
+      "why": "La mémoire tourne à {hz} MT/s alors que les barrettes sont prévues pour {max} MT/s. Le profil XMP (Intel) ou EXPO (AMD) s'active dans le BIOS, quand il le permet.",
+      "fact": "Mémoire à {hz} MT/s au lieu de {max} MT/s",
+      "action": { "type": "page", "target": "Hardware", "label": "Voir comment" }
+    },
+    {
       "id": "power-laptop-high", "level": "conseil", "tag": "Batterie",
       "title": "Portable en mode « Performances élevées »",
       "why": "Ce plan empêche le processeur de ralentir : la batterie se vide plus vite et le PC chauffe davantage. Le plan « Utilisation normale » accélère quand il faut et économise le reste du temps.",

@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.16-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.17-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -141,6 +141,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 |---|---|
 | **Accueil** | Carte **Résumé de mon PC** (type de PC, infos principales, bilan et 3 conseils les plus importants), accès rapide à chaque page et bouton **TOUT FAIRE** |
 | **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec les boutons « Copier le rapport » et « Rapport HTML » |
+| **Mon matériel** | Processeur, carte graphique, mémoire et écran : vérifications pour jouer (fréquence de l'écran, double canal, XMP/EXPO, pilote, planification GPU, Resizable BAR…), conseils selon le modèle et ce qui est compatible pour l'améliorer |
 | **Conseils** | Bilan de santé et conseils pour ce PC, du plus important au moins important, avec le pourquoi et un bouton pour agir |
 | **Carnet d'entretien** | Ce que Windows a noté (mises à jour, antivirus, disques, point de restauration…) et tout ce qui a été fait avec l'outil sur ce PC, avec la date et le résultat |
 | **Profils PC** | 7 profils prêts à l'emploi qui cochent d'un coup applications, compatibilité et optimisations ; vos propres profils à enregistrer, exporter et importer |
@@ -233,6 +234,19 @@ La page **Conseils** donne la liste complète, classée du plus important au moi
 - La détection PC fixe ou portable lit le type de boîtier déclaré par le fabricant, puis la présence d'une batterie.
 
 Les textes, les seuils (par exemple « disque presque plein sous 10 % ») et les actions sont dans `config/conseils.json`.
+
+### Mon matériel
+
+La page **Mon matériel** conseille selon le modèle détecté (lecture seule : l'outil explique et vérifie, il ne fait jamais d'overclocking ni d'undervolt à votre place).
+
+- **Vérifications pour jouer et travailler confortablement** : écran branché sur la carte graphique (et pas sur la carte mère), écran réglé à sa fréquence maximale (un écran 144 ou 165 Hz laissé à 60 Hz est l'erreur la plus courante), mémoire en double canal, profil XMP ou EXPO, pilote graphique récent, planification GPU (nécessaire à la génération d'images DLSS), Resizable BAR (cartes NVIDIA RTX), fréquence variable (G-SYNC / FreeSync), mode Jeu, plan d'alimentation et intégrité de la mémoire (avec ce qu'elle protège). Un bouton ouvre le bon réglage de Windows.
+- **Processeur** : débloqué ou non (K, X3D…), carte mère et chipset, ce que l'on peut régler (overclocking possible ou non, PBO, températures), mise à jour du BIOS conseillée pour les Intel de 13e et 14e génération, et les processeurs compatibles avec le socket.
+- **Carte graphique** : mémoire vidéo, pilote, température, ce que sait faire la carte (DLSS, génération d'images, FSR, XeSS, Reflex, Anti-Lag…) et conseils (limite d'images par seconde selon l'écran, undervolt pas à pas).
+- **Mémoire** : chaque barrette (taille, vitesse réelle et prévue, référence, emplacement), emplacements libres, et la barrette compatible à ajouter.
+- **Écran** : définition et fréquence réglées, et le maximum possible.
+- **Améliorer ce PC** : par quoi commencer sur ce PC, ce qu'il faut vérifier avant d'acheter une pièce, et demande de conseil à Click by Chris avec les infos du PC jointes.
+
+Les familles de cartes graphiques et les sockets sont dans `config/materiel.json`.
 
 ### Après une panne
 
@@ -563,7 +577,7 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Carnet d'entretien : la dernière fois que chaque action a été faite sur le PC
 - [x] Prêt en cas de panne et clé de secours USB (bilan, sauvegarde et réparations quand Windows ne démarre plus)
 - [x] Après une panne : « Pourquoi mon PC a planté ? », historique des mises à jour, pause d'une semaine, désinstallation de la dernière
-- [ ] Mon matériel : conseils processeur, carte graphique, mémoire et écran selon le modèle, avec la compatibilité des améliorations
+- [x] Mon matériel : conseils processeur, carte graphique, mémoire et écran selon le modèle, avec la compatibilité des améliorations
 - [ ] Mode simple pour les clients, accueil « Que voulez-vous faire ? » et tutoriel de démarrage
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Lecteur de musique pendant les opérations (en attente)

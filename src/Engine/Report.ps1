@@ -201,6 +201,10 @@ function Get-CbcHealthInfo {
     $h.UpdatesPausedUntil = $null
     try { $h.UpdatesPausedUntil = Get-CbcUpdatesPause } catch { $h.UpdatesPausedUntil = $null }
 
+    # Matériel en détail : barrettes, écrans, réglages pour les jeux (page « Mon matériel »)
+    $h.Hardware = $null
+    try { $h.Hardware = Get-CbcHardwareInfo } catch { $h.Hardware = $null }
+
     # Programmes lancés avec Windows
     $h.StartupChecked = $false
     $h.StartupCount = 0

@@ -24,6 +24,7 @@ function Update-CbcAdvice {
     Update-CbcAdvicePage
     Update-CbcHomeSummary
     try { Update-CbcReadyCard } catch { Write-CbcLog ('Prêt en cas de panne : {0}' -f $_.Exception.Message) 'WARN' }
+    try { Update-CbcHardwarePage } catch { Write-CbcLog ('Mon matériel : {0}' -f $_.Exception.Message) 'WARN' }
 }
 
 # « 2 à faire vite », « 1 conseillé », « 9 points OK »…
