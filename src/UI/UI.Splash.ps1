@@ -440,16 +440,17 @@ function Set-CbcWelcomeFinal {
     }
 }
 
-# Un clic ou une touche : l'animation s'efface vite et l'outil apparaît
+# Un clic ou une touche : l'image se fige et s'efface vite, l'outil apparaît
 function Stop-CbcSplash {
     $s = $Global:Cbc.Splash
     if (-not $s -or -not $s.Running -or $s.Stopping) { return }
     $s.Stopping = $true
     $overlay = $Global:Cbc.UI.SplashOverlay
+    # Déjà effacée (les derniers textes de la page apparaissent) : on termine tout de suite
+    if ($overlay.Visibility -ne 'Visible') { Complete-CbcSplash; return }
     Set-CbcWelcomeFinal
-    try { [void]$s.Story.Stop($overlay) } catch { }
-    $overlay.Visibility = 'Visible'
-    $fade = New-Object System.Windows.Media.Animation.DoubleAnimation(1, 0, (New-Object System.Windows.Duration([TimeSpan]::FromSeconds(0.28))))
+    if ($s.Story) { try { [void]$s.Story.Pause($overlay) } catch { } }
+    $fade = New-Object System.Windows.Media.Animation.DoubleAnimation([double]$overlay.Opacity, 0, (New-Object System.Windows.Duration([TimeSpan]::FromSeconds(0.3))))
     $fade.Add_Completed({ Complete-CbcSplash })
     [void]$overlay.BeginAnimation([System.Windows.UIElement]::OpacityProperty, $fade)
 }
