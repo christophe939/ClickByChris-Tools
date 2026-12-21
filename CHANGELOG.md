@@ -1,10 +1,23 @@
 # Journal des versions
 
+## [2.0.0-alpha.18] — 2026-12-21
+
+### Nouveau : un outil clair pour un client autonome
+- **Mode Simple ou Complet** (en bas du menu). Le mode Simple garde les pages du quotidien : Accueil, Infos PC, Mon matériel, Conseils, Applications, Optimisation, Drivers, Dépannage, Après une panne et Contact / Aide. Dans la barre d'actions, il garde Scan PC, Restauration et Rapport PC. Le mode Complet affiche tous les outils du technicien (profils PC, compatibilité, outils, raccourcis, carnet, logs, assistant TOUT FAIRE). Le mode Simple est choisi au premier lancement ; le choix est gardé, même après une mise à jour.
+- **« Que voulez-vous faire ? »** en haut de l'accueil, avec 8 cartes : Mon PC est lent, Réparer un problème, Mon PC a planté, Me protéger des pannes, Installer des logiciels, Bien régler mon matériel, Alléger Windows, Demander de l'aide. Chaque carte ouvre la bonne page.
+- **Guide de démarrage** au premier lancement : 6 bulles qui entourent les endroits utiles (accueil, résumé du PC, menu, barre d'actions, aide). Boutons Passer, Précédent et Suivant ; touches Échap et flèches. On peut le revoir avec « Revoir le guide » en bas du menu, ou avec la touche F1. La question des statistiques anonymes attend la fin du guide.
+- **Infobulles en langage simple** sur chaque page du menu, pour savoir à quoi elle sert.
+- **Page Contact / Aide** : ajout de YouTube, Facebook et du site Click by Chris à côté d'Instagram, Snapchat et TikTok.
+
+### Technique
+- Nouveaux fichiers : `src/UI/UI.Guide.ps1` et `config/guide.json` (cartes, bulles du guide, pages et boutons du mode Simple). Ce fichier est vérifié par `tools/check_ps.py` : pages, icônes, éléments entourés, et éléments du guide qui ne doivent pas être masqués en mode Simple.
+- Choix enregistrés dans `config/settings.user.json` > `ui` (`mode`, `tutorialSeen`), fichier gardé lors des mises à jour.
+
 ## [2.0.0-alpha.17] — 2026-12-21
 
 ### Nouveau
 - **Page « Mon matériel »** (après Infos PC) : conseils selon le modèle du processeur, de la carte graphique, de la mémoire et de l'écran, et ce qui est compatible pour améliorer le PC. L'outil explique et vérifie : il ne fait jamais d'overclocking ni d'undervolt à votre place.
-  - **Vérifications** : écran principal branché sur la carte mère alors que le PC a une carte graphique (erreur très courante), fréquence réglée de chaque écran par rapport à son maximum, mémoire en double canal (et barrettes mal placées), vitesse de la mémoire (profil XMP ou EXPO), pilote graphique, planification GPU accélérée (nécessaire à la génération d'images DLSS des RTX 40 et 50), Resizable BAR (NVIDIA RTX, lu avec nvidia-smi), fréquence variable de Windows, mode Jeu, plan d'alimentation, intégrité de la mémoire (avec ce qu'elle protège : laissée activée sauf PC réservé au jeu). Bouton vers le bon réglage de Windows.
+  - **Vérifications** : écran principal branché sur la carte mère alors que le PC a une carte graphique (erreur très courante), fréquence réglée de chaque écran par rapport à son maximum, mémoire en double canal (et barrettes mal placées), vitesse de la mémoire (profil XMP ou EXPO), pilote graphique, planification GPU accélérée (nécessaire à la génération d'images DLSS des RTX 40 et 50), Resizable BAR (NVIDIA RTX, lu avec nvidia-smi), fréquence variable de Windows, mode Jeu, plan d'alimentation, intégrité de la mémoire (conseil : la laisser activée, elle protège Windows contre des attaques). Bouton vers le bon réglage de Windows.
   - **Processeur** : débloqué ou non, carte mère et chipset, ce qu'on peut régler, températures, mise à jour du BIOS conseillée pour les Intel de 13e et 14e génération, processeurs compatibles avec le socket.
   - **Carte graphique** : mémoire vidéo réelle (au-delà de 4 Go), pilote, température (NVIDIA), ce que sait faire la carte (DLSS, génération d'images, FSR, XeSS, Reflex, Anti-Lag, Smart Access Memory…), limite d'images par seconde conseillée selon l'écran.
   - **Mémoire** : chaque barrette (taille, vitesse réelle et prévue d'après sa référence, marque, emplacement), emplacements libres et barrette compatible à ajouter. Mémoire soudée (LPDDR) reconnue. Pas de conseil XMP sur PC portable ni sur les cartes mères Intel qui bloquent la vitesse de la mémoire (H410, B460, H510, H610…).

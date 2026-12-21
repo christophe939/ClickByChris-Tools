@@ -161,6 +161,7 @@ function Import-CbcConfiguration {
         Advice    = Read-CbcJson (Join-Path $cfg 'conseils.json')
         Crash     = Read-CbcJson (Join-Path $cfg 'plantages.json')
         Hardware  = Read-CbcJson (Join-Path $cfg 'materiel.json')
+        Guide     = Read-CbcJson (Join-Path $cfg 'guide.json')
     }
     $Global:Cbc.Paths = @{
         AppRoot   = [string]$Global:Cbc.Settings.paths.AppRoot
@@ -242,6 +243,7 @@ function Start-CbcApplication {
     Initialize-CbcHardwarePage
     Initialize-CbcCarnetPage
     Initialize-CbcContactPage
+    Initialize-CbcGuide
     Register-CbcEvents
     Initialize-CbcRunspace
     Start-CbcPump
@@ -254,6 +256,8 @@ function Start-CbcApplication {
     $window.Add_ContentRendered({
         Hide-CbcConsole
         Invoke-CbcScan
+        # Premier lancement : guide de démarrage (ensuite : « Revoir le guide » ou F1)
+        Start-CbcTutorialLater
     })
     $window.Add_Closing({
         param($sender, $e)

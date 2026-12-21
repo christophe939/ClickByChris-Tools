@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.17-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.18-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -135,6 +135,15 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 
 ## Ce que fait l'outil
 
+### Pour un client autonome
+
+- **Mode Simple ou Complet** (en bas du menu). Le mode Simple montre seulement les pages du quotidien. Le mode Complet affiche aussi les outils du technicien : profils PC, compatibilité, outils, raccourcis, carnet, logs et l'assistant TOUT FAIRE. Au premier lancement, l'outil démarre en mode Simple, et le choix est gardé.
+- **« Que voulez-vous faire ? »** en haut de l'accueil : PC lent, problème à réparer, plantage, se protéger des pannes, installer des logiciels, bien régler son matériel, alléger Windows, demander de l'aide. Chaque carte ouvre la bonne page.
+- **Guide de démarrage** au premier lancement : 6 bulles montrent où tout se trouve. On le revoit avec « Revoir le guide » en bas du menu, ou avec la touche **F1**.
+- **Infobulles** : passez la souris sur une page du menu pour savoir à quoi elle sert.
+
+Les cartes, les bulles du guide et les pages du mode Simple se modifient dans `config/guide.json`.
+
 ### Les pages
 
 | Page | Ce qu'elle fait |
@@ -153,7 +162,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | **Après une panne** | **Pourquoi mon PC a planté ?** (écrans bleus expliqués, arrêts brutaux, erreurs de disque et matérielles, cause la plus probable), **mises à jour de Windows** (historique, pause d'une semaine, désinstallation de la dernière) et ce qu'il faut vérifier après une réparation |
 | **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
 | **Raccourcis** | Crée les raccourcis des applications installées (sur le Bureau ou dans le dossier d'administration) |
-| **Contact / Aide** | Demande d'aide envoyée sur le Discord Click by Chris, statistiques anonymes (facultatives), Discord, e-mail, réseaux sociaux, liens utiles et crédits |
+| **Contact / Aide** | Demande d'aide envoyée sur le Discord Click by Chris, statistiques anonymes (facultatives), Discord, e-mail, réseaux sociaux (Instagram, Snapchat, TikTok, YouTube, Facebook), site Click by Chris, liens utiles et crédits |
 | **Logs** | Journal filtrable de toutes les opérations, copie et ouverture du fichier |
 
 ### Profils PC
@@ -508,7 +517,8 @@ ClickByChris-Tools/
 ├── Launch_*.cmd              Lanceurs : normal, démo, diagnostic
 ├── install.ps1               Installation en une ligne (irm … | iex)
 ├── config/                   Catalogues JSON : applications, compatibilité, optimisations,
-│                             dépannage, structure, raccourcis, drivers, profils PC, conseils, réglages
+│                             dépannage, structure, raccourcis, drivers, profils PC, conseils,
+│                             plantages, matériel, accueil et guide (guide.json), réglages
 ├── src/
 │   ├── Core/                 Outils communs, journal
 │   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration, rapport PC…
@@ -578,7 +588,7 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Prêt en cas de panne et clé de secours USB (bilan, sauvegarde et réparations quand Windows ne démarre plus)
 - [x] Après une panne : « Pourquoi mon PC a planté ? », historique des mises à jour, pause d'une semaine, désinstallation de la dernière
 - [x] Mon matériel : conseils processeur, carte graphique, mémoire et écran selon le modèle, avec la compatibilité des améliorations
-- [ ] Mode simple pour les clients, accueil « Que voulez-vous faire ? » et tutoriel de démarrage
+- [x] Mode Simple pour les clients, accueil « Que voulez-vous faire ? » et guide de démarrage
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Lecteur de musique pendant les opérations (en attente)
 

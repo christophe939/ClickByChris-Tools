@@ -921,7 +921,10 @@ function Initialize-CbcContactPage {
     $social = @(
         @{ Key = 'instagram'; Name = 'ContactInstagram' },
         @{ Key = 'snapchat'; Name = 'ContactSnapchat' },
-        @{ Key = 'tiktok'; Name = 'ContactTiktok' }
+        @{ Key = 'tiktok'; Name = 'ContactTiktok' },
+        @{ Key = 'youtube'; Name = 'ContactYoutube' },
+        @{ Key = 'facebook'; Name = 'ContactFacebook' },
+        @{ Key = 'site'; Name = 'ContactSite' }
     )
     foreach ($s in $social) {
         $entry = $c.($s.Key)
