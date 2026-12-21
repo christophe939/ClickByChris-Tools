@@ -91,6 +91,8 @@ function Show-CbcPage {
     if ($nav -and $nav.IsChecked -ne $true) { $nav.IsChecked = $true }
     # Profil choisi : indique s'il a été modifié depuis dans les pages
     if ($Name -eq 'Profiles') { Update-CbcProfilesActive }
+    # Clés USB branchées (carte « Prêt en cas de panne »)
+    if ($Name -eq 'Troubleshoot') { Update-CbcUsbList }
     if ($Name -eq 'Logs' -and $Global:Cbc.Logs.Count -gt 0) {
         try { $ui.LogList.ScrollIntoView($Global:Cbc.Logs[$Global:Cbc.Logs.Count - 1]) } catch { }
     }
@@ -417,7 +419,7 @@ function Invoke-CbcHtmlReport {
 function Invoke-CbcRestorePoint {
     Show-CbcDialog -Title 'Point de restauration' -Message "Un point de restauration Windows va être créé. Il permet de remettre le système dans son état actuel en cas de problème (Panneau de configuration > Récupération)." `
         -Icon 'IcoRestore' -Gradient 'GradPink' -PrimaryText 'Créer' -OnPrimary {
-        Start-CbcTask -Title 'Point de restauration' -CarnetKey 'restore' -Script $Global:CbcScripts.Restore -ShowLogs
+        Start-CbcTask -Title 'Point de restauration' -CarnetKey 'restore' -Script $Global:CbcScripts.Restore -ShowLogs -OnComplete { Receive-CbcRestoreDone }
     }
 }
 

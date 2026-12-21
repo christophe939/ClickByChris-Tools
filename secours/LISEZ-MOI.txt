@@ -1,0 +1,90 @@
+﻿CLÉ DE SECOURS CLICK BY CHRIS
+=============================
+
+À quoi sert cette clé ?
+-----------------------
+Si un jour Windows ne démarre plus (écran bleu, redémarrages en boucle,
+« Réparation automatique » qui échoue), cette clé permet, depuis le menu bleu
+de récupération de Windows :
+  - de faire le bilan de la panne (enregistré sur la clé) ;
+  - de sauvegarder vos fichiers sur la clé (Bureau, Documents, Images, Vidéos,
+    Musique, Téléchargements, OneDrive) ;
+  - de revenir à un point de restauration ;
+  - d'annuler une mise à jour restée bloquée ;
+  - de réparer le disque, les fichiers système ou le démarrage ;
+  - de démarrer en mode sans échec ;
+  - de déverrouiller un disque chiffré BitLocker.
+Le bilan et la sauvegarde ne modifient rien sur le PC. Toute réparation
+demande de taper OUI avant de commencer.
+
+
+Comment s'en servir quand le PC ne démarre plus
+-----------------------------------------------
+1. Branchez la clé sur le PC en panne.
+
+2. Ouvrez le menu bleu de récupération de Windows :
+   - il s'ouvre tout seul après 2 ou 3 démarrages ratés : cliquez alors sur
+     « Options avancées » ;
+   - sinon : allumez le PC et, dès que le logo apparaît, maintenez le bouton
+     d'alimentation enfoncé jusqu'à l'arrêt. Recommencez 2 fois : au
+     3e démarrage, Windows ouvre la « Réparation automatique » ;
+   - ou démarrez sur une clé d'installation ou de récupération de Windows,
+     puis cliquez sur « Réparer l'ordinateur ».
+
+3. Cliquez sur « Dépannage », puis « Options avancées », puis
+   « Invite de commandes ».
+   Si Windows demande une clé de récupération BitLocker : tapez-la, ou
+   cliquez sur « Ignorer ce lecteur » (le menu de secours pourra déverrouiller
+   le disque ensuite).
+
+4. Dans la fenêtre noire, tapez la lettre de la clé suivie de deux-points,
+   puis Entrée. Par exemple :
+        D:
+   Puis tapez :
+        SECOURS
+   et Entrée. Si le fichier est introuvable, essayez E:, puis F:, puis G:…
+   Astuce : cette ligne trouve la clé toute seule (à taper telle quelle) :
+        for %i in (C D E F G H I J K) do @if exist %i:\SECOURS.cmd %i:\SECOURS.cmd
+
+5. Suivez le menu. Commencez toujours par :
+        1 = le bilan de la panne
+        2 = la sauvegarde de vos fichiers
+   puis le choix « A » explique quoi faire selon la panne.
+
+Ne jamais éteindre le PC pendant une réparation, même si c'est long.
+
+
+Tester la clé pendant que Windows fonctionne
+--------------------------------------------
+- Double-cliquez sur SECOURS.cmd (accepter la demande d'administrateur) :
+  en mode test, seuls le bilan et la sauvegarde sont proposés.
+- Pour voir le vrai menu de récupération sans panne : maintenez la touche
+  Maj (Shift) en cliquant sur « Redémarrer », puis Dépannage, Options
+  avancées, Invite de commandes. Le bilan (1), la sauvegarde (2), l'aide (A)
+  et « Voir les copies du registre » (9 puis 1) ne modifient rien.
+
+
+Ce que la clé enregistre
+------------------------
+Dossier ClickByChris-Secours :
+  - Bilan-1, Bilan-2… : bilans de panne (bilan.txt, journaux de Windows,
+    écrans bleus, rapport de réparation automatique) ;
+  - Sauvegarde-… : vos fichiers copiés ;
+  - journal.txt : tout ce qui a été fait avec la clé.
+Dossier BitLocker (seulement si vous l'avez choisi en préparant la clé) :
+  la clé de récupération BitLocker de votre PC. Rangez alors cette clé USB
+  en lieu sûr : avec elle et le PC, on peut lire vos fichiers.
+
+Conseil : une clé USB d'au moins 32 Go, formatée en exFAT ou NTFS, pour
+pouvoir sauvegarder les photos et les vidéos (en FAT32, les fichiers de plus
+de 4 Go ne passent pas).
+
+
+Besoin d'aide ?
+---------------
+Click by Chris — dépannage informatique dans l'Oise (60)
+et à distance partout en France.
+  E-mail  : chris.clickby@gmail.com
+  Discord : https://discord.gg/c4jUPmvc7p
+  Site    : https://christophe939.github.io
+Envoyez le dossier du dernier bilan : il aide à comprendre la panne.

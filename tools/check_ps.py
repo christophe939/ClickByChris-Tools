@@ -242,6 +242,24 @@ for f in trouble.get("fixes", []):
     fix_ids.add(f.get("id"))
 for f in trouble.get("features", []):
     if not f.get("features") and not f.get("script"): errors.append(f"troubleshoot.json : fonctionnalité {f.get('id')} vide")
+# « Prêt en cas de panne » : chaque préparation du catalogue est gérée par Invoke-CbcReady (et inversement)
+ready_ids = set()
+for r in trouble.get("ready", []):
+    need_key(r.get("icon"), f"troubleshoot.json/{r.get('id')}"); need_key(r.get("gradient"), f"troubleshoot.json/{r.get('id')}")
+    for field in ("id", "name", "desc"):
+        if not r.get(field): errors.append(f"troubleshoot.json/ready : « {field} » manquant")
+    ready_ids.add(r.get("id"))
+_rescue_src = root / "src" / "Engine" / "Rescue.ps1"
+if _rescue_src.exists():
+    _ready_body = _rescue_src.read_text(encoding="utf-8-sig").split("function Invoke-CbcReady", 1)[1].split("\nfunction ", 1)[0]
+    _ready_engine = set(re.findall(r"^\s*'(\w+)'\s*\{", _ready_body, re.M))
+    for missing in sorted(ready_ids - _ready_engine): errors.append(f"troubleshoot.json : préparation « {missing} » absente de Invoke-CbcReady")
+    for extra in sorted(_ready_engine - ready_ids): errors.append(f"Invoke-CbcReady : préparation « {extra} » absente du catalogue")
+_rescue = trouble.get("rescue", {})
+if trouble.get("ready") and not (_rescue.get("intro") and _rescue.get("steps") and _rescue.get("recoveryDrive")):
+    errors.append("troubleshoot.json : textes « rescue » (intro, steps, recoveryDrive) incomplets")
+if trouble.get("ready") and not (root / "secours" / "SECOURS.cmd").exists():
+    errors.append("secours/SECOURS.cmd manquant : la clé de secours ne peut pas être préparée")
 for p in trouble.get("panels", []):
     need_key(p.get("icon"), f"troubleshoot.json/{p.get('name')}")
     if not p.get("file"): errors.append(f"troubleshoot.json : panneau sans fichier {p.get('name')}")
@@ -344,7 +362,7 @@ for p in profiles.get("profiles", []):
 conseils = load("conseils.json")
 levels = {"urgent", "conseil", "info", "unknown", "ok"}
 placeholders = {"letter", "free", "size", "pct", "name", "names", "profiles", "date", "days", "os", "version", "state", "count", "ram", "gpu",
-                "plan", "config", "total", "done", "todo"}
+                "plan", "config", "total", "done", "todo", "when"}
 advice_fix_ids = {f.get("id") for f in trouble.get("fixes", [])}
 main_src = (root / "ClickByChris.ps1").read_text(encoding="utf-8-sig") if (root / "ClickByChris.ps1").exists() else ""
 m_pages = re.search(r"PageNames\s*=\s*@\(([^)]*)\)", main_src)
@@ -368,10 +386,12 @@ for c in conseils.get("checks", []):
         kind, target = a.get("type"), a.get("target", "")
         if not a.get("label"): errors.append(f"{where} : action sans libellé")
         if kind == "fix" and target not in advice_fix_ids: errors.append(f"{where} : réparation inconnue « {target} »")
+        elif kind == "ready" and target not in {r.get("id") for r in trouble.get("ready", [])}: errors.append(f"{where} : préparation inconnue « {target} »")
+        elif kind == "url" and not re.match(r"^https://[\w.-]+(/\S*)?$", target): errors.append(f"{where} : adresse invalide « {target} » (https seulement)")
         elif kind == "page" and page_names and target not in page_names: errors.append(f"{where} : page inconnue « {target} »")
         elif kind == "settings" and not target.startswith("ms-settings:"): errors.append(f"{where} : page des Paramètres invalide « {target} »")
         elif kind == "run" and not re.match(r"^[a-z0-9]+\.(msc|cpl|exe)$", target): errors.append(f"{where} : outil Windows invalide « {target} »")
-        elif kind not in ("fix", "page", "settings", "run", "restore"): errors.append(f"{where} : type d'action inconnu « {kind} »")
+        elif kind not in ("fix", "ready", "page", "settings", "run", "restore", "url"): errors.append(f"{where} : type d'action inconnu « {kind} »")
 for k, v in conseils.get("thresholds", {}).items():
     if not isinstance(v, (int, float)): errors.append(f"conseils.json : seuil {k} non numérique")
 advice_src = root / "src" / "Engine" / "Advice.ps1"

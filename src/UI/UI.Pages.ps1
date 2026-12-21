@@ -973,6 +973,9 @@ function Initialize-CbcTroubleshootPage {
     $Global:Cbc.DynamicButtons['Troubleshoot'] = New-Object System.Collections.ArrayList
     if (-not $cfg) { return }
 
+    # Prêt en cas de panne et clé de secours (src\UI\UI.Rescue.ps1)
+    [void]$ui.TroubleSections.Children.Add((New-CbcReadySection))
+
     # Assistance à distance
     $remote = New-Object System.Windows.Controls.StackPanel
     [void]$remote.Children.Add((New-CbcText -Text ([string]$cfg.remoteHelp) -Size 13 -Foreground '#A1A1AA' -Wrap))

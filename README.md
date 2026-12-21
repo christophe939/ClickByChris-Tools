@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.14-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.15-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -148,7 +148,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | **Compatibilité** | Visual C++ (2005 à 2022), .NET Desktop Runtime, .NET Framework 3.5, WebView2, DirectX, XNA, OpenAL |
 | **Optimisation** | Config conseillée selon le PC (fixe ou portable), « Déjà activé » sur chaque réglage, trois catégories (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
 | **Drivers** | Détecte la carte graphique et le fabricant du PC, ouvre les pages officielles des pilotes |
-| **Dépannage** | Assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
+| **Dépannage** | **Prêt en cas de panne** et **clé de secours USB**, assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
 | **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
 | **Raccourcis** | Crée les raccourcis des applications installées (sur le Bureau ou dans le dossier d'administration) |
 | **Contact / Aide** | Demande d'aide envoyée sur le Discord Click by Chris, statistiques anonymes (facultatives), Discord, e-mail, réseaux sociaux, liens utiles et crédits |
@@ -200,6 +200,8 @@ Un profil coche d'un coup les applications, les composants de compatibilité et 
 
 | Section | Contenu |
 |---|---|
+| **Prêt en cas de panne** | Ce qui aidera le jour où Windows ne démarre plus : protection du système, point de restauration récent, menu de récupération de Windows, copie automatique du registre, clé de secours, chiffrement BitLocker. Un bouton pour chaque point à préparer, et **Tout préparer** |
+| **Clé de secours USB** | Le menu de secours Click by Chris copié sur une clé USB (sans l'effacer) : bilan de la panne, sauvegarde des fichiers, point de restauration, mise à jour bloquée, disque, fichiers système, démarrage, mode sans échec, registre, BitLocker. Voir [Préparer une clé de secours](#préparer-une-clé-de-secours-et-sen-servir) |
 | **Assistance à distance** | Assistance rapide (intégrée à Windows), TeamViewer, AnyDesk, RustDesk, UltraViewer : un bouton pour ouvrir, un pour installer |
 | **Réparations rapides** | Fichiers système (DISM + SFC), disque, réseau, cache DNS, Windows Update, WinGet, heure, fichiers temporaires, Explorateur, impression, Microsoft Store, cache des icônes, rapport de batterie, connexion automatique |
 | **Outils et panneaux Windows** | 20 accès directs : panneau de configuration, programmes, gestion de l'ordinateur, réseau, alimentation, restauration du système, moniteur de fiabilité, diagnostic de la mémoire… |
@@ -220,8 +222,8 @@ La page **Conseils** donne la liste complète, classée du plus important au moi
 | Niveau | Exemples |
 |---|---|
 | 🔴 **À faire vite** | Disque système presque plein, aucun antivirus actif, pare-feu coupé, disque qui signale une panne, Windows Update très en retard |
-| 🟠 **Conseillé** | Passer à un SSD, mettre à jour le pilote graphique, alléger le démarrage, créer un point de restauration, passer de Windows 10 à Windows 11, redémarrage en attente, batterie usée, périphérique en erreur |
-| 🔵 **Bon à savoir** | Mémoire un peu juste, redémarrer de temps en temps, autre disque presque plein, Windows pas activé |
+| 🟠 **Conseillé** | Passer à un SSD, mettre à jour le pilote graphique, alléger le démarrage, créer un point de restauration, activer la protection du système, réactiver le menu de récupération de Windows, passer de Windows 10 à Windows 11, redémarrage en attente, batterie usée, périphérique en erreur |
+| 🔵 **Bon à savoir** | Mémoire un peu juste, redémarrer de temps en temps, autre disque presque plein, Windows pas activé, copie automatique du registre, clé de secours à préparer, clé de récupération BitLocker à garder |
 
 - Chaque conseil explique **pourquoi** en deux lignes simples, que l'on peut montrer au client.
 - Quand l'outil peut agir, un **bouton** le propose : nettoyer, ouvrir Windows Update, créer un point de restauration, voir les pilotes… Rien n'est lancé sans votre accord.
@@ -306,6 +308,23 @@ Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `
 2. Ouvrez la page **Conseils** : chaque point dit pourquoi il compte. Montrez-les au client pour expliquer ce que vous allez faire.
 3. Utilisez les boutons des conseils (nettoyer, Windows Update, point de restauration…), puis cliquez sur **Réanalyser** pour vérifier.
 4. Terminez par le **Rapport PC** : le bilan et les conseils y sont, avec les opérations réalisées.
+
+### Préparer une clé de secours (et s'en servir)
+
+**Pendant que le PC marche :**
+
+1. Page **Dépannage → Prêt en cas de panne** : cliquez sur **Tout préparer** (protection du système, point de restauration, menu de récupération de Windows, copie du registre).
+2. Branchez une clé USB (32 Go ou plus, en exFAT ou NTFS, pour sauvegarder des photos), cliquez sur **Actualiser**, puis sur **Préparer cette clé**. La clé n'est pas effacée : `SECOURS.cmd`, `LISEZ-MOI.txt` et un dossier `ClickByChris-Secours` y sont ajoutés.
+3. Si le disque est chiffré avec BitLocker, vous pouvez cocher **Enregistrer aussi la clé de récupération** : le menu de secours pourra alors déverrouiller le disque tout seul. Rangez la clé USB en lieu sûr, pas avec le PC.
+4. Facultatif : **Lecteur de récupération Windows** ouvre l'assistant de Microsoft, qui efface une clé et y copie le menu de récupération de Windows (pour démarrer même si celui du PC est abîmé). Cliquez ensuite sur **Préparer cette clé** : le menu Click by Chris s'ajoute sur la même clé.
+
+**Le jour où Windows ne démarre plus :**
+
+1. Branchez la clé et ouvrez le menu bleu de récupération (il s'ouvre tout seul après 2 ou 3 démarrages ratés) : **Options avancées → Dépannage → Options avancées → Invite de commandes**.
+2. Tapez la lettre de la clé suivie de deux-points (`D:`), Entrée, puis `SECOURS` et Entrée. Si le fichier est introuvable, essayez `E:`, `F:`…
+3. Commencez toujours par **1** (bilan de la panne, enregistré sur la clé) puis **2** (sauvegarde des fichiers). Le choix **A** explique quoi faire selon la panne : mise à jour bloquée, point de restauration, disque, fichiers système, démarrage, mode sans échec.
+
+Toute réparation demande de taper `OUI`, et tout est noté dans `ClickByChris-Secours\journal.txt`. Pour tester sans panne : maintenez **Maj** en cliquant sur **Redémarrer**, puis **Dépannage → Options avancées → Invite de commandes** : le bilan, la sauvegarde et l'aide ne modifient rien.
 
 ### Remettre un rapport à un client
 
@@ -427,10 +446,11 @@ Click by Chris Tools est l'outil que j'ai créé pour mes propres dépannages. *
 | **Nettoyage & entretien** | Nettoyage système Android, Apple et Windows |
 | **Tous vos appareils** | PC, consoles, téléphones, iPhone, et l'aide pour les sites, le streaming et les jeux |
 
-- **Secteur** : Oise (60) et Seine-et-Marne (77)
+- **Secteur** : à domicile dans l'Oise (60), et à distance partout en France
 - **Réponse rapide garantie**
 - **Rapport d'intervention** remis à la fin du dépannage : l'état du PC et tout ce qui a été fait
-- [Instagram](https://www.instagram.com/clickbychris60/) · [Snapchat](https://www.snapchat.com/add/clickbychris60) · [TikTok](https://www.tiktok.com/@clickbychris60) : **@ClickByChris60**
+- [Instagram](https://www.instagram.com/clickbychris60/) · [TikTok](https://www.tiktok.com/@clickbychris60) · [YouTube](https://www.youtube.com/@ClickByChris60) · [Facebook](https://www.facebook.com/profile.php?id=61596768887639) · [Snapchat](https://www.snapchat.com/add/clickbychris60) : **@ClickByChris60**
+- Site : [christophe939.github.io](https://christophe939.github.io)
 - E-mail : [chris.clickby@gmail.com](mailto:chris.clickby@gmail.com)
 
 ---
@@ -464,6 +484,7 @@ ClickByChris-Tools/
 │   ├── Engine/               Moteur : winget, optimisations, dépannage, point de restauration, rapport PC…
 │   └── UI/                   Interface WPF : fenêtre, thème, pages XAML, actions
 ├── assets/                   Logo, icône et images de cette page
+├── secours/                  Menu de la clé de secours (SECOURS.cmd, ASCII) et son mode d'emploi
 ├── relais/                   Relais Cloudflare vers Discord (demandes d'aide, statistiques) et son guide
 └── tools/                    Vérifications automatiques et construction de la version (Python)
 ```
@@ -504,7 +525,7 @@ Depuis la racine du dépôt (Python 3 et le module `lxml` sont nécessaires) :
 python3 tools/build.py
 ```
 
-Le script prépare les fichiers pour Windows (UTF-8 avec BOM, fins de ligne CRLF). Il lance cinq vérificateurs : XAML, syntaxe PowerShell 5.1 et JSON, pièges d'exécution, propriétés WPF, appels de fonctions. Il crée ensuite dans `dist/` le zip de la Release et son empreinte SHA-256.
+Le script prépare les fichiers pour Windows (UTF-8 avec BOM, fins de ligne CRLF). Il lance six vérificateurs : XAML, syntaxe PowerShell 5.1 et JSON, pièges d'exécution, propriétés WPF, appels de fonctions, et fichiers `.cmd` (étiquettes, parenthèses dans les blocs, `!` et `%`, ASCII). Il crée ensuite dans `dist/` le zip de la Release et son empreinte SHA-256.
 
 Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -524,8 +545,11 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Résumé du PC sur l'accueil et conseils pour ce PC (avec le pourquoi), joints au rapport PC et aux demandes d'aide
 - [x] Optimisation intelligente : configs PC fixe et PC portable conseillées, et « Déjà activé » sur chaque réglage
 - [x] Carnet d'entretien : la dernière fois que chaque action a été faite sur le PC
+- [x] Prêt en cas de panne et clé de secours USB (bilan, sauvegarde et réparations quand Windows ne démarre plus)
+- [ ] Après une panne : historique des mises à jour, pause d'une semaine, désinstallation de la dernière, et « Pourquoi mon PC a planté ? »
+- [ ] Mon matériel : conseils processeur, carte graphique, mémoire et écran selon le modèle, avec la compatibilité des améliorations
+- [ ] Mode simple pour les clients, accueil « Que voulez-vous faire ? » et tutoriel de démarrage
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
-- [ ] Optimisations avancées documentées (carte graphique, processeur, RAM, BIOS) et diagnostic de performance
 - [ ] Lecteur de musique pendant les opérations (en attente)
 
 L'historique détaillé des versions est dans [CHANGELOG.md](CHANGELOG.md).
