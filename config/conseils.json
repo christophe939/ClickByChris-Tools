@@ -208,6 +208,46 @@
       "why": "Dernier point de restauration le {date}."
     },
     {
+      "id": "crash-bsod-many", "level": "urgent", "tag": "Écrans bleus",
+      "title": "Comprendre les écrans bleus",
+      "why": "{count} écrans bleus ces {days} derniers jours (dernier plantage le {date}). La page « Après une panne » donne la cause la plus probable et quoi faire.",
+      "fact": "{count} écrans bleus en {days} jours",
+      "action": { "type": "page", "target": "Crash", "label": "Voir pourquoi" }
+    },
+    {
+      "id": "crash-bsod", "level": "conseil", "tag": "Écran bleu",
+      "title": "Un écran bleu récent",
+      "why": "{count} écran(s) bleu(s) ces {days} derniers jours (dernier plantage le {date}). La page « Après une panne » explique la cause probable.",
+      "fact": "{count} écran(s) bleu(s) en {days} jours",
+      "action": { "type": "page", "target": "Crash", "label": "Voir pourquoi" }
+    },
+    {
+      "id": "crash-power", "level": "conseil", "tag": "Arrêts brutaux",
+      "title": "Des arrêts brutaux",
+      "why": "Le PC s'est arrêté {count} fois sans passer par « Arrêter » ces {days} derniers jours : coupure de courant, blocage, surchauffe ou alimentation.",
+      "fact": "{count} arrêt(s) brutal(aux) en {days} jours",
+      "action": { "type": "page", "target": "Crash", "label": "Voir pourquoi" }
+    },
+    {
+      "id": "crash-disk", "level": "conseil", "tag": "Disque",
+      "title": "Des erreurs de lecture sur un disque",
+      "why": "Windows a noté {count} erreur(s) de lecture ou d'écriture sur un disque ces {days} derniers jours (parfois une clé USB ou un disque externe). Sauvegardez vos fichiers importants et regardez de quel disque il s'agit.",
+      "fact": "{count} erreur(s) de disque en {days} jours",
+      "action": { "type": "page", "target": "Crash", "label": "Voir les détails" }
+    },
+    {
+      "id": "crash-ok", "level": "ok", "tag": "Stable",
+      "title": "Plantages",
+      "why": "Aucun écran bleu, arrêt brutal ou erreur de disque ces {days} derniers jours."
+    },
+    {
+      "id": "updates-paused", "level": "info", "tag": "En pause",
+      "title": "Mises à jour de Windows en pause",
+      "why": "Jusqu'au {date}. Pensez à les reprendre : elles corrigent des failles de sécurité.",
+      "fact": "Mises à jour en pause jusqu'au {date}",
+      "action": { "type": "page", "target": "Crash", "label": "Voir les mises à jour" }
+    },
+    {
       "id": "sysprotect-off", "level": "conseil", "tag": "Désactivée",
       "title": "Activer la protection du système",
       "why": "La protection du système est coupée sur {letter} : Windows ne peut pas créer de points de restauration. C'est pourtant le moyen le plus simple de revenir en arrière après une mise à jour ou un pilote qui fait planter le PC.",

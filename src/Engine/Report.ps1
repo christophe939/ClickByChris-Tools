@@ -195,6 +195,12 @@ function Get-CbcHealthInfo {
     $h.Ready = $null
     try { $h.Ready = Get-CbcReadyInfo -Restore $restore } catch { $h.Ready = $null }
 
+    # Plantages récents et pause des mises à jour (page « Après une panne »)
+    $h.Crashes = $null
+    try { $h.Crashes = Get-CbcCrashCounts -Days 30 } catch { $h.Crashes = $null }
+    $h.UpdatesPausedUntil = $null
+    try { $h.UpdatesPausedUntil = Get-CbcUpdatesPause } catch { $h.UpdatesPausedUntil = $null }
+
     # Programmes lancés avec Windows
     $h.StartupChecked = $false
     $h.StartupCount = 0

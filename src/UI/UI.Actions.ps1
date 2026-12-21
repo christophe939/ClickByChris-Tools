@@ -93,6 +93,8 @@ function Show-CbcPage {
     if ($Name -eq 'Profiles') { Update-CbcProfilesActive }
     # Clés USB branchées (carte « Prêt en cas de panne »)
     if ($Name -eq 'Troubleshoot') { Update-CbcUsbList }
+    # Page « Après une panne » : première analyse à la première ouverture
+    if ($Name -eq 'Crash' -and -not $Global:Cbc.CrashScanned) { Invoke-CbcCrashScan -Auto }
     if ($Name -eq 'Logs' -and $Global:Cbc.Logs.Count -gt 0) {
         try { $ui.LogList.ScrollIntoView($Global:Cbc.Logs[$Global:Cbc.Logs.Count - 1]) } catch { }
     }
@@ -177,6 +179,8 @@ function Invoke-CbcScan {
         Show-CbcToast 'Informations PC récupérées'
         # Premier lancement : accord pour les statistiques anonymes (si le relais est configuré)
         try { Invoke-CbcSupportStartup } catch { Write-CbcLog ('Statistiques : {0}' -f $_.Exception.Message) 'WARN' }
+        # Page « Après une panne » ouverte pendant l'analyse : elle se lance maintenant
+        if ($Global:Cbc.CurrentPage -eq 'Crash' -and -not $Global:Cbc.CrashScanned) { Invoke-CbcCrashScan -Auto }
     }
 }
 
@@ -575,6 +579,8 @@ function Register-CbcEvents {
 
     # Conseils et résumé du PC
     $ui.AdviceRefresh.Add_Click({ Invoke-CbcScan })
+    $ui.CrashRefresh.Add_Click({ Invoke-CbcCrashScan })
+    $ui.CrashCopy.Add_Click({ Copy-CbcCrashSummary })
     $ui.AdviceCopy.Add_Click({ Copy-CbcPcSummary })
     $ui.AdviceReport.Add_Click({ Invoke-CbcHtmlReport })
     $ui.HomeSummaryAll.Add_Click({ Show-CbcPage 'Advice' })

@@ -86,6 +86,7 @@
                         <RadioButton x:Name="NavOptimize" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoZap}" Content="Optimisation"/>
                         <RadioButton x:Name="NavDrivers" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoDrive}" Content="Drivers"/>
                         <RadioButton x:Name="NavTroubleshoot" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLifebuoy}" Content="Dépannage"/>
+                        <RadioButton x:Name="NavCrash" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoActivity}" Content="Après une panne"/>
                         <RadioButton x:Name="NavTools" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoToolbox}" Content="Outils"/>
                         <RadioButton x:Name="NavShortcuts" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoLink}" Content="Raccourcis"/>
                         <RadioButton x:Name="NavContact" GroupName="Nav" Style="{StaticResource NavItem}" Tag="{StaticResource IcoHelp}" Content="Contact / Aide"/>
@@ -113,6 +114,7 @@
                 <!--PAGE:Optimize-->
                 <!--PAGE:Drivers-->
                 <!--PAGE:Troubleshoot-->
+                <!--PAGE:Crash-->
                 <!--PAGE:Tools-->
                 <!--PAGE:Shortcuts-->
                 <!--PAGE:Contact-->

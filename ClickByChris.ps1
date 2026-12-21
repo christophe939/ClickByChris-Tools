@@ -92,10 +92,10 @@ try {
         Demo           = [bool]$Demo
         UI             = @{}
         BrushCache     = @{}
-        PageNames      = @('Home', 'Info', 'Advice', 'Carnet', 'Profiles', 'Apps', 'Runtimes', 'Optimize', 'Drivers', 'Troubleshoot', 'Tools', 'Shortcuts', 'Contact', 'Logs')
+        PageNames      = @('Home', 'Info', 'Advice', 'Carnet', 'Profiles', 'Apps', 'Runtimes', 'Optimize', 'Drivers', 'Troubleshoot', 'Crash', 'Tools', 'Shortcuts', 'Contact', 'Logs')
         ActionButtons  = @('BtnScan', 'BtnApps', 'BtnRuntimes', 'BtnOptimize', 'BtnStructure', 'BtnShortcuts', 'BtnRestore', 'BtnRunAll',
             'HomeRunAll', 'InfoRefresh', 'AppsInstall', 'AppsUninstall', 'AppsUpgradeAll', 'RuntimesInstall', 'OptApply', 'OptUndo', 'ToolsCreate', 'ShortCreate',
-            'BtnReport', 'InfoReport')
+            'BtnReport', 'InfoReport', 'CrashRefresh')
         AppChecks      = New-Object System.Collections.ArrayList
         RuntimeChecks  = New-Object System.Collections.ArrayList
         TweakChecks    = New-Object System.Collections.ArrayList

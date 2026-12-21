@@ -1,0 +1,445 @@
+{
+  "info": "Pourquoi mon PC a planté ? Lu dans les journaux de Windows sur les « days » derniers jours (lecture seule). codes : codes d'écran bleu (stop codes) les plus courants, avec leur nom, une explication simple et une cause (category). categories : titre, conseil, poids pour trouver la cause la plus probable (weight) et action facultative (mêmes types que conseils.json : fix, page, settings, run). afterRepair : liste « Après une réparation : à vérifier » (action facultative).",
+  "days": 30,
+  "categories": {
+    "disque": {
+      "weight": 3,
+      "title": "Le disque fatigue",
+      "advice": "Sauvegardez vos fichiers dès maintenant (clé de secours ou disque externe), puis vérifiez le disque. Un disque qui fatigue provoque des écrans bleus, des fichiers abîmés et, à la fin, la perte des données.",
+      "action": {
+        "type": "fix",
+        "target": "disk",
+        "label": "Vérifier le disque"
+      }
+    },
+    "materiel": {
+      "weight": 3,
+      "title": "Un problème matériel",
+      "advice": "Processeur, mémoire, carte mère, alimentation ou surchauffe. Retirez tout overclocking (processeur, mémoire, carte graphique), dépoussiérez le PC et surveillez les températures. Si ça continue, faites tester le matériel."
+    },
+    "demarrage": {
+      "weight": 3,
+      "title": "Windows ne trouve plus son disque au démarrage",
+      "advice": "Souvent après une mise à jour ou un changement de pilote de stockage : désinstallez la dernière mise à jour ou utilisez la clé de secours. Vérifiez aussi que le mode SATA (AHCI ou RAID) n'a pas changé dans le BIOS.",
+      "action": {
+        "type": "page",
+        "target": "Troubleshoot",
+        "label": "Clé de secours"
+      }
+    },
+    "verifier": {
+      "weight": 5,
+      "title": "Le vérificateur de pilotes de Windows est activé",
+      "advice": "Cet outil de diagnostic provoque volontairement des écrans bleus dès qu'un pilote fait une erreur. S'il a été activé par erreur, désactivez-le : commande « verifier /reset » en administrateur, puis redémarrage."
+    },
+    "memoire": {
+      "weight": 2,
+      "title": "La mémoire (RAM)",
+      "advice": "Lancez le diagnostic de la mémoire de Windows (le PC redémarre pour le test). Si le profil XMP ou EXPO est activé dans le BIOS, essayez sans. Une barrette mal enfoncée ou abîmée provoque ces écrans bleus.",
+      "action": {
+        "type": "run",
+        "target": "mdsched.exe",
+        "label": "Tester la mémoire"
+      }
+    },
+    "systeme": {
+      "weight": 2,
+      "title": "Des fichiers de Windows abîmés",
+      "advice": "Réparez les fichiers système (DISM puis SFC). Si ça ne suffit pas : point de restauration, puis réinitialisation de Windows en gardant vos fichiers.",
+      "action": {
+        "type": "fix",
+        "target": "repair",
+        "label": "Réparer Windows"
+      }
+    },
+    "graphique": {
+      "weight": 2,
+      "title": "Le pilote de la carte graphique",
+      "advice": "Réinstallez le pilote de la carte graphique depuis le site du fabricant (page Drivers), si besoin après un nettoyage avec DDU. Si ça revient : enlevez l'overclocking ou l'undervolt de la carte et vérifiez sa température.",
+      "action": {
+        "type": "page",
+        "target": "Drivers",
+        "label": "Voir les pilotes"
+      }
+    },
+    "pilote": {
+      "weight": 2,
+      "title": "Un pilote",
+      "advice": "Un pilote est le programme qui fait marcher un matériel. Mettez à jour les pilotes (chipset, Wi-Fi, carte graphique). Si les plantages ont commencé après une mise à jour ou un nouveau logiciel (antivirus, VPN, outil de jeu), désinstallez-le.",
+      "action": {
+        "type": "page",
+        "target": "Drivers",
+        "label": "Voir les pilotes"
+      }
+    },
+    "alimentation": {
+      "weight": 2,
+      "title": "La mise en veille",
+      "advice": "Un pilote supporte mal la veille (souvent USB, Wi-Fi ou carte graphique). Mettez à jour les pilotes et le BIOS ; en attendant, évitez la mise en veille prolongée.",
+      "action": {
+        "type": "settings",
+        "target": "ms-settings:powersleep",
+        "label": "Réglages de veille"
+      }
+    },
+    "coupure": {
+      "weight": 1,
+      "title": "Des arrêts brutaux, sans écran bleu",
+      "advice": "Si personne n'a éteint le PC de force : vérifiez la prise et la multiprise, le chargeur ou la batterie, et la température (dépoussiérage). Un PC qui s'éteint tout seul en jeu est souvent trop chaud, ou son alimentation est trop faible."
+    },
+    "inconnu": {
+      "weight": 1,
+      "title": "Une cause à identifier",
+      "advice": "Envoyez une demande d'aide à Click by Chris avec les infos du PC jointes : le code de l'écran bleu aide à trouver la cause.",
+      "action": {
+        "type": "page",
+        "target": "Contact",
+        "label": "Demander de l'aide"
+      }
+    },
+    "maj": {
+      "weight": 1,
+      "title": "Des mises à jour qui n'arrivent pas à s'installer",
+      "advice": "Réinitialisez Windows Update (page Dépannage, réparations rapides), redémarrez, puis relancez la recherche de mises à jour.",
+      "action": {
+        "type": "fix",
+        "target": "wureset",
+        "label": "Réparer Windows Update"
+      }
+    },
+    "application": {
+      "weight": 0.5,
+      "title": "Des applications qui plantent (pas Windows)",
+      "advice": "Windows lui-même va bien : mettez à jour ou réinstallez les applications concernées."
+    }
+  },
+  "codes": [
+    {
+      "code": "0x0000000A",
+      "name": "IRQL_NOT_LESS_OR_EQUAL",
+      "category": "pilote",
+      "text": "Un pilote a voulu lire une zone de la mémoire qui lui était interdite (souvent un pilote réseau ou Wi-Fi), ou une barrette de mémoire a un défaut."
+    },
+    {
+      "code": "0x00000019",
+      "name": "BAD_POOL_HEADER",
+      "category": "pilote",
+      "text": "Une zone de mémoire de Windows a été abîmée, en général par un pilote, un antivirus ou une barrette de mémoire défectueuse."
+    },
+    {
+      "code": "0x0000001A",
+      "name": "MEMORY_MANAGEMENT",
+      "category": "memoire",
+      "text": "Windows a trouvé une erreur grave dans la gestion de la mémoire : barrette de RAM défectueuse ou mal réglée (XMP), parfois un pilote."
+    },
+    {
+      "code": "0x0000001E",
+      "name": "KMODE_EXCEPTION_NOT_HANDLED",
+      "category": "pilote",
+      "text": "Un pilote a fait une erreur que Windows n'a pas pu rattraper."
+    },
+    {
+      "code": "0x00000024",
+      "name": "NTFS_FILE_SYSTEM",
+      "category": "disque",
+      "text": "Erreur dans le système de fichiers du disque : secteurs abîmés, câble ou disque qui fatigue."
+    },
+    {
+      "code": "0x0000003B",
+      "name": "SYSTEM_SERVICE_EXCEPTION",
+      "category": "pilote",
+      "text": "Un pilote (souvent celui de la carte graphique) ou un fichier de Windows a fait une erreur."
+    },
+    {
+      "code": "0x00000050",
+      "name": "PAGE_FAULT_IN_NONPAGED_AREA",
+      "category": "memoire",
+      "text": "Windows a cherché des données en mémoire qui n'y étaient pas : mémoire défectueuse, pilote ou antivirus."
+    },
+    {
+      "code": "0x0000007A",
+      "name": "KERNEL_DATA_INPAGE_ERROR",
+      "category": "disque",
+      "text": "Windows n'a pas pu relire des données sur le disque : secteurs abîmés, câble ou disque qui fatigue."
+    },
+    {
+      "code": "0x0000007B",
+      "name": "INACCESSIBLE_BOOT_DEVICE",
+      "category": "demarrage",
+      "text": "Au démarrage, Windows n'a pas trouvé son disque : mise à jour ou pilote de stockage, mode SATA changé dans le BIOS, ou disque en panne."
+    },
+    {
+      "code": "0x0000007E",
+      "name": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+      "category": "pilote",
+      "text": "Un pilote a fait une erreur grave."
+    },
+    {
+      "code": "0x0000007F",
+      "name": "UNEXPECTED_KERNEL_MODE_TRAP",
+      "category": "materiel",
+      "text": "Le processeur a signalé une erreur grave : matériel, surchauffe ou overclocking."
+    },
+    {
+      "code": "0x00000080",
+      "name": "NMI_HARDWARE_FAILURE",
+      "category": "materiel",
+      "text": "Le matériel a signalé une panne (mémoire, carte mère ou carte d'extension)."
+    },
+    {
+      "code": "0x0000009C",
+      "name": "MACHINE_CHECK_EXCEPTION",
+      "category": "materiel",
+      "text": "Le processeur a détecté une erreur matérielle grave."
+    },
+    {
+      "code": "0x0000009F",
+      "name": "DRIVER_POWER_STATE_FAILURE",
+      "category": "alimentation",
+      "text": "Un pilote n'a pas répondu pendant la mise en veille ou le réveil (souvent USB, Wi-Fi ou carte graphique)."
+    },
+    {
+      "code": "0x000000A0",
+      "name": "INTERNAL_POWER_ERROR",
+      "category": "alimentation",
+      "text": "Erreur dans la gestion de l'alimentation de Windows (veille, veille prolongée)."
+    },
+    {
+      "code": "0x000000BE",
+      "name": "ATTEMPTED_WRITE_TO_READONLY_MEMORY",
+      "category": "pilote",
+      "text": "Un pilote a voulu écrire dans une zone de mémoire protégée."
+    },
+    {
+      "code": "0x000000C2",
+      "name": "BAD_POOL_CALLER",
+      "category": "pilote",
+      "text": "Un pilote a mal utilisé la mémoire de Windows."
+    },
+    {
+      "code": "0x000000C4",
+      "name": "DRIVER_VERIFIER_DETECTED_VIOLATION",
+      "category": "verifier",
+      "text": "Le vérificateur de pilotes de Windows est activé et a arrêté le PC à cause d'un pilote."
+    },
+    {
+      "code": "0x000000C5",
+      "name": "DRIVER_CORRUPTED_EXPOOL",
+      "category": "pilote",
+      "text": "Un pilote a abîmé la mémoire de Windows."
+    },
+    {
+      "code": "0x000000D1",
+      "name": "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+      "category": "pilote",
+      "text": "Un pilote (souvent réseau, Wi-Fi ou USB) a accédé à une zone de mémoire interdite."
+    },
+    {
+      "code": "0x000000EF",
+      "name": "CRITICAL_PROCESS_DIED",
+      "category": "systeme",
+      "text": "Un programme indispensable de Windows s'est arrêté : fichiers système abîmés, mise à jour ratée ou disque."
+    },
+    {
+      "code": "0x000000F4",
+      "name": "CRITICAL_OBJECT_TERMINATION",
+      "category": "disque",
+      "text": "Un programme indispensable de Windows s'est arrêté, souvent à cause du disque ou de son câble."
+    },
+    {
+      "code": "0x000000FC",
+      "name": "ATTEMPTED_EXECUTE_OF_NOEXECUTE_MEMORY",
+      "category": "pilote",
+      "text": "Un pilote a voulu exécuter du code dans une zone de mémoire interdite."
+    },
+    {
+      "code": "0x00000101",
+      "name": "CLOCK_WATCHDOG_TIMEOUT",
+      "category": "materiel",
+      "text": "Un cœur du processeur ne répondait plus : overclocking, BIOS à mettre à jour ou processeur défaillant."
+    },
+    {
+      "code": "0x00000109",
+      "name": "CRITICAL_STRUCTURE_CORRUPTION",
+      "category": "memoire",
+      "text": "Des données vitales de Windows ont été modifiées : mémoire défectueuse, pilote, ou logiciel de triche ou d'overclocking."
+    },
+    {
+      "code": "0x00000116",
+      "name": "VIDEO_TDR_FAILURE",
+      "category": "graphique",
+      "text": "La carte graphique ne répondait plus et Windows n'a pas réussi à la relancer : pilote, surchauffe ou overclocking."
+    },
+    {
+      "code": "0x00000117",
+      "name": "VIDEO_TDR_TIMEOUT_DETECTED",
+      "category": "graphique",
+      "text": "La carte graphique a mis trop de temps à répondre : pilote, surchauffe ou overclocking."
+    },
+    {
+      "code": "0x00000119",
+      "name": "VIDEO_SCHEDULER_INTERNAL_ERROR",
+      "category": "graphique",
+      "text": "Erreur grave du pilote de la carte graphique."
+    },
+    {
+      "code": "0x00000122",
+      "name": "WHEA_INTERNAL_ERROR",
+      "category": "materiel",
+      "text": "Le matériel a signalé une erreur grave."
+    },
+    {
+      "code": "0x00000124",
+      "name": "WHEA_UNCORRECTABLE_ERROR",
+      "category": "materiel",
+      "text": "Le matériel a signalé une erreur grave : processeur, mémoire, surchauffe, overclocking ou alimentation."
+    },
+    {
+      "code": "0x00000127",
+      "name": "PAGE_NOT_ZERO",
+      "category": "memoire",
+      "text": "Une zone de mémoire qui devait être vide ne l'était pas : barrette de mémoire défectueuse."
+    },
+    {
+      "code": "0x0000012B",
+      "name": "FAULTY_HARDWARE_CORRUPTED_PAGE",
+      "category": "memoire",
+      "text": "Windows a détecté une erreur de la mémoire (RAM)."
+    },
+    {
+      "code": "0x00000133",
+      "name": "DPC_WATCHDOG_VIOLATION",
+      "category": "pilote",
+      "text": "Un pilote a bloqué Windows trop longtemps : souvent le pilote ou le micrologiciel (firmware) du SSD, ou un pilote de stockage."
+    },
+    {
+      "code": "0x00000139",
+      "name": "KERNEL_SECURITY_CHECK_FAILURE",
+      "category": "pilote",
+      "text": "Windows a détecté des données abîmées : pilote, mémoire ou fichiers système."
+    },
+    {
+      "code": "0x0000013A",
+      "name": "KERNEL_MODE_HEAP_CORRUPTION",
+      "category": "pilote",
+      "text": "Un pilote (souvent celui de la carte graphique) a abîmé la mémoire de Windows."
+    },
+    {
+      "code": "0x00000144",
+      "name": "BUGCODE_USB3_DRIVER",
+      "category": "pilote",
+      "text": "Erreur du pilote USB 3 : appareil USB, câble ou pilote du chipset."
+    },
+    {
+      "code": "0x00000154",
+      "name": "UNEXPECTED_STORE_EXCEPTION",
+      "category": "disque",
+      "text": "Erreur de lecture sur le disque (souvent un SSD) : disque, câble, ou pilote de stockage."
+    },
+    {
+      "code": "0x0000015F",
+      "name": "CONNECTED_STANDBY_WATCHDOG_TIMEOUT_LIVEDUMP",
+      "category": "alimentation",
+      "text": "Un pilote a bloqué la veille moderne du PC."
+    },
+    {
+      "code": "0x000001C8",
+      "name": "MANUALLY_INITIATED_POWER_BUTTON_HOLD",
+      "category": "coupure",
+      "text": "Le bouton d'alimentation a été maintenu pour forcer l'arrêt du PC, qui ne répondait plus."
+    },
+    {
+      "code": "0xC000021A",
+      "name": "STATUS_SYSTEM_PROCESS_TERMINATED",
+      "category": "systeme",
+      "text": "Un processus vital de Windows s'est arrêté : fichiers système, mise à jour ratée ou registre abîmé."
+    },
+    {
+      "code": "0x0000004A",
+      "name": "IRQL_GT_ZERO_AT_SYSTEM_SERVICE",
+      "category": "pilote",
+      "text": "Un pilote a rendu la main à Windows dans un mauvais état."
+    },
+    {
+      "code": "0x000000E2",
+      "name": "MANUALLY_INITIATED_CRASH",
+      "category": "inconnu",
+      "text": "L'écran bleu a été provoqué volontairement (raccourci clavier de diagnostic)."
+    },
+    {
+      "code": "0x00000141",
+      "name": "VIDEO_ENGINE_TIMEOUT_DETECTED",
+      "category": "graphique",
+      "text": "La carte graphique a mis trop de temps à répondre."
+    },
+    {
+      "code": "0x00000187",
+      "name": "VIDEO_DWMINIT_TIMEOUT_FALLBACK_BDD",
+      "category": "graphique",
+      "text": "Le pilote de la carte graphique n'a pas démarré à temps : Windows a utilisé l'affichage de base."
+    }
+  ],
+  "afterRepair": [
+    {
+      "text": "Windows redémarre deux fois de suite sans problème",
+      "sub": "Redémarrez (pas « Arrêter ») et vérifiez que tout s'ouvre normalement."
+    },
+    {
+      "text": "Vos fichiers sont tous là",
+      "sub": "Bureau, Documents, Images, et ce que vous utilisez le plus."
+    },
+    {
+      "text": "Un point de restauration tout neuf",
+      "sub": "Pour revenir à ce PC qui marche si un nouveau problème arrive.",
+      "action": {
+        "type": "restore",
+        "target": "",
+        "label": "Créer"
+      }
+    },
+    {
+      "text": "Prêt en cas de panne",
+      "sub": "Protection du système, menu de récupération, copie du registre et clé de secours.",
+      "action": {
+        "type": "page",
+        "target": "Troubleshoot",
+        "label": "Vérifier"
+      }
+    },
+    {
+      "text": "Les mises à jour de Windows",
+      "sub": "Si une mise à jour a causé la panne : en pause une semaine, puis reprises. Elles corrigent des failles de sécurité."
+    },
+    {
+      "text": "Les pilotes",
+      "sub": "Surtout la carte graphique et le chipset, depuis le site du fabricant.",
+      "action": {
+        "type": "page",
+        "target": "Drivers",
+        "label": "Voir les pilotes"
+      }
+    },
+    {
+      "text": "Le disque",
+      "sub": "Après un écran bleu ou un arrêt brutal, une vérification ne fait pas de mal.",
+      "action": {
+        "type": "fix",
+        "target": "disk",
+        "label": "Vérifier le disque"
+      }
+    },
+    {
+      "text": "L'antivirus",
+      "sub": "Une analyse complète si la panne est arrivée après un téléchargement douteux.",
+      "action": {
+        "type": "settings",
+        "target": "ms-settings:windowsdefender",
+        "label": "Ouvrir la sécurité"
+      }
+    },
+    {
+      "text": "Une sauvegarde de vos fichiers importants",
+      "sub": "OneDrive, disque externe ou clé USB : la meilleure protection contre la prochaine panne."
+    }
+  ]
+}

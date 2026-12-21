@@ -21,6 +21,9 @@ function Get-CbcCarnetTitles {
         'restore'     = 'Point de restauration'
         'ready'       = 'Prêt en cas de panne'
         'rescue-key'  = 'Clé de secours'
+        'updates-pause'  = 'Pause des mises à jour'
+        'updates-resume' = 'Reprise des mises à jour'
+        'updates-remove' = 'Désinstallation de la dernière mise à jour'
         'report'      = 'Rapport PC'
         'runall'      = 'TOUT FAIRE'
     }
