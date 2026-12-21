@@ -331,7 +331,7 @@
             </Canvas>
         </Grid>
 
-        <!-- ================= ANIMATION DE DÉMARRAGE « LA FUSION » (UI.Splash.ps1) =================
+        <!-- ================= ANIMATION DE DÉMARRAGE « LE YIN ET LE YANG » (UI.Splash.ps1) =================
              Dessinée en direct (pas de vidéo) : nette sur tous les écrans, 4K compris.
              La scène fait 1440 x 900 et s'adapte à la fenêtre (Viewbox). -->
         <Grid x:Name="SplashOverlay" Grid.ColumnSpan="2" Panel.ZIndex="120" Background="Transparent" Cursor="Hand">
@@ -347,7 +347,7 @@
             </Grid>
             <Viewbox Stretch="Uniform" IsHitTestVisible="False">
                 <Canvas x:Name="SplashStage" Width="1440" Height="900">
-                    <!-- Lumières, éclair, onde de choc et étincelles : créés par UI.Splash.ps1 -->
+                    <!-- Yin-yang de lumière, lumières, éclair, onde de choc, étincelles et poussière : créés par UI.Splash.ps1 -->
                     <Canvas x:Name="SplashLights"/>
                     <Grid x:Name="SplashLogo" Canvas.Left="520" Canvas.Top="190" Width="400" Height="400" RenderTransformOrigin="0.5,0.5">
                         <Ellipse x:Name="SplashHalo" Width="540" Height="540" Margin="-70" Opacity="0" RenderTransformOrigin="0.5,0.5">
@@ -367,7 +367,7 @@
                         <Image x:Name="SplashBy" Width="400" Height="400" Opacity="0" RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Grid>
                     <TextBlock x:Name="SplashTitle" Canvas.Left="0" Canvas.Top="608" Width="1440" TextAlignment="Center" Text="Click by Chris Tools"
-                               FontSize="48" FontWeight="ExtraBold" Opacity="0">
+                               FontSize="48" FontWeight="ExtraBold" Opacity="0" RenderTransformOrigin="0.5,0.5">
                         <TextBlock.Foreground>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                 <GradientStop Color="#FFFFFF" Offset="0.25"/>
