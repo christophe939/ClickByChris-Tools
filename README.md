@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.15-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.16-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -149,6 +149,7 @@ Le script d'installation est lisible ici : [`install.ps1`](install.ps1).
 | **Optimisation** | Config conseillée selon le PC (fixe ou portable), « Déjà activé » sur chaque réglage, trois catégories (SAFE, GAMING, AVANCÉ) ; chaque réglage est sauvegardé et annulable |
 | **Drivers** | Détecte la carte graphique et le fabricant du PC, ouvre les pages officielles des pilotes |
 | **Dépannage** | **Prêt en cas de panne** et **clé de secours USB**, assistance à distance, réparations rapides, panneaux et fonctionnalités Windows |
+| **Après une panne** | **Pourquoi mon PC a planté ?** (écrans bleus expliqués, arrêts brutaux, erreurs de disque et matérielles, cause la plus probable), **mises à jour de Windows** (historique, pause d'une semaine, désinstallation de la dernière) et ce qu'il faut vérifier après une réparation |
 | **Outils** | Structure de dossiers de travail et accès direct aux outils Windows |
 | **Raccourcis** | Crée les raccourcis des applications installées (sur le Bureau ou dans le dossier d'administration) |
 | **Contact / Aide** | Demande d'aide envoyée sur le Discord Click by Chris, statistiques anonymes (facultatives), Discord, e-mail, réseaux sociaux, liens utiles et crédits |
@@ -232,6 +233,21 @@ La page **Conseils** donne la liste complète, classée du plus important au moi
 - La détection PC fixe ou portable lit le type de boîtier déclaré par le fabricant, puis la présence d'une batterie.
 
 Les textes, les seuils (par exemple « disque presque plein sous 10 % ») et les actions sont dans `config/conseils.json`.
+
+### Après une panne
+
+La page **Après une panne** répond à « pourquoi mon PC a planté ? », en lisant les journaux de Windows (lecture seule, 30 derniers jours) :
+
+- **écrans bleus**, avec leur nom et une explication simple (44 codes courants : `VIDEO_TDR_FAILURE`, `INACCESSIBLE_BOOT_DEVICE`, `WHEA_UNCORRECTABLE_ERROR`…), lus dans le journal et dans les fichiers Minidump ;
+- **arrêts brutaux** (coupure de courant, bouton maintenu, blocage), **erreurs matérielles**, **erreurs de disque**, **carte graphique bloquée**, **applications qui plantent** et **mises à jour en échec** ;
+- la **cause la plus probable** (disque, matériel, mémoire, pilote, carte graphique, fichiers de Windows…) avec quoi faire et un bouton : vérifier le disque, tester la mémoire, réparer Windows, voir les pilotes ;
+- si les plantages ont commencé **juste après une mise à jour**, l'outil le dit et propose de la désinstaller.
+
+Section **Mises à jour de Windows** : l'historique avec les dates et les échecs, **Mettre en pause 7 jours** (comme dans Windows Update) puis **Reprendre**, et **Désinstaller la dernière mise à jour** (mise à jour cumulative, avec DISM, après confirmation, avec la pause en option).
+
+Enfin, **Après une réparation : à vérifier** : une liste à cocher (redémarrages, fichiers, point de restauration, « Prêt en cas de panne », pilotes, disque, antivirus, sauvegarde).
+
+**Copier le résumé** met le bilan des plantages dans le presse-papiers (sans le nom du PC ni le nom d'utilisateur), pour l'envoyer à Click by Chris.
 
 ### Carnet d'entretien
 
@@ -546,7 +562,7 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Optimisation intelligente : configs PC fixe et PC portable conseillées, et « Déjà activé » sur chaque réglage
 - [x] Carnet d'entretien : la dernière fois que chaque action a été faite sur le PC
 - [x] Prêt en cas de panne et clé de secours USB (bilan, sauvegarde et réparations quand Windows ne démarre plus)
-- [ ] Après une panne : historique des mises à jour, pause d'une semaine, désinstallation de la dernière, et « Pourquoi mon PC a planté ? »
+- [x] Après une panne : « Pourquoi mon PC a planté ? », historique des mises à jour, pause d'une semaine, désinstallation de la dernière
 - [ ] Mon matériel : conseils processeur, carte graphique, mémoire et écran selon le modèle, avec la compatibilité des améliorations
 - [ ] Mode simple pour les clients, accueil « Que voulez-vous faire ? » et tutoriel de démarrage
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update

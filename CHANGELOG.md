@@ -1,5 +1,23 @@
 # Journal des versions
 
+## [2.0.0-alpha.16] — 2026-12-21
+
+### Nouveau
+- **Page « Après une panne »** (après Dépannage).
+- **Pourquoi mon PC a planté ?** : lecture des journaux de Windows sur 30 jours (lecture seule).
+  - écrans bleus avec leur nom et une explication simple (44 codes courants), lus dans le journal et, en administrateur, dans les fichiers Minidump (même si le journal a été vidé) ;
+  - arrêts brutaux (coupure de courant, blocage, bouton d'alimentation maintenu), erreurs matérielles (WHEA), erreurs de disque (avec le numéro du disque, pour repérer une clé USB), carte graphique qui ne répondait plus, applications qui plantent, mises à jour en échec ;
+  - **cause la plus probable** et autres pistes, avec quoi faire et un bouton (vérifier le disque, tester la mémoire, réparer Windows, voir les pilotes, réparer Windows Update…) ;
+  - si les plantages ont commencé **dans les 72 heures après une mise à jour**, l'outil le signale et propose de la désinstaller ou de mettre les mises à jour en pause ;
+  - **Copier le résumé** (sans nom du PC ni nom d'utilisateur).
+- **Mises à jour de Windows** : historique avec dates et résultats (les définitions de Microsoft Defender sont comptées à part), **Mettre en pause 7 jours** et **Reprendre** (comme dans Windows Update), **Désinstaller la dernière mise à jour** cumulative (avec DISM, après confirmation, pause d'une semaine cochée par défaut), liens vers Windows Update et son historique.
+- **Après une réparation : à vérifier** : liste à cocher, avec un bouton quand l'outil peut aider.
+- Nouveaux conseils : écrans bleus récents (« À faire vite » à partir de 3 en 30 jours), arrêts brutaux, erreurs de disque, aucun plantage, mises à jour en pause. Ils apparaissent aussi dans le rapport PC et dans les demandes d'aide.
+
+### Technique
+- Nouveaux fichiers : `src/Engine/Crash.ps1`, `src/Engine/Updates.ps1`, `src/UI/UI.Crash.ps1`, `src/UI/Pages/Crash.xaml`, `config/plantages.json` (codes d'écran bleu, causes et conseils, liste « à vérifier ») ; `tools/check_ps.py` vérifie ce catalogue.
+- Requêtes XPath sur les journaux : un fournisseur absent ne fait pas échouer l'analyse, et « aucun événement » n'est pas une erreur.
+
 ## [2.0.0-alpha.15] — 2026-12-21
 
 ### Nouveau

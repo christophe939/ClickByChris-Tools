@@ -159,6 +159,7 @@ function Import-CbcConfiguration {
         Troubleshoot = Read-CbcJson (Join-Path $cfg 'troubleshoot.json')
         Profiles  = Read-CbcJson (Join-Path $cfg 'profiles.json')
         Advice    = Read-CbcJson (Join-Path $cfg 'conseils.json')
+        Crash     = Read-CbcJson (Join-Path $cfg 'plantages.json')
     }
     $Global:Cbc.Paths = @{
         AppRoot   = [string]$Global:Cbc.Settings.paths.AppRoot
@@ -232,6 +233,7 @@ function Start-CbcApplication {
     Initialize-CbcOptimizePage
     Initialize-CbcDriversPage
     Initialize-CbcTroubleshootPage
+    Initialize-CbcCrashPage
     Initialize-CbcToolsPage
     Initialize-CbcShortcutsPage
     Initialize-CbcProfilesPage

@@ -399,6 +399,43 @@ if advice_src.exists():
     used = set(re.findall(r"Add-CbcAdviceItem \$list \$Catalog '([a-z0-9-]+)'", advice_src.read_text(encoding="utf-8-sig")))
     for u in sorted(used - cids): errors.append(f"Advice.ps1 : conseil « {u} » absent de conseils.json")
     for u in sorted(cids - used): errors.append(f"conseils.json : conseil « {u} » jamais utilisé par Advice.ps1")
+# Pourquoi mon PC a planté ? : codes d'écran bleu, causes et liste « à vérifier » (config/plantages.json)
+def check_action(a, where):
+    kind, target = a.get("type"), a.get("target", "")
+    if not a.get("label"): errors.append(f"{where} : action sans libellé")
+    if kind == "fix" and target not in advice_fix_ids: errors.append(f"{where} : réparation inconnue « {target} »")
+    elif kind == "page" and page_names and target not in page_names: errors.append(f"{where} : page inconnue « {target} »")
+    elif kind == "settings" and not target.startswith("ms-settings:"): errors.append(f"{where} : page des Paramètres invalide « {target} »")
+    elif kind == "run" and not re.match(r"^[a-z0-9]+\.(msc|cpl|exe)$", target): errors.append(f"{where} : outil Windows invalide « {target} »")
+    elif kind not in ("fix", "page", "settings", "run", "restore"): errors.append(f"{where} : type d'action inconnu « {kind} »")
+crash = load("plantages.json")
+if not isinstance(crash.get("days"), int) or crash["days"] <= 0: errors.append("plantages.json : « days » doit être un entier positif")
+crash_cats = crash.get("categories", {})
+for needed in ("disque", "materiel", "memoire", "systeme", "graphique", "pilote", "alimentation", "coupure", "inconnu", "maj", "application", "demarrage", "verifier"):
+    if needed not in crash_cats: errors.append(f"plantages.json : catégorie « {needed} » manquante (utilisée par Crash.ps1)")
+for name, cat in crash_cats.items():
+    where = f"plantages.json/categories/{name}"
+    if not isinstance(cat.get("weight"), (int, float)): errors.append(f"{where} : « weight » non numérique")
+    for field in ("title", "advice"):
+        if not cat.get(field): errors.append(f"{where} : « {field} » manquant")
+    if cat.get("action"): check_action(cat["action"], where)
+seen_codes = set()
+for c in crash.get("codes", []):
+    where = f"plantages.json/codes/{c.get('code')}"
+    if not re.match(r"^0x[0-9A-F]{8}$", c.get("code", "")): errors.append(f"{where} : code au format 0x0000009F attendu")
+    if c.get("code") in seen_codes: errors.append(f"{where} : code en double")
+    seen_codes.add(c.get("code"))
+    if c.get("category") not in crash_cats: errors.append(f"{where} : catégorie inconnue « {c.get('category')} »")
+    for field in ("name", "text"):
+        if not c.get(field): errors.append(f"{where} : « {field} » manquant")
+for i, step in enumerate(crash.get("afterRepair", []), 1):
+    where = f"plantages.json/afterRepair/{i}"
+    if not step.get("text"): errors.append(f"{where} : « text » manquant")
+    if step.get("action"): check_action(step["action"], where)
+_crash_src = root / "src" / "Engine" / "Crash.ps1"
+if _crash_src.exists():
+    for cat in sorted(set(re.findall(r"-Category '([a-z]+)'", _crash_src.read_text(encoding="utf-8-sig"))) - set(crash_cats)):
+        errors.append(f"Crash.ps1 : catégorie « {cat} » absente de plantages.json")
 roots = {r["key"] for r in structure.get("roots", [])}
 for l in structure.get("links", []):
     if l["root"] not in roots: errors.append(f"structure.json : racine inconnue {l['root']}")

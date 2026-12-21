@@ -222,6 +222,27 @@ function Get-CbcAdvice {
         else { Add-CbcAdviceItem $list $Catalog 'rescuekey-none' }
     }
 
+    # ---------- Plantages récents et mises à jour en pause (page « Après une panne ») ----------
+    if ($hasHealth) {
+        $crash = Get-CbcProp $Health 'Crashes' $null
+        if ($crash -and [bool](Get-CbcProp $crash 'Checked' $false)) {
+            $crashDays = [int](Get-CbcProp $crash 'Days' 30)
+            $lastCrash = Get-CbcProp $crash 'Last' $null
+            $lastText = ''
+            if ($lastCrash -is [datetime]) { $lastText = $lastCrash.ToString('dd/MM/yyyy') }
+            $bsod = [int](Get-CbcProp $crash 'Bsod' 0)
+            $powerLoss = [int](Get-CbcProp $crash 'Power' 0)
+            $diskErrors = [int](Get-CbcProp $crash 'Disk' 0)
+            if ($bsod -ge 3) { Add-CbcAdviceItem $list $Catalog 'crash-bsod-many' @{ count = $bsod; days = $crashDays; date = $lastText } }
+            elseif ($bsod -gt 0) { Add-CbcAdviceItem $list $Catalog 'crash-bsod' @{ count = $bsod; days = $crashDays; date = $lastText } }
+            if ($powerLoss -gt 0) { Add-CbcAdviceItem $list $Catalog 'crash-power' @{ count = $powerLoss; days = $crashDays } }
+            if ($diskErrors -gt 0) { Add-CbcAdviceItem $list $Catalog 'crash-disk' @{ count = $diskErrors; days = $crashDays } }
+            if (($bsod + $powerLoss + $diskErrors) -eq 0) { Add-CbcAdviceItem $list $Catalog 'crash-ok' @{ days = $crashDays } }
+        }
+        $pausedUntil = Get-CbcProp $Health 'UpdatesPausedUntil' $null
+        if ($pausedUntil -is [datetime]) { Add-CbcAdviceItem $list $Catalog 'updates-paused' @{ date = $pausedUntil.ToString('dd/MM/yyyy') } }
+    }
+
     # ---------- Matériel ----------
     $ramGb = 0
     $m = [regex]::Match([string](Get-CbcProp $Info 'Ram' ''), '^\d+')
