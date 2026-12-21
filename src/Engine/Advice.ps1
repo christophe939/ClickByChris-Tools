@@ -184,6 +184,44 @@ function Get-CbcAdvice {
         }
     }
 
+    # ---------- Prêt en cas de panne (src\Engine\Rescue.ps1) ----------
+    $ready = $null
+    if ($hasHealth) { $ready = Get-CbcProp $Health 'Ready' $null }
+    if ($ready) {
+        $letter = $env:SystemDrive
+        if (-not [bool](Get-CbcProp $ready 'Admin' $false)) { Add-CbcAdviceItem $list $Catalog 'ready-unknown' }
+        else {
+            switch ([string]$ready.SysProtect) {
+                'on' { Add-CbcAdviceItem $list $Catalog 'sysprotect-ok' @{ letter = $letter } }
+                'off' { Add-CbcAdviceItem $list $Catalog 'sysprotect-off' @{ letter = $letter } }
+                'policy' { Add-CbcAdviceItem $list $Catalog 'sysprotect-policy' @{ letter = $letter } }
+            }
+            switch ([string]$ready.WinRe) {
+                'on' { Add-CbcAdviceItem $list $Catalog 'winre-ok' }
+                'off' { Add-CbcAdviceItem $list $Catalog 'winre-off' }
+            }
+            $bitlocker = [string]$ready.BitLocker
+            if ($bitlocker -eq 'off') { Add-CbcAdviceItem $list $Catalog 'bitlocker-off' @{ letter = $letter } }
+            elseif ($bitlocker -eq 'paused') { Add-CbcAdviceItem $list $Catalog 'bitlocker-paused' @{ letter = $letter } }
+            elseif ($bitlocker -eq 'on' -or $bitlocker -eq 'progress') {
+                $detail = ''
+                if (-not [bool]$ready.BitLockerRecovery) { $detail = "Aucune clé de récupération n'a été trouvée sur ce PC : ajoutez-en une (Panneau de configuration > Chiffrement de lecteur BitLocker > Sauvegarder votre clé de récupération)." }
+                Add-CbcAdviceItem $list $Catalog 'bitlocker-on' @{ letter = $letter } $detail
+            }
+        }
+        # Lisibles sans les droits administrateur
+        if ([string]$ready.RegBackup -eq 'on') {
+            $when = 'la première copie sera faite pendant la nuit'
+            if ($ready.RegBackupDate -is [datetime]) { $when = 'dernière copie le {0}' -f $ready.RegBackupDate.ToString('dd/MM/yyyy') }
+            Add-CbcAdviceItem $list $Catalog 'regbackup-ok' @{ when = $when }
+        }
+        else { Add-CbcAdviceItem $list $Catalog 'regbackup-off' }
+        if ($ready.RescueKey -is [datetime]) {
+            Add-CbcAdviceItem $list $Catalog 'rescuekey-ok' @{ date = $ready.RescueKey.ToString('dd/MM/yyyy'); when = (Format-CbcAgo $ready.RescueKey) }
+        }
+        else { Add-CbcAdviceItem $list $Catalog 'rescuekey-none' }
+    }
+
     # ---------- Matériel ----------
     $ramGb = 0
     $m = [regex]::Match([string](Get-CbcProp $Info 'Ram' ''), '^\d+')

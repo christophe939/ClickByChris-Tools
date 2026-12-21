@@ -1,5 +1,5 @@
 {
-  "info": "Conseils du bilan de santé : page Conseils, accueil, rapport PC et demandes d'aide. level : urgent (à faire vite), conseil (conseillé), info (bon à savoir), unknown (non vérifié) ou ok. Le texte entre accolades est remplacé par la valeur mesurée. fact : version courte envoyée avec les demandes d'aide (jamais de nom). action.type : fix (réparation de la page Dépannage), restore (point de restauration), page (page de l'outil), settings (page des Paramètres de Windows) ou run (outil de Windows).",
+  "info": "Conseils du bilan de santé : page Conseils, accueil, rapport PC et demandes d'aide. level : urgent (à faire vite), conseil (conseillé), info (bon à savoir), unknown (non vérifié) ou ok. Le texte entre accolades est remplacé par la valeur mesurée. fact : version courte envoyée avec les demandes d'aide (jamais de nom). action.type : fix (réparation de la page Dépannage), ready (préparation « Prêt en cas de panne »), restore (point de restauration), page (page de l'outil), settings (page des Paramètres de Windows), run (outil de Windows) ou url (page web en https).",
   "thresholds": {
     "diskCriticalPct": 10,
     "diskLowPct": 20,
@@ -206,6 +206,83 @@
       "id": "restore-ok", "level": "ok", "tag": "Récent",
       "title": "Point de restauration",
       "why": "Dernier point de restauration le {date}."
+    },
+    {
+      "id": "sysprotect-off", "level": "conseil", "tag": "Désactivée",
+      "title": "Activer la protection du système",
+      "why": "La protection du système est coupée sur {letter} : Windows ne peut pas créer de points de restauration. C'est pourtant le moyen le plus simple de revenir en arrière après une mise à jour ou un pilote qui fait planter le PC.",
+      "fact": "Protection du système désactivée sur {letter}",
+      "action": { "type": "ready", "target": "sysprotect", "label": "Activer" }
+    },
+    {
+      "id": "sysprotect-policy", "level": "info", "tag": "Bloquée",
+      "title": "Points de restauration interdits",
+      "why": "Un réglage du PC (stratégie) interdit les points de restauration sur {letter}. C'est normal sur un PC d'entreprise ; sinon, un logiciel d'optimisation l'a peut-être imposé.",
+      "fact": "Points de restauration interdits par une stratégie"
+    },
+    {
+      "id": "sysprotect-ok", "level": "ok", "tag": "Active",
+      "title": "Protection du système",
+      "why": "Activée sur {letter} : Windows peut revenir en arrière avec un point de restauration."
+    },
+    {
+      "id": "winre-off", "level": "conseil", "tag": "Désactivé",
+      "title": "Réactiver le menu de récupération de Windows",
+      "why": "Le menu bleu « Options avancées », qui s'ouvre quand Windows ne démarre plus, est désactivé. En cas de panne, il ne s'ouvrira pas tout seul, et « Réinitialiser ce PC » ne fonctionnera pas.",
+      "fact": "Environnement de récupération (WinRE) désactivé",
+      "action": { "type": "ready", "target": "winre", "label": "Réactiver" }
+    },
+    {
+      "id": "winre-ok", "level": "ok", "tag": "Prêt",
+      "title": "Menu de récupération de Windows",
+      "why": "Activé : il s'ouvrira si Windows ne démarre plus."
+    },
+    {
+      "id": "regbackup-off", "level": "info", "tag": "Désactivée",
+      "title": "Activer la copie automatique du registre",
+      "why": "Depuis 2018, Windows ne garde plus de copie de son registre. Si le registre s'abîme (coupure de courant pendant une mise à jour), une copie récente permet souvent de relancer Windows sans tout réinstaller.",
+      "fact": "Copie automatique du registre désactivée",
+      "action": { "type": "ready", "target": "regbackup", "label": "Activer" }
+    },
+    {
+      "id": "regbackup-ok", "level": "ok", "tag": "Active",
+      "title": "Copie automatique du registre",
+      "why": "Activée : {when}."
+    },
+    {
+      "id": "bitlocker-on", "level": "info", "tag": "Chiffré",
+      "title": "Garder la clé de récupération BitLocker",
+      "why": "Le disque {letter} est chiffré avec BitLocker. Si Windows ne démarre plus, sa clé de récupération (48 chiffres) sera demandée pour réparer le PC ou récupérer vos fichiers : vérifiez qu'elle est dans votre compte Microsoft, notez-la, ou enregistrez-la sur la clé de secours.",
+      "fact": "Disque chiffré par BitLocker : clé de récupération à garder",
+      "action": { "type": "url", "target": "https://aka.ms/myrecoverykey", "label": "Retrouver ma clé" }
+    },
+    {
+      "id": "bitlocker-paused", "level": "info", "tag": "En pause",
+      "title": "Chiffrement BitLocker en pause",
+      "why": "Le disque {letter} est chiffré, mais sa protection est suspendue (souvent pendant une mise à jour, ou en attendant la connexion à un compte Microsoft). Aucune clé ne sera demandée tant qu'elle reste en pause.",
+      "fact": "BitLocker en pause"
+    },
+    {
+      "id": "bitlocker-off", "level": "ok", "tag": "Non chiffré",
+      "title": "Chiffrement du disque",
+      "why": "Le disque {letter} n'est pas chiffré avec BitLocker : aucune clé ne sera demandée en cas de panne."
+    },
+    {
+      "id": "rescuekey-none", "level": "info", "tag": "À préparer",
+      "title": "Préparer une clé de secours",
+      "why": "Une simple clé USB, préparée par l'outil, permet, le jour où Windows ne démarre plus, de sauver vos fichiers et de réparer le PC depuis le menu de récupération.",
+      "fact": "Pas de clé de secours préparée",
+      "action": { "type": "page", "target": "Troubleshoot", "label": "Préparer une clé" }
+    },
+    {
+      "id": "rescuekey-ok", "level": "ok", "tag": "Prête",
+      "title": "Clé de secours",
+      "why": "Préparée le {date} ({when}). Gardez-la à portée de main."
+    },
+    {
+      "id": "ready-unknown", "level": "unknown", "tag": "Non vérifié",
+      "title": "Prêt en cas de panne",
+      "why": "Protection du système, menu de récupération et BitLocker sont vérifiés seulement quand l'outil est lancé en administrateur (pas en mode démo)."
     },
     {
       "id": "startup-many", "level": "conseil", "tag": "Chargé",

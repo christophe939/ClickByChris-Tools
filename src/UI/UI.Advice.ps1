@@ -23,6 +23,7 @@ function Update-CbcAdvice {
     Write-CbcLog ('Bilan de santé : {0} à faire vite, {1} conseillé(s), {2} bon(s) à savoir, {3} point(s) OK' -f $counts.urgent, $counts.conseil, $counts.info, $counts.ok) 'OK'
     Update-CbcAdvicePage
     Update-CbcHomeSummary
+    try { Update-CbcReadyCard } catch { Write-CbcLog ('Prêt en cas de panne : {0}' -f $_.Exception.Message) 'WARN' }
 }
 
 # « 2 à faire vite », « 1 conseillé », « 9 points OK »…
@@ -51,6 +52,7 @@ function Get-CbcAdviceActionIcon {
     param([string]$Type)
     switch ($Type) {
         'fix' { return 'IcoSparkle' }
+        'ready' { return 'IcoShield' }
         'restore' { return 'IcoRestore' }
         'page' { return 'IcoArrowRight' }
         default { return 'IcoExternal' }
@@ -362,8 +364,10 @@ function Invoke-CbcAdviceAction {
             $fix = @($Global:Cbc.Catalogs.Troubleshoot.fixes) | Where-Object { [string]$_.id -eq $target } | Select-Object -First 1
             if ($fix) { Invoke-CbcRunFix $fix } else { Show-CbcToast 'Réparation introuvable dans cette version' 'error' }
         }
+        'ready' { Invoke-CbcReadyAction $target }
         'restore' { Invoke-CbcRestorePoint }
         'page' { if ($Global:Cbc.PageNames -contains $target) { Show-CbcPage $target } }
+        'url' { if ($target -like 'https://*') { Open-CbcUrl $target } }
         'settings' { if ($target -like 'ms-settings:*') { Open-CbcUrl $target } }
         'run' {
             if ($target -match '^[a-z0-9]+\.(msc|cpl|exe)$') {

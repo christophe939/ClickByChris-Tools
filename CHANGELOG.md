@@ -1,5 +1,30 @@
 # Journal des versions
 
+## [2.0.0-alpha.15] — 2026-12-21
+
+### Nouveau
+- **Prêt en cas de panne** (en tête de la page Dépannage) : ce qui fera la différence le jour où Windows ne démarre plus, vérifié pendant l'analyse du PC.
+  - protection du système (points de restauration) sur le disque Windows, point de restauration récent, menu de récupération de Windows (WinRE), copie automatique du registre, clé de secours, chiffrement BitLocker et clé de récupération ;
+  - un bouton pour chaque point à préparer, et **Tout préparer** : active la protection du système (avec au moins 5 % du disque réservé aux points de restauration, jamais moins qu'avant), crée un point de restauration, réactive le menu de récupération, active la copie du registre et en fait une première tout de suite.
+- **Clé de secours USB** : le menu de secours Click by Chris (`SECOURS.cmd`) copié sur une clé USB, sans l'effacer, avec son mode d'emploi. Depuis l'invite de commandes du menu de récupération de Windows, il trouve Windows tout seul (même si les lettres des disques ont changé) et propose :
+  - **bilan de la panne** enregistré sur la clé, sans rien modifier : disques et partitions, BitLocker, mise à jour restée en attente, dernières mises à jour et derniers pilotes installés, points de restauration lisibles, état du registre et de sa copie, écrans bleus (minidumps copiés), rapport de réparation automatique (SrtTrail), journaux de Windows, configuration du démarrage, avec un résumé et des conseils ;
+  - **sauvegarde des fichiers** sur la clé (Bureau, Documents, Images, Vidéos, Musique, Téléchargements, Favoris, OneDrive), avec la taille de chaque dossier et la place libre sur la clé ;
+  - revenir à un point de restauration, annuler une mise à jour restée bloquée, vérifier le disque, réparer les fichiers système et le démarrage, mode sans échec au prochain démarrage (et retour au démarrage normal) ;
+  - outils avancés : remettre le registre depuis sa copie automatique ou depuis un point de restauration (le registre actuel est toujours copié avant, pour pouvoir annuler), déverrouiller un disque BitLocker, explorateur de fichiers, disques et lettres ;
+  - toute réparation demande de taper OUI, avertit de ne pas éteindre le PC, et tout est noté dans `journal.txt` sur la clé. Lancé depuis un Windows qui fonctionne, le menu passe en mode test (bilan et sauvegarde seulement).
+- En préparant la clé, la **clé de récupération BitLocker** peut y être enregistrée (case à cocher, décochée par défaut) : le menu de secours déverrouille alors le disque tout seul.
+- **Lecteur de récupération Windows** : ouvre l'assistant de Microsoft (après explication) ; le menu Click by Chris peut ensuite être ajouté sur la même clé.
+- Nouveaux conseils : protection du système désactivée ou interdite, menu de récupération désactivé, copie du registre, clé de secours à préparer, BitLocker (clé de récupération à garder, protection en pause). Ils apparaissent aussi dans le rapport PC et dans le bilan joint aux demandes d'aide.
+
+### Modifié
+- Après un point de restauration créé avec l'outil, les conseils et la carte « Prêt en cas de panne » se mettent à jour sans relancer l'analyse.
+- Secteur Click by Chris : à domicile dans l'Oise (60), et à distance partout en France (page Contact et README).
+
+### Technique
+- Nouveaux fichiers : `src/Engine/Rescue.ps1`, `src/UI/UI.Rescue.ps1`, `secours/SECOURS.cmd` (ASCII : la console de récupération affiche mal les accents) et `secours/LISEZ-MOI.txt`.
+- Actions de conseil `ready` (préparation de la page Dépannage) et `url` (page web en https) ; préparations décrites dans `config/troubleshoot.json` (`ready`, `rescue`).
+- `tools/check_cmd.py` vérifie les fichiers `.cmd` (étiquettes, parenthèses dans les blocs, `!` et `%`, ASCII) ; `tools/check_ps.py` vérifie les préparations et les nouvelles actions.
+
 ## [2.0.0-alpha.14] — 2026-12-02
 
 ### Nouveau

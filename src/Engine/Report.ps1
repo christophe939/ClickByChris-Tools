@@ -186,17 +186,14 @@ function Get-CbcHealthInfo {
     catch { }
 
     # Dernier point de restauration (lisible seulement en administrateur)
-    $h.RestorePointChecked = $false
-    $h.LastRestorePoint = $null
-    if (Test-CbcAdmin) {
-        try {
-            $points = @(Get-ComputerRestorePoint -ErrorAction Stop)
-            $h.RestorePointChecked = $true
-            $lastPoint = $points | Sort-Object { [int64]$_.SequenceNumber } | Select-Object -Last 1
-            if ($lastPoint) { $h.LastRestorePoint = [System.Management.ManagementDateTimeConverter]::ToDateTime([string]$lastPoint.CreationTime) }
-        }
-        catch { $h.RestorePointChecked = $false }
-    }
+    $restore = Get-CbcLastRestorePointInfo
+    $h.RestorePointChecked = [bool]$restore.Checked
+    $h.LastRestorePoint = $restore.Date
+
+    # Prêt en cas de panne : protection du système, menu de récupération,
+    # copie du registre, BitLocker, clé de secours (src\Engine\Rescue.ps1)
+    $h.Ready = $null
+    try { $h.Ready = Get-CbcReadyInfo -Restore $restore } catch { $h.Ready = $null }
 
     # Programmes lancés avec Windows
     $h.StartupChecked = $false

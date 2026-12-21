@@ -59,6 +59,48 @@
       ]
     }
   ],
+  "readyIntro": "Le jour où Windows ne démarre plus, ces réglages font la différence entre « réparé en dix minutes » et « tout réinstaller ». Rien n'est modifié sans votre accord.",
+  "ready": [
+    {
+      "id": "sysprotect",
+      "name": "Activer la protection du système",
+      "desc": "Permet à Windows de créer des points de restauration, pour revenir en arrière après une mise à jour ou un pilote qui pose problème. La place réservée passe à 5 % du disque si elle était plus petite.",
+      "icon": "IcoRestore",
+      "gradient": "GradPink"
+    },
+    {
+      "id": "restorepoint",
+      "name": "Créer un point de restauration",
+      "desc": "Une photo de Windows tel qu'il est aujourd'hui, pour pouvoir y revenir.",
+      "icon": "IcoRestore",
+      "gradient": "GradPink"
+    },
+    {
+      "id": "winre",
+      "name": "Réactiver le menu de récupération",
+      "desc": "Le menu bleu « Options avancées » de Windows (WinRE), qui s'ouvre quand Windows ne démarre plus : réparation du démarrage, points de restauration, invite de commandes.",
+      "icon": "IcoLifebuoy",
+      "gradient": "GradBlue"
+    },
+    {
+      "id": "regbackup",
+      "name": "Activer la copie automatique du registre",
+      "desc": "Une copie du registre chaque jour, désactivée par Microsoft depuis 2018 : de quoi relancer un Windows abîmé sans tout réinstaller. Une première copie est faite tout de suite.",
+      "icon": "IcoSave",
+      "gradient": "GradViolet"
+    }
+  ],
+  "rescue": {
+    "intro": "Une clé USB avec le menu de secours Click by Chris : bilan de la panne, sauvegarde de vos fichiers, point de restauration, mise à jour bloquée, réparation du disque, des fichiers système et du démarrage, mode sans échec, déverrouillage BitLocker. Il s'utilise depuis le menu bleu de récupération de Windows, quand Windows ne démarre plus. La clé n'est pas effacée : deux fichiers et un dossier y sont ajoutés.",
+    "steps": [
+      "Branchez la clé sur le PC en panne.",
+      "Ouvrez le menu bleu de récupération : il s'ouvre tout seul après 2 ou 3 démarrages ratés. Sinon, maintenez le bouton d'alimentation enfoncé dès le logo, 2 fois de suite : au 3e démarrage, Windows ouvre la « Réparation automatique ».",
+      "Cliquez sur « Options avancées », « Dépannage », « Options avancées », puis « Invite de commandes ».",
+      "Dans la fenêtre noire, tapez la lettre de la clé suivie de deux-points (par exemple D:), Entrée, puis SECOURS et Entrée. Si le fichier est introuvable, essayez E:, F:, G:…",
+      "Commencez toujours par 1 (bilan de la panne) puis 2 (sauvegarde de vos fichiers) ; le choix A explique quoi faire selon la panne."
+    ],
+    "recoveryDrive": "L'assistant « Créer un lecteur de récupération » de Microsoft efface la clé USB et y copie le menu de récupération de Windows : la clé permet alors de démarrer le PC même si son menu de récupération est abîmé. Prenez une clé d'au moins 16 Go qui ne contient rien d'important. Ensuite, cliquez sur « Préparer cette clé » : le menu de secours Click by Chris s'ajoute sur la même clé."
+  },
   "fixes": [
     {
       "id": "repair",

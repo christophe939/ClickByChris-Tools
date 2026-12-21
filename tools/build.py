@@ -6,7 +6,8 @@ Depuis la racine du dépôt :   python3 tools/build.py
 1. copie l'application dans dist/ClickByChris-Tools (sans tools/, .github/, install.ps1…) ;
 2. prépare les fichiers pour Windows : .ps1 en UTF-8 avec BOM (accents sous Windows PowerShell 5.1),
    fins de ligne CRLF, lanceurs .cmd en ASCII ;
-3. lance les vérificateurs : XAML, PowerShell + JSON, pièges d'exécution, propriétés WPF, appels ;
+3. lance les vérificateurs : XAML, PowerShell + JSON, pièges d'exécution, propriétés WPF, appels,
+   fichiers .cmd (menu de la clé de secours) ;
 4. crée les fichiers de la Release : ClickByChris-Tools.zip, son empreinte .sha256 et les notes de version ;
 5. crée dist/depot : le dépôt complet prêt à publier (mêmes conversions), vérifié lui aussi.
 """
@@ -92,6 +93,7 @@ run('check_ps.py', app, checks_dir)
 run('check_runtime.py', app)
 run('check_wpf.py', app, checks_dir / 'assembled.xaml')
 run('check_calls.py', app)
+run('check_cmd.py', app)
 
 # 4. Release
 zip_path = dist / 'ClickByChris-Tools.zip'
@@ -115,5 +117,6 @@ print('Dépôt :')
 run('check_ps.py', depot, checks_dir)
 run('check_runtime.py', depot, fatal=False)
 run('check_calls.py', depot)
+run('check_cmd.py', depot)
 count = zip_folder(depot, dist / 'ClickByChris-depot-GitHub.zip', 'ClickByChris-Tools')
 print(f'Dépôt prêt à publier : dist/depot ({count} fichiers)')

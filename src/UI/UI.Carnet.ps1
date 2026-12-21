@@ -19,6 +19,8 @@ function Get-CbcCarnetTitles {
         'features'    = 'Fonctionnalités Windows'
         'drivers'     = 'Pilotes'
         'restore'     = 'Point de restauration'
+        'ready'       = 'Prêt en cas de panne'
+        'rescue-key'  = 'Clé de secours'
         'report'      = 'Rapport PC'
         'runall'      = 'TOUT FAIRE'
     }
