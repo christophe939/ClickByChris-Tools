@@ -1,11 +1,12 @@
 {
   "app": {
     "name": "Click by Chris Tools",
-    "version": "2.0.0-alpha.18",
+    "version": "2.0.0-alpha.19",
     "year": "2026"
   },
   "window": {
-    "startFullScreen": true
+    "startFullScreen": true,
+    "splash": true
   },
   "paths": {
     "AppRoot": "{SystemDrive}\\Logiciel Pre-Installer",

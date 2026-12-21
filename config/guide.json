@@ -14,7 +14,7 @@
     {
       "title": "Bienvenue !",
       "text": "Click by Chris Tools vous aide à entretenir, réparer et améliorer votre PC. Rien n'est modifié sans votre accord : chaque action se lance par un bouton, et les plus importantes demandent une confirmation. Ce guide prend une minute.",
-      "target": "", "page": "Home"
+      "target": "", "page": "Welcome"
     },
     {
       "title": "Que voulez-vous faire ?",
@@ -44,7 +44,7 @@
   ],
   "simpleMode": {
     "default": "simple",
-    "pages": ["Home", "Info", "Hardware", "Advice", "Apps", "Optimize", "Drivers", "Troubleshoot", "Crash", "Contact"],
+    "pages": ["Welcome", "Home", "Info", "Hardware", "Advice", "Apps", "Optimize", "Drivers", "Troubleshoot", "Crash", "Contact"],
     "actions": ["BtnScan", "BtnRestore", "BtnReport"]
   }
 }

@@ -61,7 +61,7 @@ function Initialize-CbcChrome {
     try {
         $win.WindowStyle = 'None'
         Set-CbcWindowChrome -ResizeBorder 6
-        foreach ($b in @($ui.BtnMin, $ui.BtnMax, $ui.BtnClose)) {
+        foreach ($b in @($ui.BtnMin, $ui.BtnMax, $ui.BtnClose, $ui.NavWelcome)) {
             [System.Windows.Shell.WindowChrome]::SetIsHitTestVisibleInChrome($b, $true)
         }
         $Global:Cbc.HasChrome = $true
@@ -243,11 +243,13 @@ function Start-CbcApplication {
     Initialize-CbcHardwarePage
     Initialize-CbcCarnetPage
     Initialize-CbcContactPage
+    Initialize-CbcWelcomePage
+    Initialize-CbcSplash
     Initialize-CbcGuide
     Register-CbcEvents
     Initialize-CbcRunspace
     Start-CbcPump
-    Show-CbcPage 'Home'
+    Show-CbcPage 'Welcome'
 
     Write-CbcLog ('Click by Chris Tools {0} démarré' -f $version)
     if ($Global:Cbc.Demo) { Write-CbcLog 'Mode démo : les actions sont simulées, rien ne sera modifié sur ce PC' 'WARN' }
@@ -255,8 +257,11 @@ function Start-CbcApplication {
 
     $window.Add_ContentRendered({
         Hide-CbcConsole
+        # Animation de démarrage « La fusion », puis l'onglet Click by Chris Tools
+        Start-CbcSplash
+        # L'analyse du PC tourne pendant l'animation ; ses résultats s'affichent à la fin
         Invoke-CbcScan
-        # Premier lancement : guide de démarrage (ensuite : « Revoir le guide » ou F1)
+        # Premier lancement : guide de démarrage, après l'animation (ensuite : « Revoir le guide » ou F1)
         Start-CbcTutorialLater
     })
     $window.Add_Closing({

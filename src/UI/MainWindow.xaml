@@ -48,15 +48,19 @@
         <!-- ================= BARRE LATÉRALE ================= -->
         <Border Grid.Column="0" Background="#E60B0B13" BorderBrush="#14FFFFFF" BorderThickness="0,0,1,0">
             <DockPanel LastChildFill="True">
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="22,26,22,20">
-                    <Border Width="46" Height="46" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1">
-                        <Image x:Name="LogoImage" Margin="3" RenderOptions.BitmapScalingMode="HighQuality"/>
-                    </Border>
-                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Click by Chris" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TitleGradient}"/>
-                        <TextBlock Text="Tools" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                <!-- Logo et nom : l'onglet « Click by Chris Tools » (page de bienvenue, ouverte au lancement) -->
+                <RadioButton x:Name="NavWelcome" DockPanel.Dock="Top" GroupName="Nav" Style="{StaticResource BrandTab}" Margin="12,18,12,14"
+                             ToolTip="Bienvenue : la page d'ouverture de Click by Chris Tools">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="46" Height="46" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1">
+                            <Image x:Name="LogoImage" Margin="3" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Border>
+                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Click by Chris" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TitleGradient}"/>
+                            <TextBlock Text="Tools" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
+                </RadioButton>
                 <Border DockPanel.Dock="Top" Height="1" Background="#12FFFFFF" Margin="0,0,0,12"/>
 
                 <StackPanel DockPanel.Dock="Bottom" Margin="20,12,20,20">
@@ -124,6 +128,7 @@
             </Grid.RowDefinitions>
 
             <Grid x:Name="PagesHost" Grid.Row="0">
+                <!--PAGE:Welcome-->
                 <!--PAGE:Home-->
                 <!--PAGE:Info-->
                 <!--PAGE:Hardware-->
@@ -324,6 +329,59 @@
                     </StackPanel>
                 </Border>
             </Canvas>
+        </Grid>
+
+        <!-- ================= ANIMATION DE DÉMARRAGE « LA FUSION » (UI.Splash.ps1) =================
+             Dessinée en direct (pas de vidéo) : nette sur tous les écrans, 4K compris.
+             La scène fait 1440 x 900 et s'adapte à la fenêtre (Viewbox). -->
+        <Grid x:Name="SplashOverlay" Grid.ColumnSpan="2" Panel.ZIndex="120" Background="Transparent" Cursor="Hand">
+            <Grid x:Name="SplashBg" Background="#05050A" IsHitTestVisible="False">
+                <Rectangle>
+                    <Rectangle.Fill>
+                        <RadialGradientBrush Center="0.5,0.43" GradientOrigin="0.5,0.43" RadiusX="0.55" RadiusY="0.6">
+                            <GradientStop Color="#6B3B1A73" Offset="0"/>
+                            <GradientStop Color="#003B1A73" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Grid>
+            <Viewbox Stretch="Uniform" IsHitTestVisible="False">
+                <Canvas x:Name="SplashStage" Width="1440" Height="900">
+                    <!-- Lumières, éclair, onde de choc et étincelles : créés par UI.Splash.ps1 -->
+                    <Canvas x:Name="SplashLights"/>
+                    <Grid x:Name="SplashLogo" Canvas.Left="520" Canvas.Top="190" Width="400" Height="400" RenderTransformOrigin="0.5,0.5">
+                        <Ellipse x:Name="SplashHalo" Width="540" Height="540" Margin="-70" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush>
+                                    <GradientStop Color="#38FDDF5A" Offset="0"/>
+                                    <GradientStop Color="#2E349CE5" Offset="0.51"/>
+                                    <GradientStop Color="#1A8B5CF6" Offset="0.76"/>
+                                    <GradientStop Color="#008B5CF6" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <Image x:Name="SplashRingBlue" Width="400" Height="400" Opacity="0" RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Image x:Name="SplashRingYellow" Width="400" Height="400" Opacity="0" RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Image x:Name="SplashLeftC" Width="400" Height="400" Opacity="0" RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Image x:Name="SplashRightC" Width="400" Height="400" Opacity="0" RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Image x:Name="SplashBy" Width="400" Height="400" Opacity="0" RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Grid>
+                    <TextBlock x:Name="SplashTitle" Canvas.Left="0" Canvas.Top="608" Width="1440" TextAlignment="Center" Text="Click by Chris Tools"
+                               FontSize="48" FontWeight="ExtraBold" Opacity="0">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FFFFFF" Offset="0.25"/>
+                                <GradientStop Color="#EDE9FE" Offset="0.5"/>
+                                <GradientStop Color="#C4B5FD" Offset="0.75"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                    <TextBlock x:Name="SplashTagline" Canvas.Left="0" Canvas.Top="680" Width="1440" TextAlignment="Center"
+                               Text="ENTRETENIR   ·   RÉPARER   ·   AMÉLIORER" FontSize="14" FontWeight="SemiBold" Foreground="#A1A1AA" Opacity="0"/>
+                </Canvas>
+            </Viewbox>
+            <TextBlock x:Name="SplashHint" Text="Cliquez n'importe où pour passer" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                       Margin="0,0,0,36" FontSize="12.5" Foreground="#8A8A94" Opacity="0" IsHitTestVisible="False"/>
         </Grid>
     </Grid>
 </Window>

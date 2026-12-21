@@ -46,7 +46,8 @@ KNOWN = set("""Window Grid Border StackPanel DockPanel WrapPanel UniformGrid Can
 RadioButton CheckBox ToggleButton TextBox ListBox ListBoxItem ItemsControl ProgressBar ContentControl ContentPresenter
 Viewbox Path Ellipse Rectangle Track Thumb ScrollBar ToolTip ResourceDictionary SolidColorBrush LinearGradientBrush
 RadialGradientBrush GradientStop Geometry Style Setter Trigger DataTrigger ControlTemplate DataTemplate
-DropShadowEffect ColumnDefinition RowDefinition""".split())
+DropShadowEffect ColumnDefinition RowDefinition RotateTransform ScaleTransform TranslateTransform TransformGroup
+Run""".split())
 
 PROPERTY_ELEMENT = re.compile(r"^[A-Za-z]+\.[A-Za-z]+$")
 PANELS_NO_PADDING = {"Grid", "StackPanel", "WrapPanel", "UniformGrid", "Canvas", "DockPanel"}

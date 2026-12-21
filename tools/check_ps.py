@@ -459,7 +459,7 @@ simple = guide.get("simpleMode", {})
 if simple.get("default") not in ("simple", "expert"): errors.append("guide.json : simpleMode.default doit valoir simple ou expert")
 for pg in simple.get("pages", []):
     if _pages and pg not in _pages: errors.append(f"guide.json/simpleMode : page inconnue « {pg} »")
-for pg in ("Home", "Contact"):
+for pg in ("Welcome", "Home", "Contact"):
     if pg not in simple.get("pages", []): errors.append(f"guide.json/simpleMode : la page « {pg} » doit rester visible")
 for b in simple.get("actions", []):
     if b not in names: errors.append(f"guide.json/simpleMode : bouton introuvable « {b} »")

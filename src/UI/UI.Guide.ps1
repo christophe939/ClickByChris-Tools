@@ -119,9 +119,10 @@ function Start-CbcTutorialLater {
     $timer.Add_Tick({
             param($sender, $e)
             $Global:Cbc.TutorialWait = [int]$Global:Cbc.TutorialWait + 1
-            if ($Global:Cbc.UI.DialogOverlay.Visibility -eq 'Visible' -and $Global:Cbc.TutorialWait -lt 150) { return }
+            $busy = ($Global:Cbc.UI.DialogOverlay.Visibility -eq 'Visible' -or (Test-CbcSplashRunning))
+            if ($busy -and $Global:Cbc.TutorialWait -lt 150) { return }
             $sender.Stop()
-            if ($Global:Cbc.UI.DialogOverlay.Visibility -ne 'Visible') { Show-CbcTutorial -Step 0 }
+            if ($Global:Cbc.UI.DialogOverlay.Visibility -ne 'Visible' -and -not (Test-CbcSplashRunning)) { Show-CbcTutorial -Step 0 }
         })
     [void]$timer.Start()
 }

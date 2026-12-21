@@ -324,7 +324,7 @@ function Invoke-CbcSupportStartup {
         return
     }
     # La question attend qu'aucune autre fenêtre, ni le guide de démarrage, ni opération ne soit en cours
-    if ($Global:Cbc.UI.DialogOverlay.Visibility -eq 'Visible' -or $Global:Cbc.UI.TutorialOverlay.Visibility -eq 'Visible' -or $Global:CbcSync.Busy) {
+    if ($Global:Cbc.UI.DialogOverlay.Visibility -eq 'Visible' -or $Global:Cbc.UI.TutorialOverlay.Visibility -eq 'Visible' -or (Test-CbcSplashRunning) -or $Global:CbcSync.Busy) {
         if ($null -eq $Global:Cbc.ConsentTimer) {
             $timer = New-Object System.Windows.Threading.DispatcherTimer
             $timer.Interval = [TimeSpan]::FromSeconds(2)

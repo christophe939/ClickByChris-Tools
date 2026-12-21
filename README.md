@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha.18-339BE4)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0--alpha.19-339BE4)](CHANGELOG.md)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](#configuration-requise)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)](#configuration-requise)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-22C55E)](LICENSE)
@@ -148,6 +148,7 @@ Les cartes, les bulles du guide et les pages du mode Simple se modifient dans `c
 
 | Page | Ce qu'elle fait |
 |---|---|
+| **Click by Chris Tools** (en haut du menu) | La page d'ouverture, après l'animation de démarrage : bienvenue, boutons **Commencer** et **Revoir le guide**, et le résultat de l'analyse du PC |
 | **Accueil** | Carte **Résumé de mon PC** (type de PC, infos principales, bilan et 3 conseils les plus importants), accès rapide à chaque page et bouton **TOUT FAIRE** |
 | **Infos PC** | Processeur, carte graphique, mémoire, disques, version et activation de Windows… avec les boutons « Copier le rapport » et « Rapport HTML » |
 | **Mon matériel** | Processeur, carte graphique, mémoire et écran : vérifications pour jouer (fréquence de l'écran, double canal, XMP/EXPO, pilote, planification GPU, Resizable BAR…), conseils selon le modèle et ce qui est compatible pour l'améliorer |
@@ -309,6 +310,7 @@ Le rapport est **un seul fichier HTML** (le logo est inclus), enregistré dans `
 
 ### Affichage
 
+- **Animation de démarrage « La fusion »** (5 secondes) : la lumière jaune et la lumière bleue du logo tournent l'une autour de l'autre comme le yin et le yang, dessinent les deux cercles, puis fusionnent dans un éclair. Les deux C du logo en sortent en tournoyant et se verrouillent, puis le logo rejoint sa place dans l'onglet **Click by Chris Tools**. L'animation est dessinée en direct, pas en vidéo : elle est nette sur tous les écrans, 4K compris, et l'outil reste léger. Un clic ou une touche la passe, et l'analyse du PC tourne pendant ce temps. Pour la couper, mettez `"splash": false` dans `config/settings.json`. Elle ne s'affiche pas non plus quand les animations de Windows sont désactivées.
 - L'outil s'ouvre **en plein écran**. Le bouton en haut à droite, ou la touche **F11**, bascule entre plein écran et fenêtre.
 - Pour démarrer en fenêtre, mettez `"startFullScreen": false` dans `config/settings.json`.
 
@@ -589,6 +591,7 @@ Les règles à respecter sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.m
 - [x] Après une panne : « Pourquoi mon PC a planté ? », historique des mises à jour, pause d'une semaine, désinstallation de la dernière
 - [x] Mon matériel : conseils processeur, carte graphique, mémoire et écran selon le modèle, avec la compatibilité des améliorations
 - [x] Mode Simple pour les clients, accueil « Que voulez-vous faire ? » et guide de démarrage
+- [x] Animation de démarrage « La fusion » (logo en yin et yang) et onglet de bienvenue Click by Chris Tools
 - [ ] Réglages supplémentaires dans Optimisation (préférences Windows, DNS, plans d'alimentation) et profils Windows Update
 - [ ] Lecteur de musique pendant les opérations (en attente)
 
